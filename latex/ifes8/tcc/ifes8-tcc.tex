@@ -820,11 +820,12 @@ comprimento e o momento máximo ocorre no engaste, que é a seção crítica do 
 Para carregamentos formados por parcelas discretas, possivelmente descontínuas ao longo
 do comprimento, é conveniente representar $q(x)$ por funções de singularidade, que
 permitem escrever uma única expressão válida em toda a viga e facilitam a solução
-computacional. Sob pequenas deflexões, vale também a
-superposição de efeitos, de modo que casos combinados podem ser resolvidos somando-se
-as soluções de casos individuais. Essa superposição exige que o problema
-seja linear; não pode ser estendida diretamente ao equilíbrio com rotações finitas.
-
+computacional. Quando as deflexões são pequenas e o regime é linear, vale a
+superposição de efeitos: calcula-se a resposta a cada parcela do carregamento
+separadamente e somam-se as respostas para obter o caso combinado. Com rotações finitas,
+porém, a geometria deformada altera, por exemplo, os braços de alavanca das forças, e
+o equilíbrio passa a ser não linear. Nesse caso, não basta somar as respostas
+individuais: as cargas devem ser consideradas conjuntamente na configuração deformada.
 Para o dimensionamento do enrijecedor, essas relações mostram por que não basta
 conhecer a força aplicada: é necessário acompanhar sua distribuição em esforços
 internos e considerar a rigidez de cada seção. Uma mesma distribuição de momentos

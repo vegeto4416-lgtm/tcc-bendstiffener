@@ -1,19 +1,19 @@
 # Fdb version 4
-["bibtex ifes8-tcc"] 1795805445.97265 "ifes8-tcc.aux" "ifes8-tcc.bbl" "ifes8-tcc" 1795805451.19659 0
+["bibtex ifes8-tcc"] 1795805981.87966 "ifes8-tcc.aux" "ifes8-tcc.bbl" "ifes8-tcc" 1795805987.77237 0
   "./referencias.bib" 1795467993 7762 b7d7e2d3acf5480e5c27052eb769b0d4 ""
   "C:/Users/Usuario/AppData/Local/Programs/MiKTeX/bibtex/bib/abntex2/abntex2-options.bib" 1543103229 5396 4eb260dac60f150ae608d45252853090 ""
   "C:/Users/Usuario/AppData/Local/Programs/MiKTeX/bibtex/bst/abntex2/abntex2-alf.bst" 1543103230 60064 0819ac8568f9a482510a46e3a8a6f605 ""
-  "ifes8-tcc.aux" 1795805448 53237 8b1ec7346ee588ad5d3e8eaab5c2991b "xelatex"
+  "ifes8-tcc.aux" 1795805985 53237 de7e9e0efdd7345b9a31793781f11957 "xelatex"
   (generated)
   "ifes8-tcc.bbl"
   "ifes8-tcc.blg"
   (rewritten before read)
-["xdvipdfmx"] 1795805449.55313 "ifes8-tcc.xdv" "ifes8-tcc.pdf" "ifes8-tcc" 1795805451.2063 0
-  "ifes8-tcc.xdv" 1795805448 2252516 c83c1c49c7f79d53f262c000ba6b0e21 "xelatex"
+["xdvipdfmx"] 1795805986.13176 "ifes8-tcc.xdv" "ifes8-tcc.pdf" "ifes8-tcc" 1795805987.78266 0
+  "ifes8-tcc.xdv" 1795805985 2254520 eeefb3395399bb80cf19d1c8d6016a26 "xelatex"
   (generated)
   "ifes8-tcc.pdf"
   (rewritten before read)
-["xelatex"] 1795805446.19424 "c:/Users/Usuario/Downloads/IFES/Repos/tcc-bendstiffener/latex/ifes8/tcc/ifes8-tcc.tex" "ifes8-tcc.xdv" "ifes8-tcc" 1795805451.19701 0
+["xelatex"] 1795805982.13224 "c:/Users/Usuario/Downloads/IFES/Repos/tcc-bendstiffener/latex/ifes8/tcc/ifes8-tcc.tex" "ifes8-tcc.xdv" "ifes8-tcc" 1795805987.77277 0
   "C:/Users/Usuario/AppData/Local/MiKTeX/miktex/data/le/xetex/xelatex.fmt" 1794681187 27223822 74cb2ff8d083b0e55816d4464a10ea5d ""
   "C:/Users/Usuario/AppData/Local/Programs/MiKTeX/fonts/tfm/adobe/zapfding/pzdr.tfm" 1136783054 1528 7e12f4c0fcf5a072cebdcfbfc610f54c ""
   "C:/Users/Usuario/AppData/Local/Programs/MiKTeX/fonts/tfm/public/amsfonts/cmextra/cmbsy6.tfm" 1233951848 1124 14ccf5552bc7f77ca02a8a402bea8bfb ""
@@ -210,12 +210,12 @@
   "C:/Users/Usuario/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/Usuario/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
   "C:/Users/Usuario/AppData/Local/Programs/MiKTeX/tex/latex/xpatch/xpatch.sty" 1585221260 8510 7803f78066c4f9d008405191a4b43073 ""
-  "c:/Users/Usuario/Downloads/IFES/Repos/tcc-bendstiffener/latex/ifes8/tcc/ifes8-tcc.tex" 1795805442 288998 dde04a4425bb717cef7d2921349b2982 ""
+  "c:/Users/Usuario/Downloads/IFES/Repos/tcc-bendstiffener/latex/ifes8/tcc/ifes8-tcc.tex" 1795805975 289201 39ab66a64c38434a050781486ca3e0e9 ""
   "configlistings.tex" 1790457967 1830 5494d1df46a936de8c2ed960edc9815e ""
-  "ifes8-tcc.aux" 1795805448 53237 8b1ec7346ee588ad5d3e8eaab5c2991b "xelatex"
-  "ifes8-tcc.bbl" 1795805446 5886 303260c43a6feb0d7422de2aee4bd13d "bibtex ifes8-tcc"
-  "ifes8-tcc.tex" 1795805442 288998 dde04a4425bb717cef7d2921349b2982 ""
-  "ifes8-tcc.toc" 1795805448 8632 97505f8ac9870c8902402c49e94e4896 "xelatex"
+  "ifes8-tcc.aux" 1795805985 53237 de7e9e0efdd7345b9a31793781f11957 "xelatex"
+  "ifes8-tcc.bbl" 1795805982 5886 303260c43a6feb0d7422de2aee4bd13d "bibtex ifes8-tcc"
+  "ifes8-tcc.tex" 1795805975 289201 39ab66a64c38434a050781486ca3e0e9 ""
+  "ifes8-tcc.toc" 1795805985 8632 97505f8ac9870c8902402c49e94e4896 "xelatex"
   "ifes8.cls" 1795467993 21475 6a09363d803dce9c3368cd08534da27b ""
   "pics/Bend stiffener, installation expo_windjounal_haracop.jpeg" 1793642850 495835 ffc96349acaf1ce39e0525ccf4c586c6 ""
   "pics/all-relaxation-fits.png" 1794067220 235576 2527e0894ea23ae84c73dbf58a2c73b6 ""
