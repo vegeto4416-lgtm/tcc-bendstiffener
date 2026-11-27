@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.11.14)  27 NOV 2026 15:59
+This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.11.14)  27 NOV 2026 16:53
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1303,14 +1303,14 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 ] [18] [19] [20] [21]
 
-LaTeX Warning: Reference `tab:tau-max' on page 22 undefined on input line 1025.
+LaTeX Warning: Reference `tab:tau-max' on page 22 undefined on input line 1024.
 
 Excluding 'comment' comment. [22] [23] [24] Excluding 'comment' comment. [25]
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 [26]
-Overfull \hbox (12.03117pt too wide) in paragraph at lines 1344--1351
+Overfull \hbox (12.03117pt too wide) in paragraph at lines 1343--1350
 []\TU/Arial(0)/m/n/12 Sob tensão constante $\OML/cmm/m/it/12 ^^[[]$\TU/Arial(0)/m/n/12 , a integração da Equação ([]19[]) fornece $\OML/cmm/m/it/12 "\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 t\OT1/cmr/m/n/12 ) = [] []$\TU/Arial(0)/m/n/12 ,
  []
 
@@ -1318,7 +1318,7 @@ Overfull \hbox (12.03117pt too wide) in paragraph at lines 1344--1351
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 [27] [28] [29] [30] [31] [32]
-Overfull \hbox (38.66333pt too wide) detected at line 1752
+Overfull \hbox (38.66333pt too wide) detected at line 1751
 [][][]\OML/cmm/m/it/12 ^^[\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 t\OT1/cmr/m/n/12 ) = [] \OML/cmm/m/it/12 G[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 t\OT1/cmr/m/n/12 ) \OML/cmm/m/it/12 "\OT1/cmr/m/n/12 (0)[] + [][] []\OML/cmm/m/it/12 G[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 t \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 ^^\\OT1/cmr/m/n/12 ) + 2\OML/cmm/m/it/12 G[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 t \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 ^^\\OT1/cmr/m/n/12 ) \OML/cmm/m/it/12 "\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 ^^\\OT1/cmr/m/n/12 ) + 3\OML/cmm/m/it/12 G[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 t \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 ^^\\OT1/cmr/m/n/12 ) \OML/cmm/m/it/12 "\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 ^^\\OT1/cmr/m/n/12 )[] + 4\OML/cmm/m/it/12 G[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 t \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 ^^\\OT1/cmr/m/n/12 ) \OML/cmm/m/it/12 "\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 ^^\\OT1/cmr/m/n/12 )[][][] []\OML/cmm/m/it/12 ^^\:
  []
 
@@ -1327,7 +1327,7 @@ Cap\'{\i }tulo 3.
 [56
 
 ] [57] [58]
-Underfull \hbox (badness 1888) in paragraph at lines 3175--3180
+Underfull \hbox (badness 1888) in paragraph at lines 3174--3179
 \TU/Arial(0)/m/n/12 flexível-enrijecedor, considerando o comportamento viscoelástico do poliuretano.
  []
 
@@ -1342,7 +1342,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 File: pics/souza2008-geometria.png Graphic file (type bmp)
 <pics/souza2008-geometria.png>
  [68]
-Underfull \hbox (badness 1259) in paragraph at lines 3623--3628
+Underfull \hbox (badness 1259) in paragraph at lines 3622--3627
 []\TU/Arial(0)/m/n/12 A linha flexível é representada por uma rigidez flexional equivalente constante,
  []
 
@@ -1404,4 +1404,4 @@ Here is how much of TeX's memory you used:
  1348 hyphenation exceptions out of 8191
  113i,19n,121p,1078b,839s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on ifes8-tcc.xdv (111 pages, 2254520 bytes).
+Output written on ifes8-tcc.xdv (111 pages, 2254512 bytes).
