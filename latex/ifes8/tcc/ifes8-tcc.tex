@@ -4,6 +4,7 @@
 
 \usepackage{lastpage}           % Usado pelo exemplo de ficha catalográfica
 \usepackage[alf,abnt-full-initials=yes]{abntex2cite} % Esta opção é exigida pelas normas do ifes.
+\usepackage{comment}
 
 % Ajuste ABNT NBR 10520:2023 (Citações autor-data em caixa mista)
 \makeatletter
@@ -856,8 +857,8 @@ A dedução das tensões nesse regime baseia-se nas seguintes hipóteses
 Essas condições delimitam a dedução introdutória para uma viga elástica em flexão pura;
 não são todas adotadas no modelo deste trabalho. Da teoria de Euler-Bernoulli,
 mantém-se a hipótese de que as seções permanecem planas e perpendiculares ao eixo
-deformado. A metodologia inclui a força de tração no equilíbrio, admite rotações
-finitas e utiliza uma lei viscoelástica para o poliuretano. Por isso, a hipótese
+deformado. A neste trabalho inclui-se a força de tração no equilíbrio, admite-se rotações
+finitas e utiliza-se uma lei viscoelástica para o poliuretano. Por isso, a hipótese
 cinemática da viga não deve ser confundida com pequenas deflexões, ausência de
 esforço axial ou resposta elástica instantânea.
 
@@ -916,7 +917,7 @@ flexão:
 \end{equation}
 
 % 16/11/2026 - Mantida a fonte da deducao, sem repeti-la a cada definicao.
-em que $M$ é o momento fletor na seção considerada, $I$ é o momento de inércia da área
+Em que $M$ é o momento fletor na seção considerada, $I$ é o momento de inércia da área
 da seção transversal em relação à linha neutra, que passa pelo centroide da seção
 em uma viga reta, e $y$ é a distância da linha neutra ao ponto onde a tensão é
 calculada. O sinal negativo resulta da convenção de sinais
@@ -1022,6 +1023,9 @@ deve ser avaliada de acordo com o carregamento e a geometria.
 A Tabela~\ref{tab:tau-max} apresenta os valores máximos
 da tensão de cisalhamento para algumas seções usuais, sendo $A$ a área da seção.
 
+%Removendo tabela conforme comentários do professor - Alexandre, 27/11/2026
+
+\begin{comment}
 \begin{table}[h]
   \caption{Tensão máxima de cisalhamento devida à força cortante em vigas de
     diferentes seções transversais.}
@@ -1042,6 +1046,7 @@ da tensão de cisalhamento para algumas seções usuais, sendo $A$ a área da se
   \nota{Para a seção circular oca, considera-se parede de espessura inferior a,
     aproximadamente, um décimo do raio externo.}
 \end{table}
+\end{comment}
 
 A tensão de cisalhamento devida à cortante é pequena em comparação com a tensão
 normal de flexão quando a viga é longa em relação à sua altura. Como regra prática,
