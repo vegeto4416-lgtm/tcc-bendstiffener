@@ -45,6 +45,9 @@
 % \normalcaptionwidth
 % \captionwidth{\linewidth}
 
+%comandos para transformar seno e tangente em português
+\providecommand{\sin}{} \renewcommand{\sin}{\hspace{2pt}\mathrm{sen}}
+\providecommand{\tan}{} \renewcommand{\tan}{\hspace{2pt}\mathrm{tg}}
 
 %%% Define que todos os códigos fontes construídos com o ambiente
 %%% `lstlisting' terão uma borda simples.
@@ -781,7 +784,7 @@ possam provocar carregamento dinâmico.
 
 % 16/11/2026 - Atribuicao conjunta das relacoes de equilibrio e sintese para o projeto.
 Seguindo a convenção apresentada por \citeonline{Norton2013}, seja $q(x)$ a função
-que descreve o carregamento distribuído ao longo do eixo $x$ da viga. A força
+que descreve o carregamento distribuído ao longo do comprimento $x$ da viga. A força
 cortante $V(x)$ e o momento fletor $M(x)$ relacionam-se com $q(x)$ por:
 
 \begin{equation}
@@ -789,7 +792,7 @@ cortante $V(x)$ e o momento fletor $M(x)$ relacionam-se com $q(x)$ por:
   q(x) = \frac{\mathrm{d}V}{\mathrm{d}x} = \frac{\mathrm{d}^2 M}{\mathrm{d}x^2}.
 \end{equation}
 
-Integrando-se a Equação~(\ref{eq:q-V-M}) uma vez, obtém-se a força cortante e, uma
+Integrando-se o carregamento distribuído uma vez, obtém-se a força cortante e, uma
 segunda vez, o momento fletor:
 
 \begin{align}
