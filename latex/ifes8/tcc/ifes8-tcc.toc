@@ -26,13 +26,13 @@
 \contentsline {subsection}{\numberline {2.2.5}Limites de Aplicação da Teoria Linear}{32}{subsection.2.2.5}%
 \contentsline {subsection}{\numberline {2.2.6}Princípio da Superposição Modificado}{33}{subsection.2.2.6}%
 \contentsline {subsection}{\numberline {2.2.7}Rigidez}{34}{subsection.2.2.7}%
-\contentsline {section}{\numberline {2.3}Equações Diferenciais}{35}{section.2.3}%
+\contentsline {section}{\numberline {2.3}Equações Diferenciais}{36}{section.2.3}%
 \contentsline {subsection}{\numberline {2.3.1}Terminologia e Classificação}{36}{subsection.2.3.1}%
 \contentsline {subsection}{\numberline {2.3.2}Problemas de Valor Inicial e de Valor de Contorno}{37}{subsection.2.3.2}%
 \contentsline {subsection}{\numberline {2.3.3}Equações Lineares de Primeira Ordem}{38}{subsection.2.3.3}%
 \contentsline {subsection}{\numberline {2.3.4}Sistemas de Equações Lineares de Primeira Ordem}{39}{subsection.2.3.4}%
 \contentsline {subsection}{\numberline {2.3.5}Aplicação ao Sistema Linha Flexível-Enrijecedor}{41}{subsection.2.3.5}%
-\contentsline {section}{\numberline {2.4}Métodos Numéricos}{42}{section.2.4}%
+\contentsline {section}{\numberline {2.4}Métodos Numéricos}{43}{section.2.4}%
 \contentsline {subsection}{\numberline {2.4.1}Representação viscoelástica por série de Prony}{43}{subsection.2.4.1}%
 \contentsline {subsection}{\numberline {2.4.2}Ajuste de curvas por mínimos quadrados}{44}{subsection.2.4.2}%
 \contentsline {subsection}{\numberline {2.4.3}Expansão perturbativa em harmônicos}{46}{subsection.2.4.3}%
