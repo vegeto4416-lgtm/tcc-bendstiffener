@@ -20,8 +20,12 @@
 \usepackage{tikz}
 \usetikzlibrary[topaths]
 % 16/11/2026 - Forma de decisao para explicitar a convergencia no fluxograma.
-\usetikzlibrary{shapes.geometric}
+\usetikzlibrary{shapes.geometric,arrows.meta}
 \usepackage{mathtools}
+% 28/11/2026 - Unidades e diferenciais com a fonte romana da notacao matematica.
+\ifPDFTeX\else
+  \setmathrm{Latin Modern Roman}
+\fi
 \usepackage{xcolor}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
@@ -29,6 +33,7 @@
 \usepackage{eurosym}
 \usepackage{listings}
 \input{configlistings}
+\input{pics/esquemas-modelo}
 
 %%% Definição da linguagem padrão do documento (pacote babel) para
 %%% definir que certas porções do texto (como o resumo, por exemplo)
@@ -121,7 +126,7 @@
           2. Engenharia do petróleo.
           3. Equações diferenciais.
           4. Métodos numéricos.
-          I. Vinicius Erler de Souza Ramos.
+          I. Vinicius Erler de Sousa Ramos.
           II. Instituto Federal do Espírito Santo.
           III. Campus Vitória.
           IV. Título.
@@ -193,7 +198,7 @@ nos momentos em que a dedicação exigiu a nossa ausência.
 
 À memória de Giovani Elias Goronci, cuja presença, inspiração, força e afeto permancem vivos em mim.
 
-Ao nosso orientador, Vinícius Erler, agradecemos pela disponibilidade, pelas discussões e contribuições que
+Ao nosso orientador, Vinícius Erler de Sousa Ramos, agradecemos pela disponibilidade, pelas discussões e contribuições que
 permitiram essa pesquisa.
 
 Agradecemos também aos colegas e amigos que, de alguma forma, contribuíram para o desenvolvimento deste trabalho.
@@ -340,23 +345,22 @@ Agradecemos também aos colegas e amigos que, de alguma forma, contribuíram par
 % 20/11/2026 - Notacao efetivamente utilizada, incluindo significados distintos por contexto.
 \begin{simbolos}
   \simb{$A,\ A_e,\ A_{BS}$} -- Área da seção transversal e área de poliuretano do enrijecedor.
-  \simb{$A,\ldots,G$} -- Na notação geométrica da literatura: diâmetros $A$, $B$ e $G$ e comprimentos $C$, $D$, $E$ e $F$.
   \simb{$A_i,\ B_i$} -- Funções dos coeficientes angulares utilizadas na expansão do cortante.
   \simb{$a_n,\ b_n$} -- Coeficientes de cosseno e seno de uma representação harmônica.
-  \simb{$a_m$} -- Fator exponencial de atualização da memória viscoelástica.
+  \simb{$a_m$} -- Fator exponencial de atualiz  ação da memória viscoelástica.
   \simb{$a_k,\ p_k$} -- Coeficientes polinomiais nas escalas de deformação normalizada e original.
   \simb{$b,\ h$} -- Largura e altura de uma seção retangular, na teoria de vigas.
-  \simb{$b_i(t;\epsilon,\alpha)$} -- Funções da base temporal e perturbativa da solução estrutural.
+  \simb{$b_i(t;\epsilon_F,\alpha_\phi)$} -- Funções da base temporal e perturbativa da solução estrutural.
   \simb{$c$} -- Distância da linha neutra à fibra externa da seção.
-  \simb{$C_1,\ C_2$} -- Constantes de integração nas relações elementares entre carga, cortante e momento.
+  \simb{$c_V,\ c_M$} -- Constantes de integração nas relações elementares entre carga, cortante e momento.
   \simb{$C_0,\ C_1,\ C_2$} -- Na formulação harmônica: coeficientes flexurais constante, de armazenamento e de perda.
   \simb{$D,\ d$} -- Diâmetros externo e interno de uma seção anular, na notação geral.
   \simb{$D_b,\ D_e(s),\ D_i$} -- Diâmetro externo na base, diâmetro externo variável e diâmetro interno do enrijecedor.
-  \simb{$D_1,\ d_1$} -- Na figura geométrica de referência: diâmetro externo na base e diâmetro externo da linha.
+  \simb{$D_{\mathrm{ponta}},\ D_{\mathrm{linha}}$} -- Diâmetros externos na ponta do enrijecedor e da linha nas geometrias originais da literatura.
   \simb{$E$} -- Módulo de elasticidade longitudinal.
   \simb{$E_a,\ E_m$} -- Módulos das molas do sólido linear padrão.
   \simb{$EI,\ EI^*$} -- Rigidez à flexão elástica e rigidez à flexão complexa.
-  \simb{$EI_{PIPE}$} -- Rigidez flexional equivalente da linha, também indicada por $(EI)_{\mathrm{linha}}$.
+  \simb{$(EI)_{\mathrm{linha}}$} -- Rigidez flexional equivalente da linha.
   \simb{$\mathcal E[\cdot]$} -- Operador de resposta de deformação a um histórico de tensão.
   \simb{$F(t),\ F_0$} -- Força aplicada e seu valor médio.
   \simb{$f$} -- Frequência do carregamento harmônico.
@@ -368,23 +372,23 @@ Agradecemos também aos colegas e amigos que, de alguma forma, contribuíram par
   \simb{$G(0),\ G_1(0)$} -- Módulo longitudinal instantâneo previsto pela série de Prony.
   \simb{$G_{\infty},\ G_{01}$} -- Módulo longitudinal de longo prazo do modelo linear.
   \simb{$G_m,\ \tau_m$} -- Contribuição de módulo e tempo de relaxação do termo $m$ da série de Prony.
-  \simb{$G_k(t)$} -- Função de relaxação associada à potência $k$ da deformação na representação polinomial.
+  \simb{$G_k(t)$} -- Função de relaxação associada à potência $\kappa$ da deformação na representação polinomial.
   \simb{$G_{0k},\ G_{mk}$} -- Coeficientes de longo prazo e das parcelas exponenciais de $G_k(t)$.
   \simb{$G',\ G'',\ G^*$} -- Módulos longitudinais de armazenamento, de perda e complexo.
-  \simb{$h$} -- Passo de integração espacial na apresentação do método RK4.
-  \simb{$I,\ I_e,\ I_{BS}$} -- Segundo momento de área da seção; os índices $e$ e $BS$ identificam o enrijecedor.
+  \simb{$h$} -- Passo de integração espacial no método de Runge-Kutta de quarta ordem.
+  \simb{$I,\ I_e$} -- Segundo momento de área de uma seção e da área de poliuretano do enrijecedor.
   \simb{$i$} -- Unidade imaginária nas expressões complexas; também utilizado como índice conforme o contexto.
   \simb{$J(t)$} -- Função de fluência do material.
   \simb{$J_0,\ J_{\infty}$} -- Valores instantâneo e de longo prazo da função de fluência.
-  \simb{$J,\ S,\ S_{\mathrm{red}}$} -- Funções objetivo de mínimos quadrados e função reduzida após o ajuste das amplitudes.
-  \simb{$k,\ \kappa$} -- Curvatura do eixo do conjunto.
-  \simb{$k_1,\ldots,k_4$} -- Avaliações intermediárias do método RK4; não são curvaturas nessa notação.
+  \simb{$S,\ S_{\mathrm{rel}},\ S_{\mathrm{red}}$} -- Função objetivo genérica de mínimos quadrados, função normalizada das curvas de relaxação e função reduzida após o ajuste das amplitudes.
+  \simb{$\kappa$} -- Curvatura do eixo do conjunto.
+  \simb{$k_1,\ldots,k_4$} -- Avaliações intermediárias do método de Runge-Kutta de quarta ordem.
   \simb{$L,\ L_e$} -- Comprimento total do domínio e comprimento ocupado pelo enrijecedor.
+  \simb{$L_{\mathrm{livre}}$} -- Comprimento adicional de linha registrado nas geometrias originais da literatura.
   \simb{$L_{\mathrm{cil}},\ L_{\mathrm{con}}$} -- Comprimentos dos trechos cilíndrico e cônico.
-  \simb{$L_1,\ L_2,\ L_{BS}$} -- Na figura geométrica de referência: comprimentos cilíndrico, cônico e total do enrijecedor.
   \simb{$M,\ M_e,\ M_{\mathrm{linha}}$} -- Momento fletor total e contribuições do enrijecedor e da linha.
   \simb{$M_0$} -- Momento inicial no tiro temporal; na expansão harmônica, coeficiente constante do momento.
-  \simb{$\mathrm{MBR}$} -- Raio mínimo admissível de curvatura da linha.
+  \simb{$\mathrm{MBR}$} -- Menor raio de curvatura admissível da linha.
   \simb{$\mathrm{MAE},\ \mathrm{RMSE}$} -- Erro absoluto médio e raiz do erro quadrático médio.
   \simb{$N,\ N_h$} -- Número de termos de Prony e número de harmônicos retidos.
   \simb{$n_i$} -- Número de pontos da curva de relaxação $i$.
@@ -405,7 +409,7 @@ Agradecemos também aos colegas e amigos que, de alguma forma, contribuíram par
   \simb{$y_i,\ \widehat y_i$} -- Valor observado e valor previsto pelo modelo no ajuste genérico.
   \simb{$Z$} -- Módulo de resistência da seção transversal.
   \simb{$z$} -- Deformação normalizada, $z=\varepsilon/\varepsilon_{\mathrm{ref}}$.
-  \simb{$\alpha$} -- Amplitude relativa da variação do ângulo de contorno; na figura de equilíbrio da fonte, indica um ângulo local.
+  \simb{$\alpha_\phi$} -- Amplitude relativa da variação do ângulo de contorno.
   \simb{$\beta$} -- Ângulo entre a força aplicada e a tangente na extremidade do domínio.
   \simb{$\gamma$} -- Diferença de fase entre os carregamentos de força e ângulo.
   \simb{$\delta(\omega)$} -- Defasagem entre tensão e deformação na resposta harmônica do material.
@@ -413,26 +417,27 @@ Agradecemos também aos colegas e amigos que, de alguma forma, contribuíram par
   \simb{$\Delta t$} -- Incremento de tempo.
   \simb{$\Delta\varepsilon$} -- Amplitude da deformação harmônica.
   \simb{$\Delta\sigma_i$} -- Diferença entre as tensões máxima e mínima usada na ponderação da curva $i$.
-  \simb{$\epsilon$} -- Parâmetro perturbativo; na aplicação, amplitude relativa da variação da força.
+  \simb{$\epsilon_F$} -- Amplitude relativa da variação da força, utilizada como parâmetro perturbativo.
   \simb{$\varepsilon$} -- Deformação longitudinal do material.
   \simb{$\varepsilon_0,\ \varepsilon_i$} -- Deformação imposta no ensaio; $\varepsilon_0$ também indica a média na expressão harmônica.
   \simb{$\varepsilon_{\mathrm{ref}}$} -- Deformação de referência usada na normalização da regressão polinomial.
   \simb{$\varepsilon_{\mathrm{ext}}$} -- Deformação na fibra externa do poliuretano.
   \simb{$\varepsilon_{\mathrm{lim}}$} -- Limite de deformação adotado para verificação de projeto.
   \simb{$\eta$} -- Distância de uma fibra ao eixo neutro.
-  \simb{$\theta$} -- Ângulo relativo entre força e tangente; em outras convenções do referencial, rotação da seção.
+  \simb{$\theta$} -- Ângulo relativo entre a força e a tangente ao eixo do conjunto.
   \simb{$\theta_F,\ \theta_0$} -- Direção da força e ângulo relativo da configuração de referência.
   \simb{$\kappa_i,\ \phi_i$} -- Coeficientes perturbativos da curvatura e do ângulo.
   \simb{$\kappa_{\max},\ \kappa_{\min}$} -- Extremos de curvatura em cada seção ao longo do ciclo.
   \simb{$\kappa_{\mathrm{abs}}$} -- Máxima curvatura absoluta em cada seção ao longo do ciclo.
-  \simb{$\lambda$} -- Fator de amortecimento da correção de Newton.
+  \simb{$\lambda$} -- Fator de amortecimento da correção do método de Newton.
   \simb{$\mu$} -- Coeficiente de viscosidade dos amortecedores dos modelos mecânicos.
   \simb{$\mu(x)$} -- Fator integrante na solução de uma equação diferencial linear de primeira ordem.
   \simb{$\rho$} -- Raio de curvatura.
   \simb{$\sigma,\ \sigma_x$} -- Tensão normal e tensão normal longitudinal de flexão.
   \simb{$\sigma_0,\ \sigma_{0i}$} -- Tensão imposta na fluência e termo de tensão de longo prazo do ajuste de Prony da curva $i$, respectivamente.
   \simb{$\sigma_{mi},\ \widehat\sigma_i$} -- Coeficientes de tensão de Prony e tensão ajustada para a curva $i$.
-  \simb{$\tau$} -- Tensão de cisalhamento; como variável de integração, instante passado.
+  \simb{$\tau$} -- Instante passado nas integrais de memória do material.
+  \simb{$\tau_{\mathrm{cis}}$} -- Tensão de cisalhamento na teoria de vigas.
   \simb{$\tau_R,\ \tau_C$} -- Tempo de relaxação e tempo de retardo dos modelos mecânicos.
   \simb{$\phi(s,t),\ \phi_L(t)$} -- Ângulo da tangente ao eixo e ângulo prescrito na extremidade.
   \simb{$\phi_0,\ \phi_{0L}$} -- Ângulo da configuração de referência e valor médio prescrito na extremidade.
@@ -446,7 +451,8 @@ Agradecemos também aos colegas e amigos que, de alguma forma, contribuíram par
   \simb{$\mathbf W$} -- Matriz diagonal dos pesos de mínimos quadrados.
   \simb{$\mathbf X,\ \mathbf C$} -- Vetor de incógnitas e vetor de constantes na solução de sistemas lineares de EDOs.
   \simb{$\boldsymbol z$} -- Vetor de estado dos trinta coeficientes de curvatura e trinta de ângulo.
-  \simb{$\boldsymbol\Phi$} -- Matriz fundamental de um sistema linear de EDOs; na reconstrução, matriz dos coeficientes angulares.
+  \simb{$\boldsymbol\Phi$} -- Matriz fundamental de um sistema linear de EDOs.
+  \simb{$\boldsymbol{\mathcal P}$} -- Matriz dos coeficientes angulares na reconstrução.
   \simb{$\boldsymbol{\mathcal C}$} -- Matriz dos coeficientes de curvatura na reconstrução.
   \simb{$i,\ j,\ k,\ m,\ n,\ \ell$} -- Índices de curvas, pontos, potências, termos de Prony, harmônicos ou passos, conforme a expressão.
   \simb{$\mathrm{tol}$} -- Tolerância numérica do critério de convergência.
@@ -491,15 +497,24 @@ possíveis consequências ambientais \cite{ANP2023}.
 % atribuído pelo nome de \emph{riser} e é caracterizado pela forte resposta dinâmica, enquanto o trecho estático
 % é o restante da linha flexível que permanece em contato com o leito marinho e é chamado de \emph{flowline}.
 
-% Apresenta os risers flexíveis e a função dos enrijecedores à flexão.
-Entre os componentes dessa infraestrutura estão os \emph{risers} flexíveis, que conectam as instalações 
-submarinas às unidades de produção, como as FPSO -- \emph{Floating Production Storage and Offloading} e 
-FPU -- \emph{Floating Production Unit}. Sua flexibilidade permite acomodar movimentos da unidade flutuante, mas
-a conexão com estruturas mais rígidas constitui regiões mais críticas, sujeitas a maiores concentrações de 
-esforços e deformações. Para controlar a curvatura nessa transição, empregam-se enrijecedores à flexão, cuja 
-geometria cônica proporciona uma variação gradual de rigidez do conjunto linha flexível-enrijecedor 
-\cite{Caire2011,Lopes2025}. Uma visualização do enrijecedor instalado juntamente com a linha flexível que 
-adentra o mar é apresentada na Figura \ref{fig:enrijecedor_flexao}.
+% 27/11/2026 - Definicoes de riser e enrijecedor antes de discutir sua funcao estrutural.
+Entre os componentes dessa infraestrutura estão os \emph{risers}, dutos que
+transportam fluidos entre instalações submarinas e unidades de produção.
+O termo identifica o trecho que se eleva do fundo do mar até a unidade,
+distinguindo-o do trecho de duto que permanece apoiado no leito marinho.
+Nos \emph{risers} flexíveis, a construção em camadas permite acomodar os
+movimentos da unidade flutuante, como uma FPSO -- \emph{Floating Production
+Storage and Offloading} -- ou uma FPU -- \emph{Floating Production Unit}
+\cite{Caire2011,Lopes2025}.
+
+Na conexão com uma estrutura mais rígida, essa flexibilidade pode favorecer
+a concentração de curvaturas. O enrijecedor à flexão é um acessório instalado
+ao redor da linha nessa região, geralmente constituído por um corpo de
+poliuretano com base de maior diâmetro e perfil predominantemente cônico.
+Sua seção diminui ao longo da linha, proporcionando uma transição gradual
+da rigidez do conjunto e controlando a flexão próxima à conexão
+\cite{Caire2011,Lane1995}. A Figura~\ref{fig:enrijecedor_flexao} apresenta
+um enrijecedor instalado junto à linha flexível.
 
 % % Destaca a severidade do ambiente offshore.
 % O trecho dinâmico das linhas flexíveis está sempre sujeito à ação de forças hidrodinâmicas relacionadas à 
@@ -797,11 +812,11 @@ Integrando-se o carregamento distribuído uma vez, obtém-se a força cortante e
 segunda vez, o momento fletor:
 
 \begin{align}
-  V(x) &= \int q(x)\,\mathrm{d}x + C_1, \label{eq:V-integral}\\
-  M(x) &= \int V(x)\,\mathrm{d}x + C_2, \label{eq:M-integral}
+  V(x) &= \int q(x)\,\mathrm{d}x + c_V, \label{eq:V-integral}\\
+  M(x) &= \int V(x)\,\mathrm{d}x + c_M, \label{eq:M-integral}
 \end{align}
 
-em que $C_1$ e $C_2$ são constantes de integração, determinadas pelas condições de
+em que $c_V$ e $c_M$ são constantes de integração, determinadas pelas condições de
 contorno do problema. Em termos geométricos, a
 diferença entre as forças cortantes em dois pontos quaisquer é igual à área sob a curva
 do carregamento distribuído entre eles, e a diferença entre os momentos fletores em dois
@@ -1005,7 +1020,7 @@ a uma distância $y_1$ da linha neutra é dada por:
 
 \begin{equation}
   \label{eq:tau-flexao}
-  \tau = \frac{V Q}{I b},
+  \tau_{\mathrm{cis}} = \frac{V Q}{I b},
 \end{equation}
 
 em que $b$ é a largura da seção transversal em $y_1$ e $Q$ é o momento estático, em
@@ -1021,8 +1036,6 @@ cisalhamento devida à força cortante é nula na superfície e máxima na linha
 ao contrário da tensão normal de flexão, que é nula na linha neutra e máxima na
 superfície. Por isso, a combinação das duas tensões em um elemento qualquer da seção
 deve ser avaliada de acordo com o carregamento e a geometria.
-A Tabela~\ref{tab:tau-max} apresenta os valores máximos
-da tensão de cisalhamento para algumas seções usuais, sendo $A$ a área da seção.
 
 %Removendo tabela conforme comentários do professor - Alexandre, 27/11/2026
 
@@ -1093,18 +1106,18 @@ integrando-se duas vezes, obtém-se o conjunto:
   \frac{q}{E I} &= \frac{\mathrm{d}^4 y}{\mathrm{d}x^4}, \label{eq:viga-q}\\
   \frac{V}{E I} &= \frac{\mathrm{d}^3 y}{\mathrm{d}x^3}, \label{eq:viga-V}\\
   \frac{M}{E I} &= \frac{\mathrm{d}^2 y}{\mathrm{d}x^2}, \label{eq:viga-M}\\
-  \theta        &= \frac{\mathrm{d}y}{\mathrm{d}x}, \label{eq:viga-theta}\\
+  \phi        &= \frac{\mathrm{d}y}{\mathrm{d}x}, \label{eq:viga-theta}\\
   y             &= f(x), \label{eq:viga-y}
 \end{align}
 
-em que $\theta$ é a rotação da seção. O único parâmetro de material nessas equações é o
+em que $\phi$ é a rotação da seção. O único parâmetro de material nessas equações é o
 módulo de elasticidade $E$, que define a rigidez do material.
 A determinação da função de deflexão é, portanto, um exercício de integração: a função
 de carregamento $q$ é normalmente conhecida e as constantes de integração são obtidas
 a partir das condições de contorno da configuração particular da viga.
 Para uma viga engastada em $x = 0$, por exemplo, as
 condições de contorno são deflexão e rotação nulas no engaste, $y(0) = 0$ e
-$\theta(0) = 0$. Na extremidade livre, momento e cortante são nulos somente
+$\phi(0) = 0$. Na extremidade livre, momento e cortante são nulos somente
 quando não há momento ou força ali aplicados.
 
 Quando a seção transversal varia ao longo do comprimento, o produto $E I$ deixa de
@@ -1772,7 +1785,7 @@ tempo ou da frequência. Considera-se, como hipótese simplificadora, que a resp
 viscoelástica é simétrica em tração e compressão; nesse caso, o eixo neutro passa pelo
 centroide da área da seção para qualquer instante, premissa
 adotada na Seção~\ref{sec:premissas-adotadas}. Sendo $\eta$ a distância ao eixo
-neutro, a deformação é proporcional à curvatura, $\varepsilon(\eta, s, t) = \eta\,k(s,t)$,
+neutro, a deformação é proporcional à curvatura, $\varepsilon(\eta, s, t) = \eta\,\kappa(s,t)$,
 e o equilíbrio de momentos na seção, somando-se as contribuições do duto flexível
 (índice $PIPE$) e do enrijecedor (índice $BS$), é
 
@@ -1783,17 +1796,17 @@ e o equilíbrio de momentos na seção, somando-se as contribuições do duto fl
 \end{equation}
 
 Adotando-se para o enrijecedor a equação constitutiva integral
-(\ref{eq:ve-relaxacao-integral}) e rigidez à flexão $EI_{PIPE}$ constante ao longo do
+(\ref{eq:ve-relaxacao-integral}) e rigidez à flexão $(EI)_{\mathrm{linha}}$ constante ao longo do
 comprimento para o duto, obtém-se a relação entre momento fletor e curvatura
 \cite{Caire2011}
 
 \begin{equation}
   \label{eq:ve-M-k}
-  M(s,t) = \left[EI_{PIPE} + I_{BS}(s)\,G(0)\right]k(s,t)
-  + I_{BS}(s)\int_0^t \frac{\partial G(t - \tau)}{\partial (t - \tau)}\,k(s,\tau)\,\mathrm{d}\tau,
+  M(s,t) = \left[(EI)_{\mathrm{linha}} + I_e(s)\,G(0)\right]\kappa(s,t)
+  + I_e(s)\int_0^t \frac{\partial G(t - \tau)}{\partial (t - \tau)}\,\kappa(s,\tau)\,\mathrm{d}\tau,
 \end{equation}
 
-em que $I_{BS}(s) = \int_{A_{BS}} \eta^2\,\mathrm{d}A$ é o segundo momento de área do
+em que $I_e(s) = \int_{A_{BS}} \eta^2\,\mathrm{d}A$ é o segundo momento de área do
 enrijecedor e $s$ é a coordenada ao longo do eixo. Em $t = 0$ a integral se anula e a
 relação é a do caso linear elástico, com $G(0)$ no papel do módulo de elasticidade do
 enrijecedor. Para uma curvatura imposta e mantida constante, a integral
@@ -1801,16 +1814,16 @@ resulta em $\left[G(t) - G(0)\right]k$, e a Equação~(\ref{eq:ve-M-k}) se reduz
 
 \begin{equation}
   \label{eq:ve-rigidez-relaxada}
-  M(s,t) = \left[EI_{PIPE} + G(t)\,I_{BS}(s)\right]k,
+  M(s,t) = \left[(EI)_{\mathrm{linha}} + G(t)\,I_e(s)\right]k,
 \end{equation}
 
-isto é, a rigidez efetiva do conjunto decai de $EI_{PIPE} + G(0)\,I_{BS}(s)$, em $t = 0$,
-até $EI_{PIPE} + G_{\infty}\,I_{BS}(s)$, para $t \to \infty$. Como $I_{BS}$ varia com $s$
+isto é, a rigidez efetiva do conjunto decai de $(EI)_{\mathrm{linha}} + G(0)\,I_e(s)$, em $t = 0$,
+até $(EI)_{\mathrm{linha}} + G_{\infty}\,I_e(s)$, para $t \to \infty$. Como $I_e$ varia com $s$
 pelo formato cônico do enrijecedor, a rigidez é função do tempo e da posição.
 
 Derivando-se a Equação~(\ref{eq:ve-M-k}) em relação a $s$ e utilizando a relação de
 equilíbrio entre momento e cortante, obtém-se uma equação integro-diferencial de
-equilíbrio em $k$, que, somada às equações geométricas do sistema, forma um sistema de
+equilíbrio em $\kappa$, que, somada às equações geométricas do sistema, forma um sistema de
 quatro equações para o problema de valor de contorno, com a memória presente na
 relação constitutiva. A avaliação direta do histórico a cada instante pode
 aumentar o custo da solução, enquanto a descrição em frequência dispensa
@@ -1819,46 +1832,46 @@ A formulação no domínio do tempo, com
 variáveis internas, é tratada na Subseção~\ref{subsec:integracao-temporal}, e a
 formulação harmônica é desenvolvida a seguir.
 
-% 16/11/2026 - Mantida a interpretacao fisica; montagem global concentrada na metodologia.
+% 28/11/2026 - Interpretacao fisica ligada ao sistema harmonico no referencial.
 No regime harmônico, a curvatura é escrita como uma soma de componentes constantes e
 senoidais e cossenoidais de frequências $\omega$, $2\omega$ e $3\omega$, conforme a
 expansão em perturbação da Subseção~\ref{subsec:expansao-perturbativa}. Para uma componente de
-frequência $n\omega$, com curvatura $k(s,t) = k_s\sin n\omega t + k_c\cos n\omega t$, a
+frequência $n\omega$, com curvatura $\kappa(s,t) = \kappa_{\mathrm{sen}}\sin n\omega t + \kappa_{\mathrm{cos}}\cos n\omega t$, a
 aplicação das respostas às histórias senoidal e cossenoidal da
 Subseção~\ref{sub:regime-harmonico} ao material do enrijecedor fornece as componentes do
 momento
 
 \begin{equation}
   \label{eq:ve-rigidez-bloco}
-  \begin{bmatrix} M_s \\ M_c \end{bmatrix}
+  \begin{bmatrix} M_{\mathrm{sen}} \\ M_{\mathrm{cos}} \end{bmatrix}
   =
   \begin{bmatrix}
     C_1(s, n\omega) & -C_2(s, n\omega) \\
     C_2(s, n\omega) & C_1(s, n\omega)
   \end{bmatrix}
-  \begin{bmatrix} k_s \\ k_c \end{bmatrix},
+  \begin{bmatrix} \kappa_{\mathrm{sen}} \\ \kappa_{\mathrm{cos}} \end{bmatrix},
 \end{equation}
 
 em que os termos fora da diagonal representam a defasagem entre momento e curvatura
 \cite{Caire2011}. O
-coeficiente $C_1 = EI_{PIPE} + G'(n\omega)\,I_{BS}(s)$ é a rigidez em fase com a
-curvatura, e o coeficiente $C_2 = G''(n\omega)\,I_{BS}(s)$ é a rigidez defasada, associada à
+coeficiente $C_1 = (EI)_{\mathrm{linha}} + G'(n\omega)\,I_e(s)$ é a rigidez em fase com a
+curvatura, e o coeficiente $C_2 = G''(n\omega)\,I_e(s)$ é a rigidez defasada, associada à
 dissipação. Os dois são, respectivamente, a parte real e a parte imaginária de uma rigidez
 à flexão complexa,
 
 \begin{equation}
   \label{eq:ve-rigidez-complexa}
-  EI^{*}(s, n\omega) = EI_{PIPE} + G^{*}(n\omega)\,I_{BS}(s) = C_1 + i\,C_2,
+  EI^{*}(s, n\omega) = (EI)_{\mathrm{linha}} + G^{*}(n\omega)\,I_e(s) = C_1 + i\,C_2,
 \end{equation}
 
 em que $G^{*} = G' + i\,G''$ é o módulo complexo da Equação~(\ref{eq:modulo-complexo}).
 Como o duto contribui apenas com rigidez elástica, a razão $C_2/C_1$ é menor que
 $G''/G'$: o fator de perda da seção composta é menor que o do poliuretano isolado. Os
 termos de frequência nula, associados aos valores médios, utilizam o módulo relaxado, e o
-coeficiente correspondente é $C_0(s) = EI_{PIPE} + G_{\infty}\,I_{BS}(s)$.
+coeficiente correspondente é $C_0(s) = (EI)_{\mathrm{linha}} + G_{\infty}\,I_e(s)$.
 A dependência de $C_1$ e $C_2$ em relação a
 $\omega$ vem dos módulos $G'$ e $G''$, e a dependência de todos em relação a $s$ vem de
-$I_{BS}(s)$. Resultam, assim, os coeficientes variáveis do sistema de equações
+$I_e(s)$. Resultam, assim, os coeficientes variáveis do sistema de equações
 diferenciais discutido na Seção~\ref{sec:equacoes-diferenciais}. A montagem da matriz
 global de rigidez e a distinção entre acoplamento de fase e acoplamento geométrico são
 apresentadas na Subseção~\ref{sec:governo-linear-frequencia}.
@@ -2033,17 +2046,27 @@ rigidez ao longo do comprimento (Subseção~\ref{sub:edo-enrijecedor}).
 \subsection{Sistemas de Equações Lineares de Primeira Ordem}
 \label{sub:sistemas-lineares}
  
+% 27/11/2026 - Significado dos vetores, matrizes e indices utilizados na formulacao.
+As variáveis de um sistema podem ser reunidas em um vetor coluna e seus
+coeficientes em uma matriz. Na notação $A_{ij}$, o primeiro índice identifica
+a linha e o segundo identifica a coluna, de modo que cada linha representa
+uma equação e cada coluna se associa a uma incógnita. O sobrescrito
+$\mathsf T$ indica transposição, que troca linhas por colunas.
+Essa organização algébrica será utilizada para os coeficientes harmônicos
+e para o método do tiro, conforme a apresentação de sistemas de
+\citeonline{Zill2001v2}.
+
 % 16/11/2026 - Atribuicoes consolidadas para sistemas lineares e sua solucao.
 Uma equação de ordem superior pode ser reescrita como um sistema de equações de primeira
 ordem, adotando-se como novas variáveis a função e suas derivadas até a ordem $n - 1$
 \cite{Zill2001v2}. A deflexão da viga é um exemplo direto: as
 Equações~(\ref{eq:viga-q}) a (\ref{eq:viga-theta}) já definem as variáveis $y$,
-$\theta = y'$, $M/EI = y''$ e $V/EI = y'''$ e, para $EI$ constante,
+$\phi = y'$, $M/EI = y''$ e $V/EI = y'''$ e, para $EI$ constante,
 
 \begin{equation}
   \label{eq:viga-sistema}
   \frac{\mathrm{d}}{\mathrm{d}x}
-  \begin{bmatrix} y \\ \theta \\ M/EI \\ V/EI \end{bmatrix}
+  \begin{bmatrix} y \\ \phi \\ M/EI \\ V/EI \end{bmatrix}
   =
   \begin{bmatrix}
     0 & 1 & 0 & 0 \\
@@ -2051,7 +2074,7 @@ $\theta = y'$, $M/EI = y''$ e $V/EI = y'''$ e, para $EI$ constante,
     0 & 0 & 0 & 1 \\
     0 & 0 & 0 & 0
   \end{bmatrix}
-  \begin{bmatrix} y \\ \theta \\ M/EI \\ V/EI \end{bmatrix}
+  \begin{bmatrix} y \\ \phi \\ M/EI \\ V/EI \end{bmatrix}
   +
   \begin{bmatrix} 0 \\ 0 \\ 0 \\ q/EI \end{bmatrix}.
 \end{equation}
@@ -2178,12 +2201,12 @@ seção variável ao longo do comprimento, em razão do formato cônico do enrij
 A viga é inicialmente reta. Seja $s$ o comprimento de arco medido a partir da extremidade
 engastada, com $0 \le s \le L$. As coordenadas cartesianas $x(s)$ e $y(s)$ do eixo
 deformado e o ângulo de inclinação $\phi(s)$ da tangente em relação ao eixo $x$ se
-relacionam com a curvatura $k(s)$ por
+relacionam com a curvatura $\kappa(s)$ por
 
 \begin{align}
   \frac{\mathrm{d}x}{\mathrm{d}s} &= \cos\phi(s), \label{eq:geo-x}\\
   \frac{\mathrm{d}y}{\mathrm{d}s} &= \sin\phi(s), \label{eq:geo-y}\\
-  \frac{\mathrm{d}\phi}{\mathrm{d}s} &= k(s), \label{eq:geo-phi}
+  \frac{\mathrm{d}\phi}{\mathrm{d}s} &= \kappa(s), \label{eq:geo-phi}
 \end{align}
 
 em que, nesta subseção, $x$ e $y$ designam as coordenadas do eixo deformado
@@ -2195,7 +2218,7 @@ subseções anteriores.
   \centering
   \caption{Esquema do sistema linha flexível-enrijecedor sob a força de topo $F$: o eixo
     deformado é descrito pelo comprimento de arco $s$, pelo ângulo de inclinação $\phi(s)$
-    e pela curvatura $k = \mathrm{d}\phi/\mathrm{d}s$.}
+    e pela curvatura $\kappa = \mathrm{d}\phi/\mathrm{d}s$.}
   \label{fig:esquema-enrijecedor}
   \begin{tikzpicture}[x=1cm,y=1cm,line cap=round,>=stealth]
     % engaste em s = 0
@@ -2232,15 +2255,15 @@ Pelo equilíbrio, o momento fletor $M(s)$ e a força cortante $V(s)$ se relacion
 $\mathrm{d}M/\mathrm{d}s = V$ e, pela teoria de Euler-Bernoulli
 com material linear elástico, $M = EI(s)\,k$, em que a rigidez à flexão do conjunto é a
 soma das parcelas da linha e do enrijecedor, $EI(s) = EI_{\mathrm{linha}} +
-EI_{BS}(s)$. Para a força de topo atuando na direção da tangente
-à extremidade, caso que corresponde a $\alpha = 0$,
+EI_e(s)$. Para a força de topo atuando na direção da tangente
+à extremidade, caso que corresponde a $\beta = 0$,
 tem-se $V(s) = -F\sin\!\big(\phi_L - \phi(s)\big)$ e a derivação de $M = EI(s)\,k$ em
 relação a $s$ conduz a
 
 \begin{equation}
   \label{eq:dk-ds-estatica}
-  \frac{\mathrm{d}k}{\mathrm{d}s}
-  = -\frac{1}{EI(s)}\left[\frac{\mathrm{d}EI(s)}{\mathrm{d}s}\,k(s)
+  \frac{\mathrm{d}\kappa}{\mathrm{d}s}
+  = -\frac{1}{EI(s)}\left[\frac{\mathrm{d}EI(s)}{\mathrm{d}s}\,\kappa(s)
   + F\sin\!\big(\phi_L - \phi(s)\big)\right],
 \end{equation}
 
@@ -2253,16 +2276,16 @@ sujeita às condições de contorno
 
 As Equações~(\ref{eq:geo-x}) a (\ref{eq:geo-phi}) e (\ref{eq:dk-ds-estatica}) formam um
 sistema de quatro EDOs não lineares de primeira ordem nas incógnitas $x$, $y$, $\phi$ e
-$k$, com quatro condições impostas em $s = 0$ e $s = L$, isto é, um PVC.
+$\kappa$, com quatro condições impostas em $s = 0$ e $s = L$, isto é, um PVC.
 A não linearidade provém dos termos $\cos\phi$, $\sin\phi$ e
 $\sin(\phi_L - \phi)$, razão pela qual o princípio da superposição e a solução geral
 das subseções anteriores não se aplicam ao sistema completo. A
-Equação~(\ref{eq:dk-ds-estatica}), porém, é linear em $k$ e tem a forma da
+Equação~(\ref{eq:dk-ds-estatica}), porém, é linear em $\kappa$ e tem a forma da
 Equação~(\ref{eq:linear-1}), com $P(s) = EI'(s)/EI(s)$. Como $\int P\,\mathrm{d}s =
 \ln EI(s)$, o fator de integração da Equação~(\ref{eq:fator-integracao}) é o próprio
 $EI(s)$, e a equação equivale a $\mathrm{d}(EI\,k)/\mathrm{d}s = V$, ou seja, a
 $\mathrm{d}M/\mathrm{d}s = V$, relação de equilíbrio da qual se partiu. Como $V$ depende
-de $\phi$, que por sua vez depende de $k$ pela Equação~(\ref{eq:geo-phi}), essa
+de $\phi$, que por sua vez depende de $\kappa$ pela Equação~(\ref{eq:geo-phi}), essa
 integração não fornece a solução em forma fechada.
  
 % 16/11/2026 - Removido o desenvolvimento harmonico duplicado; preservado o exemplo de PVC.
@@ -2418,20 +2441,20 @@ $\mathbf{W} = \mathrm{diag}(w_i)$. Na prática, a solução é obtida por algori
 em fatorações da matriz $\mathbf{A}$, e não pela formação explícita das equações normais,
 por terem melhor comportamento numérico. Também é possível impor restrições aos
 parâmetros, como a não negatividade dos coeficientes $G_m$, que representam parcelas de
-módulo e têm, por isso, significado físico; o problema continua sendo de minimização, mas
+módulo e têm, por isso, significado físico. O problema continua sendo de minimização, mas
 exige algoritmos específicos para parâmetros limitados.
 
 % 17/11/2026 - Distincao entre linearidade da regressao e linearidade constitutiva.
 Ser linear nos parâmetros não significa representar um material linear.
-Um polinômio como $\sigma=G_1\varepsilon+G_2\varepsilon^2$ é linear nos
-coeficientes $G_1$ e $G_2$, embora sua relação entre tensão e deformação
-seja não linear quando $G_2\neq0$. Por isso, a identificação dos coeficientes
+Uma representação polinomial é linear nos coeficientes ajustados, embora
+possa descrever uma relação não linear entre tensão e deformação.
+Por isso, a identificação dos coeficientes
 do PSM pode usar mínimos quadrados lineares. As restrições também dependem
 da grandeza ajustada: exigir amplitudes de relaxação não negativas não
 implica impor a mesma condição a todos os coeficientes de um polinômio.
 
 Quando o modelo é não linear nos parâmetros, como na série de Prony com os tempos de
-relaxação $\tau_m$ também desconhecidos, a minimização é iterativa: a cada passo, o modelo
+relaxação $\tau_m$ também desconhecidos, a minimização é iterativa. A cada passo, o modelo
 é linearizado em torno da estimativa atual e calcula-se uma correção, de forma análoga ao
 método de Newton apresentado na Subseção~\ref{subsec:metodo-tiro}. Os métodos de região de
 confiança limitam o tamanho do passo a uma região em que a linearização é considerada
@@ -2442,8 +2465,8 @@ limites inferiores e superiores à busca.
 % 17/11/2026 - Fundamentacao do ajuste combinado de amplitudes e tempos.
 Quando as amplitudes são lineares e os tempos são não lineares, não é necessário
 procurar todos os parâmetros da mesma maneira. Para cada tentativa dos tempos
-$\boldsymbol\tau$, resolve-se o ajuste linear das amplitudes $\mathbf c$;
-o menor erro obtido é então usado na busca dos tempos. Com amplitudes
+$\boldsymbol\tau$, resolve-se o ajuste linear das amplitudes $\mathbf c$.
+O menor erro obtido é então usado na busca dos tempos. Com amplitudes
 não negativas, esse procedimento define
 
 \begin{equation}
@@ -2464,7 +2487,7 @@ com $\varepsilon_{\mathrm{ref}}>0$, ajustam-se potências de $z$ em vez
 das potências de deformações muito pequenas. Se $a_k$ é o coeficiente de
 $z^k$, o coeficiente $p_k$ da potência original é
 $p_k=a_k/\varepsilon_{\mathrm{ref}}^k$. A conversão de volta preserva
-o polinômio físico; não transforma uma resposta não linear em linear.
+o polinômio físico, sem transformar uma resposta não linear em linear.
 
 A qualidade do ajuste é avaliada por medidas dos resíduos, como a raiz do erro quadrático médio, o erro
 absoluto médio e o coeficiente de determinação, definidos na
@@ -2487,16 +2510,18 @@ por uma expansão da forma
 \begin{equation}
   u(s,t) =
   u_0(s,t) +
-  \epsilon u_1(s,t) +
-  \epsilon^2 u_2(s,t) + \cdots,
+  \epsilon_F u_1(s,t) +
+  \epsilon_F^2 u_2(s,t) + \cdots,
   \label{eq:expansao-perturbativa}
 \end{equation}
 
-em que $\epsilon$ representa um parâmetro de perturbação e os
+em que $\epsilon_F$ representa a amplitude relativa da força utilizada como
+parâmetro de perturbação e os
 termos $u_j$ correspondem às diferentes ordens da aproximação.
 
 No modelo implementado, a formulação também considera o parâmetro
-$\alpha$, de modo que os coeficientes de curvatura e de ângulo são
+$\alpha_\phi$, que representa a amplitude relativa da variação do ângulo
+prescrito na extremidade. Os coeficientes de curvatura e de ângulo são
 organizados conforme as ordens perturbativas associadas a esses
 parâmetros. A dependência temporal periódica é representada por
 componentes harmônicas, permitindo expressar as variáveis como
@@ -2535,7 +2560,7 @@ harmônico. Isso ocorre pela não linearidade geométrica, mesmo quando o materi
 é viscoelástico linear.
 
 É necessário distinguir a ordem perturbativa, dada pela soma das potências de
-$\epsilon$ e $\alpha$, da ordem harmônica, dada pelo múltiplo da frequência
+$\epsilon_F$ e $\alpha_\phi$, da ordem harmônica, dada pelo múltiplo da frequência
 $\omega$. Uma contribuição de terceira ordem perturbativa, por exemplo, pode
 oscilar na frequência fundamental ou na terceira harmônica. Na aproximação adotada,
 retêm-se os produtos de grau total até três e as frequências correspondentes,
@@ -2552,6 +2577,228 @@ permite identificar os termos de mesma ordem e frequência. Como seus coeficient
 ainda variam ao longo de $s$, o resultado é um sistema de EDOs espaciais, e não
 apenas um sistema algébrico. Sua montagem específica é apresentada na
 Subseção~\ref{sec:governo-linear-frequencia}.
+
+% 28/11/2026 - Base temporal movida como requisito da formulacao harmonica.
+A organização da solução de \citeonline{Caire2011} utiliza a mesma base
+temporal para o ângulo, a curvatura, o momento e o cortante,
+
+\begin{equation}
+  \begin{bmatrix}\phi(s,t)\\ \kappa(s,t)\\ M(s,t)\\ V(s,t)\end{bmatrix}
+  \approx\sum_{i=0}^{29}
+  \begin{bmatrix}\phi_i(s)\\ \kappa_i(s)\\ M_i(s)\\ V_i(s)\end{bmatrix}
+  b_i(t;\epsilon_F,\alpha_\phi).
+  \label{eq:base-perturbativa-sistema}
+\end{equation}
+
+O índice $i$ identifica cada coeficiente espacial e sua função temporal
+$b_i$. Cada função contém um produto das amplitudes relativas multiplicado
+por uma parcela constante, seno ou cosseno. O coeficiente de índice zero
+corresponde à configuração de referência. Os índices 1 e 2 identificam
+as componentes de seno e cosseno associadas à força, enquanto 3 e 4
+identificam as componentes associadas ao ângulo. A
+Tabela~\ref{tab:ordens-perturbativas} reúne os termos retidos até a
+terceira ordem.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Organização dos coeficientes da expansão perturbativa até a terceira ordem.}
+  \label{tab:ordens-perturbativas}
+  \begin{tabular}{c c c c}
+    \hline
+    Ordem & Produtos de perturbação & Componentes temporais & Coeficientes\\
+    \hline
+    0 & $1$ & Constante & 1\\
+    1 & $\epsilon_F,\ \alpha_\phi$ & $\sin\omega t,\ \cos\omega t$ & 4\\
+    2 & $\epsilon_F^2,\ \alpha_\phi^2,\ \epsilon_F\alpha_\phi$
+      & $1,\ \sin2\omega t,\ \cos2\omega t$ & 9\\
+    3 & $\epsilon_F^3,\ \alpha_\phi^3,\ \epsilon_F^2\alpha_\phi,\ \epsilon_F\alpha_\phi^2$
+      & \shortstack{$\sin\omega t,\ \cos\omega t,$\\
+        $\sin3\omega t,\ \cos3\omega t$} & 16\\
+    \hline
+    \multicolumn{3}{r}{Total para cada grandeza} & 30\\
+    \hline
+  \end{tabular}
+  \fonte{Autoria própria.}
+\end{table}
+
+% 28/11/2026 - Antiga Subsecao 3.4.3 transferida apos a expansao perturbativa.
+\subsection{Sistema de Equações no Domínio da Frequência}
+\label{sec:governo-linear-frequencia}
+
+A formulação de \citeonline{Caire2011} combina a expansão perturbativa com
+a relação momento-curvatura da Subseção~\ref{sub:rigidez}.
+Em regime permanente, a ação da memória sobre cada componente harmônica é
+representada pelos módulos de armazenamento $G'$ e de perda $G''$, definidos
+nas Equações~\eqref{eq:modulo-armazenamento} e \eqref{eq:modulo-perda}.
+Para uma componente constante, após a relaxação, utiliza-se o módulo
+longitudinal de longo prazo $G_{\infty}$, também indicado por $G_{01}$
+na parcela linear da representação polinomial.
+Os coeficientes de rigidez do conjunto são
+
+\begin{align}
+  C_0(s)&=(EI)_{\mathrm{linha}}+G_{01}I_e(s),
+    \label{eq:rigidez-constante-linear}\\
+  C_1(s,n\omega)&=(EI)_{\mathrm{linha}}+G'(n\omega)I_e(s),
+    \label{eq:rigidez-armazenamento-linear}\\
+  C_2(s,n\omega)&=G''(n\omega)I_e(s),\qquad n=1,2,3.
+    \label{eq:rigidez-perda-linear}
+\end{align}
+
+$C_1$ contém a contribuição elástica da linha e a parcela de armazenamento do
+poliuretano. $C_2$ representa a parcela de perda do enrijecedor, sem acrescentar
+amortecimento à linha. A dependência espacial dessas rigidezes vem de $I_e(s)$,
+pois os parâmetros do material são considerados uniformes.
+
+Para um par de coeficientes, ordenados como seno e cosseno na frequência
+$n\omega$, a relação momento-curvatura é
+
+\begin{equation}
+  \begin{bmatrix}M_{\mathrm{sen}}\\ M_{\mathrm{cos}}\end{bmatrix}
+  =\underbrace{\begin{bmatrix}
+    C_1(s,n\omega)&-C_2(s,n\omega)\\
+    C_2(s,n\omega)& C_1(s,n\omega)
+  \end{bmatrix}}_{\mathbf H_n(s)}
+  \begin{bmatrix}\kappa_{\mathrm{sen}}\\ \kappa_{\mathrm{cos}}\end{bmatrix}.
+  \label{eq:bloco-rigidez-harmonico}
+\end{equation}
+
+Os termos fora da diagonal indicam que o momento não acompanha a curvatura
+com a mesma fase. Esses sinais correspondem à convenção
+$G^*=G'+iG''$ e à ordenação seno-cosseno. Quando $G''=0$, não há esse
+acoplamento de fase e o bloco se reduz a uma rigidez real.
+
+Reunindo os trinta coeficientes do momento, da curvatura e do cortante em
+vetores coluna, indicados por $\boldsymbol M$, $\boldsymbol\kappa$ e
+$\boldsymbol V$, respectivamente, escreve-se
+
+\begin{equation}
+  \boldsymbol M(s)=\mathbf K(s)\boldsymbol\kappa(s).
+  \label{eq:momento-curvatura-vetorial-linear}
+\end{equation}
+
+A matriz $\mathbf K$ é diagonal em blocos. Na ordem de coeficientes utilizada
+na implementação,
+
+\begin{align}
+  \mathbf K&=\operatorname{diag}
+    (\mathbf K_0,\mathbf K_1,\mathbf K_1,
+     \mathbf K_2,\mathbf K_2,\mathbf K_2,
+     \mathbf K_3,\mathbf K_3,\mathbf K_3,\mathbf K_3),
+    \label{eq:matriz-rigidez-global-linear}\\
+  \mathbf K_0&=[C_0],\qquad
+  \mathbf K_1=\mathbf H_1,\qquad
+  \mathbf K_2=\operatorname{diag}(C_0,\mathbf H_2),\qquad
+  \mathbf K_3=\operatorname{diag}(\mathbf H_1,\mathbf H_3).
+    \label{eq:blocos-por-ordem-linear}
+\end{align}
+
+Os blocos têm dimensões 1, 2, 3 e 4, respectivamente, conforme as componentes
+temporais da Tabela~\ref{tab:ordens-perturbativas}.
+
+É importante distinguir dois tipos de acoplamento. A matriz $\mathbf K$ não é
+diagonal termo a termo. Quando $C_2\neq0$, cada bloco $\mathbf H_n$ acopla os
+coeficientes de seno e cosseno de uma mesma frequência. Por exemplo, o momento
+associado ao seno depende tanto de $\kappa_{\mathrm{sen}}$ quanto de
+$\kappa_{\mathrm{cos}}$, conforme a
+Equação~\eqref{eq:bloco-rigidez-harmonico}. Entretanto, os elementos fora dos
+blocos são nulos. Portanto, a relação constitutiva linear não acopla diretamente
+frequências distintas nem os diferentes grupos perturbativos.
+
+Isso não torna independentes as equações do sistema completo. Os coeficientes
+do cortante dependem dos coeficientes angulares por meio da relação geométrica
+de equilíbrio e dos produtos da expansão perturbativa. Assim, há acoplamento
+constitutivo dentro de cada par harmônico e acoplamento geométrico entre
+equações. Se $G''=0$, desaparece o primeiro, mas o segundo pode permanecer.
+
+Aplicando $\mathrm{d}\boldsymbol M/\mathrm{d}s=\boldsymbol V$ à relação
+vetorial e isolando a derivada da curvatura, obtém-se
+
+\begin{equation}
+  \frac{\mathrm{d}\boldsymbol\kappa}{\mathrm{d}s}
+  =-\mathbf K^{-1}\frac{\mathrm{d}\mathbf K}{\mathrm{d}s}
+    \boldsymbol\kappa+\mathbf K^{-1}\boldsymbol V.
+  \label{eq:governo-linear-vetorial}
+\end{equation}
+
+O primeiro termo considera a mudança da rigidez ao longo do conjunto, enquanto o segundo
+introduz o cortante. No trecho sem poliuretano, $I_e=0$ e
+$\mathrm{d}\mathbf K/\mathrm{d}s=0$, restando apenas a rigidez da linha.
+
+Para uma componente constante, essa equação se reduz a
+
+\begin{equation}
+  \frac{\mathrm{d}\kappa_i}{\mathrm{d}s}
+  =-\frac{1}{C_0}\frac{\mathrm{d}C_0}{\mathrm{d}s}\kappa_i
+    +\frac{V_i}{C_0},\qquad i\in\{0,5,8,11\}.
+  \label{eq:governo-linear-componente-constante}
+\end{equation}
+
+Para cada par harmônico, utiliza-se o bloco $\mathbf H_n$,
+
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}s}
+  \begin{bmatrix}\kappa_{\mathrm{sen}}\\ \kappa_{\mathrm{cos}}\end{bmatrix}
+  =-\mathbf H_n^{-1}\frac{\mathrm{d}\mathbf H_n}{\mathrm{d}s}
+    \begin{bmatrix}\kappa_{\mathrm{sen}}\\ \kappa_{\mathrm{cos}}\end{bmatrix}
+    +\mathbf H_n^{-1}
+    \begin{bmatrix}V_{\mathrm{sen}}\\ V_{\mathrm{cos}}\end{bmatrix}.
+  \label{eq:governo-linear-par-harmonico}
+\end{equation}
+
+Essa forma em blocos segue a organização de \citeonline{Caire2011},
+sem repetir separadamente a mesma estrutura para cada ordem.
+
+A relação geométrica completa o sistema,
+
+\begin{equation}
+  \frac{\mathrm{d}\phi_i(s)}{\mathrm{d}s}=\kappa_i(s),
+  \qquad i=0,\ldots,29.
+  \label{eq:governo-linear-coeficientes-angulo}
+\end{equation}
+
+São, portanto, trinta equações para as curvaturas e trinta para os ângulos.
+O vetor de estado utilizado na integração é
+
+\begin{equation}
+  \boldsymbol z(s)=
+    [\kappa_0,\ldots,\kappa_{29},\phi_0,\ldots,\phi_{29}]^{\mathsf T}.
+  \label{eq:estado-sistema-linear}
+\end{equation}
+
+Embora a relação constitutiva seja linear, as sessenta equações permanecem
+acopladas e geometricamente não lineares, pois $\boldsymbol V$ depende dos
+coeficientes angulares. As coordenadas $x$ e $y$ não precisam integrar esse
+vetor, pois são calculadas posteriormente pelas relações trigonométricas.
+
+Na formulação considerada, o engaste impõe ângulo nulo e o carregamento
+prescreve o ângulo na extremidade do domínio. Para uma oscilação harmônica
+de valor médio $\phi_{0L}$, amplitude relativa $\alpha_\phi$ e defasagem
+$\gamma$ em relação à força, a condição terminal é
+
+\begin{equation*}
+  \phi_L(t)=\phi_{0L}\left[1+\alpha_\phi\sin(\omega t+\gamma)\right].
+\end{equation*}
+
+As condições de engaste exigem $\phi_i(0)=0$ para todos os coeficientes.
+Na extremidade do domínio, a decomposição do seno com defasagem em
+componentes de seno e cosseno fornece a condição angular prescrita,
+
+\begin{equation}
+  \begin{cases}
+    \phi_0(L)=\phi_{0L},\\
+    \phi_3(L)=\phi_{0L}\cos\gamma,\\
+    \phi_4(L)=\phi_{0L}\sin\gamma,\\
+    \phi_i(L)=0,\quad i\in\{1,2,5,\ldots,29\}.
+  \end{cases}
+  \label{eq:contorno-coeficientes-lineares}
+\end{equation}
+
+O fator $\alpha_\phi$ já está incluído nas funções da base temporal,
+não sendo multiplicado novamente nos coeficientes terminais.
+As trinta curvaturas iniciais constituem as incógnitas ajustadas pelo
+método do tiro, apresentado na próxima subseção. A aplicação dessa
+formulação ao caso estudado é descrita na
+Subseção~\ref{sec:aplicacao-metodo-perturbacao}.
 
 % 16/11/2026 - Formulacao generica das EDOs incorporada a abertura do metodo do tiro.
 \subsection{Método do tiro}
@@ -2651,7 +2898,7 @@ perturbada.
 
 Para aumentar a estabilidade do procedimento iterativo, a
 implementação utiliza amortecimento da correção e busca linear.
-Assim, em vez de aplicar integralmente a atualização de Newton,
+Assim, em vez de aplicar integralmente a atualização do método de Newton,
 pode-se utilizar
 
 \begin{equation}
@@ -2670,7 +2917,7 @@ em que $0 < \lambda \leq 1$ é o fator de amortecimento. Seu valor
 iterações, evitando correções excessivamente grandes que possam
 comprometer a convergência.
 
-Quando as estimativas iniciais estão distantes da solução, a iteração de Newton pode não
+Quando as estimativas iniciais estão distantes da solução, a iteração do método de Newton pode não
 convergir mesmo com amortecimento. Nesses casos, recorre-se à continuação: resolve-se
 primeiro um problema mais brando, por exemplo com carregamento reduzido, e a solução
 obtida é usada como estimativa inicial do problema seguinte, com o parâmetro de
@@ -2686,8 +2933,8 @@ Runge-Kutta de quarta ordem}
 \label{subsec:runge-kutta}
 
 A integração espacial do sistema de equações diferenciais é
-realizada pelo método explícito de Runge-Kutta de quarta ordem
-(RK4). Os métodos de Runge-Kutta utilizam avaliações sucessivas da função
+realizada pelo método explícito de Runge-Kutta de quarta ordem.
+Os métodos de Runge-Kutta utilizam avaliações sucessivas da função
 diferencial dentro de cada intervalo de integração, permitindo
 obter aproximações de ordem superior sem a necessidade de calcular
 derivadas de ordem elevada \cite{Chapra2011}.
@@ -2699,7 +2946,7 @@ Considerando o problema geral
   \label{eq:edo-escalar-rk}
 \end{equation}
 
-a atualização pelo método RK4 é expressa por
+a atualização pelo método de Runge-Kutta de quarta ordem é expressa por
 
 \begin{equation}
   y_{n+1}
@@ -2732,11 +2979,11 @@ de quarta ordem, desde que a solução apresente regularidade
 suficiente e que o erro de arredondamento não domine o erro de
 discretização.
 
-No presente trabalho, o RK4 é empregado na integração das equações
+No presente trabalho, o método de Runge-Kutta de quarta ordem é empregado na integração das equações
 governantes ao longo do comprimento do \textit{stiffener}, tanto
 durante as iterações do método do tiro quanto na obtenção da
 solução espacial correspondente aos parâmetros iniciais
-determinados. Essa combinação entre integração por RK4 e atendimento das condições
+determinados. Essa combinação entre integração por Runge-Kutta de quarta ordem e atendimento das condições
 nas extremidades também aparece no estudo de enrijecedores de
 \citeonline{Lopes2025}. A contribuição dessa comparação é situar o integrador no
 problema estrutural: ele realiza a integração de cada tentativa, enquanto o
@@ -2778,7 +3025,7 @@ a regra dos trapézios composta,
 Os intervalos não precisam ter o mesmo comprimento. No trabalho, essa regra
 acumula as projeções $\cos\phi$ e $\sin\phi$ para reconstruir as coordenadas
 do eixo, conforme a Subseção~\ref{sec:reconstrucao-geometria-linear}.
-Ela integra campos angulares já calculados; o RK4, por sua vez, determina
+Ela integra campos angulares já calculados. O método de Runge-Kutta de quarta ordem, por sua vez, determina
 a evolução das incógnitas durante a solução das equações de governo.
 Assim, os dois procedimentos têm funções distintas e não são substitutos
 diretos um do outro.
@@ -2793,7 +3040,7 @@ do tiro mede o atendimento ao contorno para a integração realizada, mas não m
 sozinho, todos os erros envolvidos. A análise deve distinguir:
 
 \begin{itemize}
-  \item o erro de integração espacial, avaliado pelo refinamento do passo usado no RK4;
+  \item o erro de integração espacial, avaliado pelo refinamento do passo de Runge-Kutta de quarta ordem;
   \item a truncagem perturbativa, examinada pela contribuição das ordens sucessivas
   e pela comparação com uma solução sem essa expansão;
   \item a amostragem em fase, que influencia a localização e o valor dos máximos
@@ -2830,8 +3077,8 @@ em um intervalo e métodos abertos, que utilizam estimativas
 iniciais para produzir aproximações sucessivas \cite{Chapra2011}.
 
 No procedimento de solução do problema de contorno, o método de
-Newton é empregado na correção simultânea de múltiplas condições
-iniciais, conforme apresentado anteriormente. Já na formulação
+O método de Newton amortecido é empregado na correção simultânea de múltiplas condições
+iniciais, conforme apresentado anteriormente. Na formulação
 no domínio do tempo, a condição de contorno final é imposta por
 meio da determinação do momento inicial $M(0)$.
 
@@ -2899,7 +3146,7 @@ viscoelásticas}
 
 Na solução no domínio do tempo, acompanha-se a resposta desde uma condição inicial,
 atualizando a memória do material a cada incremento temporal. Isso permite representar
-o início do carregamento e a evolução transitória. Já a solução em frequência considera
+o início do carregamento e a evolução transitória. A solução em frequência, por sua vez, considera
 diretamente o regime periódico permanente: os efeitos da memória são incorporados por
 $G'$ e $G''$ em cada frequência, sem acompanhar os ciclos anteriores.
 As duas descrições partem da mesma lei constitutiva linear; diferem no modo de
@@ -2912,7 +3159,7 @@ de memória da Equação~\eqref{eq:ve-M-k}. Define-se, para cada termo,
 
 \begin{equation}
   q_m(s,t)=\frac{1}{\tau_m}\int_0^t
-    \exp\left(-\frac{t-\tau}{\tau_m}\right)k(s,\tau)\,\mathrm{d}\tau,
+    \exp\left(-\frac{t-\tau}{\tau_m}\right)\kappa(s,\tau)\,\mathrm{d}\tau,
   \qquad q_m(s,0)=0.
   \label{eq:definicao-variavel-interna}
 \end{equation}
@@ -2922,10 +3169,10 @@ decaimento exponencial. Dessa definição decorrem a equação de evolução e a
 momento-curvatura,
 
 \begin{align}
-  \frac{\partial q_m}{\partial t}&=\frac{k-q_m}{\tau_m},
+  \frac{\partial q_m}{\partial t}&=\frac{\kappa-q_m}{\tau_m},
     \label{eq:evolucao-variavel-interna}\\
-  M(s,t)&=\left[EI_{PIPE}+I_{BS}(s)G(0)\right]k(s,t)
-    -I_{BS}(s)\sum_{m=1}^{N}G_m q_m(s,t).
+  M(s,t)&=\left[(EI)_{\mathrm{linha}}+I_e(s)G(0)\right]\kappa(s,t)
+    -I_e(s)\sum_{m=1}^{N}G_m q_m(s,t).
     \label{eq:momento-variaveis-internas}
 \end{align}
 
@@ -2938,9 +3185,9 @@ a integração da equação de evolução fornece a atualização recursiva
   =
   a_m q_m^n(s)
   +
-  w_{0,m}k^n(s)
+  w_{0,m}\kappa^n(s)
   +
-  w_{1,m}k^{n+1}(s),
+  w_{1,m}\kappa^{n+1}(s),
   \label{eq:recursao-viscoelastica}
 \end{equation}
 
@@ -2985,76 +3232,72 @@ envelopes é desenvolvido na Seção~\ref{sec:reconstrucao-da-resposta}.
 \chapter{Metodologia}
 \label{sec:metodologia}
 
+% 27/11/2026 - Revisao de coesao e sequencia de apresentacao conforme os comentarios.
 Este capítulo apresenta os procedimentos utilizados para caracterizar o material e calcular a
 resposta do conjunto linha flexível-enrijecedor. A análise é local e considera o poliuretano
-viscoelástico linear, com força e ângulo de topo variáveis de forma harmônica. A solução principal
+viscoelástico linear, com força e ângulo na extremidade do domínio variáveis de forma harmônica. A solução principal
 é obtida no domínio da frequência e representa a resposta periódica em regime permanente,
-sem descrever o início da aplicação do carregamento.
+conforme os fundamentos apresentados na Subseção~\ref{sub:regime-harmonico}.
 
-% 16/11/2026 - Papel da solucao temporal sem alterar o escopo do estudo de geometrias.
-Como verificação complementar, a implementação dispõe de uma solução no domínio
-do tempo, que conserva a memória do material e permite acompanhar transientes.
-Sua função é apoiar a comparação entre as formulações e a análise do histórico
-de carregamento, conforme a Subseção~\ref{sec:verificacao-tempo-frequencia}.
-O estudo comparativo das três geometrias utiliza a solução harmônica principal.
+O desenvolvimento reúne a identificação dos parâmetros do material e a solução do
+problema estrutural. A primeira parte utiliza curvas de relaxação publicadas por
+\citeonline{Caire2011}, sem realização de uma campanha experimental própria.
+A representação por funções de relaxação relaciona essa etapa à descrição
+constitutiva discutida por \citeonline{Pagliosa2004}. A segunda parte implementa
+a formulação estrutural de \citeonline{Caire2011} em Python, organizando os
+cálculos desde os dados de entrada até as grandezas utilizadas no dimensionamento.
 
-O trabalho é numérico e utiliza dados de relaxação publicados por \citeonline{Caire2011},
-sem realização de uma campanha experimental própria. A identificação de parâmetros é orientada
-pela representação do material por funções de relaxação, cuja importância para a análise de
-componentes poliméricos é discutida por \citeonline{Pagliosa2004}. Para a solução estrutural,
-adota-se a formulação de Caire, implementada em Python. Assim como na abordagem computacional
-de \citeonline{Lopes2025}, os procedimentos são organizados em etapas que permitem acompanhar
-a passagem dos dados de entrada aos resultados.
+% 27/11/2026 - Autoria da implementacao distinguida das formulacoes e das bibliotecas.
+A implementação em Python foi elaborada neste trabalho. São autorais as rotinas
+que organizam a identificação, montam a geometria e as equações de governo,
+executam o método do tiro e a integração espacial, atualizam a memória
+viscoelástica e reconstroem a resposta. A autoria dessas rotinas computacionais
+não altera a atribuição das formulações utilizadas à literatura.
+As operações com vetores, matrizes e sistemas lineares utilizam a biblioteca
+NumPy \cite{Harris2020}. Os ajustes de mínimos quadrados utilizam rotinas da
+biblioteca SciPy \cite{Virtanen2020}, e a manipulação simbólica dos coeficientes
+perturbativos utiliza a biblioteca SymPy \cite{Meurer2017}. Os gráficos da implementação
+são produzidos com a biblioteca Matplotlib \cite{Hunter2007}.
 
-A implementação reúne duas partes: a identificação dos parâmetros a partir das curvas de
-relaxação e a solução do problema estrutural. Na configuração de referência, a solução utiliza
-os parâmetros publicados por Caire. Como alternativa, o programa pode utilizar os parâmetros
-obtidos pela identificação realizada neste trabalho. Essa separação permite avaliar o ajuste
-do material sem confundi-lo com a comparação entre as soluções estruturais.
+Inicialmente, estabelecem-se as premissas e definem-se a geometria do enrijecedor,
+a rigidez flexional da linha e o carregamento. A identificação ajusta as curvas
+de relaxação para obter os tempos e os coeficientes constitutivos. Esses valores
+podem ser utilizados na solução estrutural, mas, para reproduzir o caso de
+referência e comparar as três geometrias, adotam-se os parâmetros publicados por
+\citeonline{Caire2011}. A identificação própria e o uso dos parâmetros publicados
+são, portanto, duas possibilidades de entrada para a análise, e não etapas
+obrigatórias em sequência.
 
-As etapas da metodologia são:
-\begin{enumerate}
-  \item Estabelecer as premissas e definir a geometria, a rigidez flexional da linha e o
-  carregamento;
-  \item Ajustar as curvas de relaxação e obter os parâmetros utilizados na representação
-  viscoelástica linear;
-  \item Formular as equações de equilíbrio e incorporar a resposta do material aos
-  coeficientes de rigidez do conjunto;
-  \item Aplicar a expansão perturbativa até a terceira ordem e resolver as equações dos
-  coeficientes pelo método do tiro, com integração espacial por Runge-Kutta de quarta ordem;
-  \item Reconstruir os campos de ângulo e curvatura ao longo de um ciclo e calcular a forma
-  deformada e as deformações por flexão;
-  \item Verificar a solução numérica, compará-la com os resultados de referência e avaliar
-  o atendimento aos limites de curvatura e deformação adotados para o caso.
-\end{enumerate}
+Com o conjunto de parâmetros definido, calculam-se os módulos de armazenamento
+e de perda. Sua combinação com as propriedades da seção fornece a rigidez
+flexional do conjunto. Em paralelo, a força e o ângulo prescritos determinam os
+coeficientes do esforço cortante. A expansão perturbativa até a terceira ordem
+reúne essas relações em sessenta equações diferenciais, correspondentes aos
+trinta coeficientes de curvatura e aos trinta coeficientes de ângulo.
 
-% 17/11/2026 - Leitura do fluxograma organizada pela sequencia efetiva da analise.
-A Figura~\ref{fig:fluxo-metodologia-linear} mostra como os dados de entrada
-chegam aos resultados. Primeiro, define-se o conjunto de parâmetros do material:
-os valores podem ser identificados a partir das curvas de relaxação ou
-obtidos do trabalho de Caire. São duas alternativas, e não duas etapas
-obrigatórias em sequência. No caso de referência e na comparação das três
-geometrias, utilizam-se os valores publicados por Caire.
-
-Com o material definido, calculam-se os módulos de armazenamento e de perda.
-Esses módulos e as propriedades da seção determinam a rigidez do conjunto.
-O carregamento fornece a outra parte da formulação, por meio dos coeficientes
-do esforço cortante. A reunião dessas relações resulta no sistema de sessenta
-equações diferenciais.
-
-No método do tiro, estimam-se as curvaturas no engaste e integram-se as equações
-até a extremidade da linha. Se o contorno angular não for atendido dentro da
-tolerância, corrigem-se as estimativas e repete-se a integração. A correção
-utiliza Newton amortecido; quando necessário, recorre-se à continuação em
-carga. Os limites de iteração e o critério de parada estão descritos na
+A solução utiliza o método do tiro, apresentado na
+Subseção~\ref{subsec:metodo-tiro}. Estimam-se as curvaturas no engaste e
+integram-se as equações até a extremidade da linha pelo método de Runge-Kutta
+de quarta ordem. Quando o contorno angular não é atendido, o método de Newton
+amortecido corrige as estimativas e a integração é repetida. A continuação em
+carga fornece estimativas sucessivas quando é necessário partir de uma
+solicitação mais branda. O critério de convergência é definido na
 Subseção~\ref{sec:controles-numericos}.
 
-Após a convergência, reconstroem-se o ângulo, a curvatura e a forma deformada
-para localizar os pontos críticos e avaliar os limites de projeto. O ramo
-tracejado indica uma verificação complementar: a solução no domínio do tempo
-recebe os mesmos dados e pode ser comparada com a solução harmônica.
-Essa comparação não é uma etapa obrigatória de cada simulação das três
-geometrias.
+Após a convergência, a reconstrução recupera os campos de ângulo e curvatura
+ao longo de um ciclo, a forma deformada e as deformações por flexão. Esses
+resultados permitem localizar as regiões críticas, verificar os limites
+adotados e comparar a resposta com a literatura. A implementação também
+dispõe de uma solução no domínio do tempo, que atualiza a memória do material
+e acompanha os transientes, conforme a
+Subseção~\ref{sec:verificacao-tempo-frequencia}.
+
+A Figura~\ref{fig:fluxo-metodologia-linear} sintetiza essa sequência. As setas
+contínuas representam o caminho principal da análise e o retorno das
+estimativas no método do tiro. As setas tracejadas identificam a verificação
+temporal complementar, que utiliza a mesma geometria, o mesmo material e o
+mesmo carregamento. Esse ramo não integra a sequência obrigatória das três
+simulações harmônicas.
 
 % 16/11/2026 - Fluxo redesenhado com origem dos parametros, decisao e verificacao temporal.
 \begin{figure}[p]
@@ -3063,64 +3306,64 @@ geometrias.
   \label{fig:fluxo-metodologia-linear}
   \begin{tikzpicture}[
     processo/.style={draw, line width=0.6pt, fill=white, align=center,
-      text width=4cm, minimum height=1.15cm, inner sep=5pt,
+      text width=4cm, minimum height=1.1cm, inner sep=5pt,
       font=\small\linespread{1}\selectfont,
       execute at begin node={\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax}},
     etapa/.style={processo, fill=gray!12, text width=5.8cm},
     decisao/.style={processo, diamond, aspect=2.5, text width=2cm, inner sep=2pt},
-    fluxo/.style={->, >=stealth, line width=0.6pt},
+    fluxo/.style={-{Stealth[length=2.2mm,width=1.6mm]}, line width=0.7pt,
+      rounded corners=2pt},
     complementar/.style={fluxo, dashed}
   ]
     % 17/11/2026 - Rotulos em frases curtas, preservando a estrutura visual aprovada.
     \node[processo, text width=5.7cm] (identificacao) at (-3.9,0)
       {Ajustar as curvas de relaxação\\e identificar os parâmetros};
     \node[processo, text width=5.7cm] (referencia) at (3.9,0)
-      {Usar os parâmetros de Caire\\no caso de referência\\e nas três geometrias};
-    \node[etapa, text width=6.4cm] (material) at (0,-2.05)
+      {Usar os parâmetros de Caire (2011)\\no caso de referência\\e nas três geometrias};
+    \node[etapa, text width=6.4cm] (material) at (0,-2.2)
       {Definir os parâmetros do material\\$G_{01}$, $G_{m1}$ e $\tau_m$};
-    \node[processo] (geometria) at (-5,-4.25)
+    \node[processo] (geometria) at (-5,-4.5)
       {Geometria e linha\\$D_e(s)$, $D_i$ e $L$\\$(EI)_{\mathrm{linha}}$};
-    \node[processo] (modulos) at (0,-4.25)
+    \node[processo] (modulos) at (0,-4.5)
       {Calcular os módulos\\$G'(n\omega)$ e $G''(n\omega)$};
-    \node[processo] (carga) at (5,-4.25)
-      {Carregamento aplicado\\$F_0$, $\phi_{0L}$, $\omega$, $\gamma$, $\epsilon$ e $\alpha$};
-    \node[processo, text width=5cm] (rigidez) at (-3,-6.5)
-      {Calcular a rigidez por harmônico\\usando $I_e(s)$, sua derivada\\e os módulos do material};
-    \node[processo, text width=5cm] (esforcos) at (3,-6.5)
+    \node[processo] (carga) at (5,-4.5)
+      {Carregamento aplicado\\$F_0$, $\phi_{0L}$, $\omega$, $\gamma$, $\epsilon_F$ e $\alpha_\phi$};
+    \node[processo, text width=5cm] (rigidez) at (-3,-6.8)
+      {Rigidez por harmônico\\Inércia e derivada\\Módulos do material};
+    \node[processo, text width=5cm] (esforcos) at (3,-6.8)
       {Expandir o esforço cortante\\até a terceira ordem};
-    \node[etapa, text width=7cm] (edos) at (0,-8.4)
+    \node[etapa, text width=7cm] (edos) at (0,-8.7)
       {Montar o sistema de 60 EDOs\\30 coeficientes de curvatura\\e 30 coeficientes de ângulo};
-    \node[etapa] (tiro) at (0,-10.25)
-      {Método do tiro\\Estimar as curvaturas na base\\e integrar por RK4};
-    \node[decisao] (convergencia) at (0,-12.15)
+    \node[etapa, text width=6.2cm] (tiro) at (0,-10.7)
+      {Método do tiro\\Estimar as curvaturas na base\\e integrar pelo método de\\Runge-Kutta de quarta ordem};
+    \node[decisao] (convergencia) at (0,-12.8)
       {Convergiu?};
-    \node[processo, text width=3.7cm] (correcao) at (-5.2,-12.15)
-      {Newton amortecido\\e, se necessário,\\continuação em carga};
-    \node[etapa] (resposta) at (0,-14.5)
+    \node[processo, text width=3.7cm] (correcao) at (-5.2,-12.8)
+      {Método de Newton\\amortecido\\Continuação em carga\\quando necessária};
+    \node[etapa] (resposta) at (0,-15.1)
       {Reconstruir o ângulo,\\a curvatura e a forma\\deformada do conjunto};
-    \node[processo, dashed, text width=3cm] (tempo) at (5.45,-14.5)
-      {Solução no tempo\\com os mesmos\\dados de entrada};
-    \node[processo, text width=5.5cm] (criterios) at (-3.85,-17.4)
-      {Localizar máximos e pontos críticos\\Verificar MBR e deformação\\Calcular o volume};
-    \node[processo, text width=5.5cm] (validacao) at (3.85,-17.4)
+    \node[processo, dashed, text width=3.1cm] (tempo) at (5.45,-15.1)
+      {Verificação no tempo\\Mesma geometria, material\\e carregamento};
+    \node[processo, text width=5.5cm] (criterios) at (-3.85,-18.1)
+      {Localizar máximos e pontos críticos\\Verificar curvatura e deformação\\Calcular o volume};
+    \node[processo, text width=5.5cm] (validacao) at (3.85,-18.1)
       {Comparar com a literatura\\e com a solução no tempo};
-    \draw[fluxo] (identificacao.south) -- (-3.9,-1) -- (material.north);
-    \draw[fluxo] (referencia.south) -- (3.9,-1) -- (material.north);
+    \draw[fluxo] (identificacao.south) -- (-3.9,-1.2) -| ([xshift=-1.5cm]material.north);
+    \draw[fluxo] (referencia.south) -- (3.9,-1.2) -| ([xshift=1.5cm]material.north);
     \draw[fluxo] (material) -- (modulos);
-    \draw[fluxo] (geometria.south) -- (-5,-5.4) -- (-3,-5.4) -- (rigidez.north);
-    \draw[fluxo] (modulos.south) -- (0,-5.4) -- (-3,-5.4) -- (rigidez.north);
-    \draw[fluxo] (carga.south) -- (5,-5.4) -- (3,-5.4) -- (esforcos.north);
-    \draw[fluxo] (rigidez.south) -- (-3,-7.6) -- (edos.north);
-    \draw[fluxo] (esforcos.south) -- (3,-7.6) -- (edos.north);
+    \draw[fluxo] (geometria.south) -- (-5,-5.8) -| ([xshift=-1cm]rigidez.north);
+    \draw[fluxo] (modulos.south) -- (0,-5.8) -| ([xshift=1cm]rigidez.north);
+    \draw[fluxo] (carga.south) -- (5,-5.8) -| (esforcos.north);
+    \draw[fluxo] (rigidez.south) -- (-3,-7.85) -| ([xshift=-1.5cm]edos.north);
+    \draw[fluxo] (esforcos.south) -- (3,-7.85) -| ([xshift=1.5cm]edos.north);
     \draw[fluxo] (edos) -- (tiro);
     \draw[fluxo] (tiro) -- (convergencia);
     \draw[fluxo] (convergencia.west) -- node[above, font=\small] {Não} (correcao.east);
-    \draw[fluxo] (correcao.north) -- (-5.2,-10.25) -- (tiro.west);
+    \draw[fluxo] (correcao.north) |- (tiro.west);
     \draw[fluxo] (convergencia.south) -- node[right, font=\small] {Sim} (resposta.north);
-    \draw[fluxo] (resposta.south) -- (0,-16) -- (-3.85,-16) -- (criterios.north);
-    \draw[fluxo] (resposta.south) -- (0,-17.4) -- (validacao.west);
-    \draw[complementar] (material.east) -- (7.4,-2.05) -- (7.4,-14.5) -- (tempo.east);
-    \draw[complementar] (tempo.south) -- (5.45,-16) -- (3.85,-16) -- (validacao.north);
+    \draw[fluxo] (resposta.south) -- (0,-16.4) -| (criterios.north);
+    \draw[fluxo] (resposta.south) -- (0,-16.4) -| ([xshift=-1cm]validacao.north);
+    \draw[complementar] (tempo.south) -- (5.45,-16.9) -| ([xshift=1cm]validacao.north);
   \end{tikzpicture}
   \fonte{Autoria própria}
 \end{figure}
@@ -3135,8 +3378,8 @@ obtida por esse ajuste não constitui, isoladamente, uma validação independent
 As principais grandezas avaliadas são a curvatura da linha, a deformação nas fibras externas
 do poliuretano e as posições em que seus máximos ocorrem. O enrijecedor deve proporcionar
 uma transição gradual de rigidez sem permitir que a linha exceda sua curvatura admissível.
-O raio mínimo de curvatura permitido para a linha, denominado \emph{Minimum Bending Radius}
-(MBR), é um dado de projeto. A curvatura admissível correspondente é:
+O menor raio de curvatura admissível para a linha, denominado \emph{Minimum Bending Radius}
+(MBR), é um dado de projeto. A curvatura admissível correspondente é dada por
 
 \begin{equation}
 \label{eq:mbr}
@@ -3145,11 +3388,11 @@ O raio mínimo de curvatura permitido para a linha, denominado \emph{Minimum Ben
 
 O critério é atendido quando o maior valor absoluto da curvatura calculada ao longo do
 comprimento e do ciclo não ultrapassa $\kappa_\text{adm}$. Para o caso de referência,
-adota-se $\text{MBR}=2{,}0\,\mathrm{m}$, conforme \citeonline{Caire2011}.
+adota-se $\text{MBR}=2{,}00\,\mathrm{m}$, conforme \citeonline{Caire2011}.
 
 Para o enrijecedor, avalia-se a deformação por flexão na fibra externa de cada seção.
 Considerando a seção circular, a simetria entre tração e compressão e o alongamento axial
-desprezado, essa deformação é calculada por:
+desprezado, essa deformação é calculada por
 
 \begin{equation}
 \label{eq:deformacao-maxima}
@@ -3177,11 +3420,18 @@ que permitem estudar a flexão sem representar todos os detalhes da estrutura re
 tomam como base a formulação de \citeonline{Caire2011}, com a delimitação
 adicional de manter constante a temperatura do material.
 
-% Aproximação de Euler-Bernoulli para a flexão do conjunto linha flexível-enrijecedor
+% 27/11/2026 - Hipotese fundamentada sem transferir uma verificacao de viga prismatica ao conjunto.
 O conjunto é representado pela teoria de vigas de Euler-Bernoulli, desprezando-se a deformação
-por cisalhamento para concentrar a análise na deformação por flexão. Essa aproximação tem
-apoio nas avaliações discutidas no referencial teórico, em~\ref{sub:deflexao-vigas},
-mas deve ser aplicada a geometrias nas quais a contribuição do cisalhamento seja pequena.
+por cisalhamento, mas mantendo o esforço cortante nas equações de equilíbrio.
+\citeonline{Hibbeler2024} fundamenta essa aproximação pela predominância da
+deformação por flexão em vigas compridas e esbeltas, cuja resposta ao cisalhamento
+pode ser relativamente pequena. A formulação de \citeonline{Caire2011} também
+adota essa hipótese para analisar o conjunto linha flexível-enrijecedor,
+conforme discutido na Subseção~\ref{sub:deflexao-vigas}. Neste trabalho,
+mantém-se a mesma hipótese para comparar as três geometrias. A contribuição
+do cisalhamento não é calculada separadamente, de modo que a justificativa
+do livro não é apresentada como uma verificação quantitativa dos perfis
+de seção variável utilizados.
 
 % Representação da fixação do conjunto linha flexível-enrijecedor
 Na região de topo, acessórios como o \emph{hang-off} sustentam a linha e transferem seus
@@ -3189,7 +3439,7 @@ esforços à estrutura da unidade de produção. Quando o conjunto de fixação 
 rigidez e restringe tanto os deslocamentos quanto as rotações, sua ligação pode ser
 representada por um engaste. Neste trabalho, considera-se essa condição para a linha
 flexível e o enrijecedor, na mesma extremidade de referência. A presença do acessório, por
-si só, não garante essa condição: conexões que permitem rotação ou possuem pontos de fixação
+si só, não garante essa condição, pois conexões que permitem rotação ou possuem pontos de fixação
 afastados precisam ser representadas de outra forma.
 
 % Justificando o desprezo do alongamento axial.
@@ -3197,7 +3447,7 @@ A linha flexível pode se curvar sem apresentar um aumento significativo de comp
 pois possui elevada rigidez axial, ou seja, oferece grande oposição ao alongamento. Por isso, 
 considera-se que o comprimento medido ao longo do eixo do conjunto permanece constante durante
 a flexão. A mesma aproximação é adotada para o enrijecedor, deixando o cálculo de seu 
-alongamento fora do escopo do modelo. Isso não significa retirar a força de tração da análise:
+alongamento fora do escopo do modelo. Isso não significa retirar a força de tração da análise, pois
 ela continua atuando e influencia a forma assumida pelo conjunto. Também não impede que, ao 
 se curvar, as fibras de um lado se alonguem e as do lado oposto se encurtem. O que se despreza
 é o aumento do comprimento do eixo, e essa aproximação é adequada quando tal aumento é pequeno
@@ -3215,7 +3465,7 @@ descreve as pressões de contato nem o desgaste entre suas superfícies.
 Materiais poliméricos podem apresentar respostas diferentes quando tracionados e comprimidos.
 Essa diferença é relevante na flexão, pois uma parte da seção trabalha em tração e outra em
 compressão, podendo alterar a posição do eixo neutro e a relação entre momento e curvatura
-\cite{Caire2011}. Neste trabalho, essa diferença é desprezada: os mesmos parâmetros
+\cite{Caire2011}. Neste trabalho, essa diferença é desprezada e os mesmos parâmetros
 são utilizados para representar os dois comportamentos. Trata-se de uma hipótese simplificadora
 para estudar os efeitos da viscoelasticidade, e não de uma afirmação de que o poliuretano
 responde igualmente à tração e à compressão. Assim, os resultados não incluem os efeitos
@@ -3230,7 +3480,7 @@ carregamento real nem garante, por si só, resultados conservadores. Mesmo com u
 harmônica, a resposta do conjunto pode não ser uma senoide pura, devido à não linearidade
 geométrica.
 
-O equilíbrio do modelo local é considerado quase-estático: para cada instante, os
+O equilíbrio do modelo local é considerado quase-estático. Para cada instante, os
 esforços são equilibrados sem incluir forças de inércia. As solicitações transmitidas
 pela análise global são representadas pela força e pelo ângulo na extremidade do
 domínio. Não se acrescentam, nesse trecho local, o peso próprio ou outras ações
@@ -3241,10 +3491,10 @@ nem a dependência temporal e a dissipação de energia do material.
 A temperatura também pode alterar a resposta do poliuretano. Além das condições do ambiente,
 o próprio carregamento cíclico pode aquecer o material pela dissipação de energia. Neste
 trabalho, esses efeitos são desprezados e considera-se uma temperatura constante, correspondente
-à utilizada na caracterização do material (24°C). Dessa forma, a análise fica restrita à resposta
+à utilizada na caracterização do material ($24\,^{\circ}\mathrm{C}$). Dessa forma, a análise fica restrita à resposta
 mecânica, sem calcular o aquecimento ou a mudança das propriedades com a temperatura.
-Essa simplificação não significa que os efeitos térmicos sejam irrelevantes em serviço;
-situações com variações importantes de temperatura exigem uma avaliação específica.
+Situações com variações importantes de temperatura exigem uma avaliação específica
+dos efeitos térmicos.
 
 Com base nessas considerações, as premissas são sintetizadas a seguir:
 \begin{enumerate}
@@ -3265,14 +3515,32 @@ Com base nessas considerações, as premissas são sintetizadas a seguir:
   sem considerar variações térmicas ou acoplamento termomecânico.
 \end{enumerate}
 
+% 27/11/2026 - Esquema de apoio as premissas, sem introduzir novas variaveis.
+A Figura~\ref{fig:premissas-modelo-local} reúne a geometria, o engaste e as
+solicitações consideradas. O corpo do enrijecedor acompanha a linha flexível,
+e a força segue a direção da tangente na extremidade do domínio local.
+O ângulo prescrito e a intensidade da força variam harmonicamente.
+Como a extremidade representa um corte do domínio local, e não a
+terminação física da linha, o momento nessa seção é determinado
+pela solução.
+O esquema não está em escala e representa uma configuração deformada
+possível, sem antecipar os resultados da simulação.
+
+\begin{figure}[!htbp]
+  \centering
+  \caption{Esquema do modelo local e das condições de carregamento adotadas.}
+  \label{fig:premissas-modelo-local}
+  \esquemaModeloLocal
+  \fonte{Autoria própria.}
+\end{figure}
+
 % Ajustes necessarios para o material
 \section{Caracterização do Material}
 \label{sec:caracterizacao-do-material}
 
 A caracterização tem como finalidade obter os parâmetros que descrevem a redução da tensão
-ao longo do tempo nos ensaios de relaxação. Esses parâmetros são utilizados
-na representação viscoelástica do poliuretano e, posteriormente, no cálculo da resposta
-estrutural. O procedimento parte das curvas de relaxação, ajusta seus termos exponenciais e
+ao longo do tempo nos ensaios de relaxação. Esses parâmetros permitem construir
+a representação viscoelástica do poliuretano e compará-la com a literatura. O procedimento parte das curvas de relaxação, ajusta seus termos exponenciais e
 identifica a função de relaxação utilizada no modelo linear. A relação entre dados experimentais, funções de relaxação e
 parâmetros constitutivos também constitui a base da caracterização discutida por
 \citeonline{Pagliosa2004}.
@@ -3282,31 +3550,23 @@ parâmetros constitutivos também constitui a base da caracterização discutida
 
 Neste trabalho, não foi realizada uma campanha experimental própria. Os dados de entrada foram
 obtidos por digitalização dos gráficos dos ensaios de relaxação publicados por
-\citeonline{Caire2011}. Na campanha descrita na tese, foram preparados 50 corpos de
-prova de poliuretano extraídos de um enrijecedor real, destinados aos ensaios de tração e
-relaxação. Os ensaios de relaxação considerados nesta identificação correspondem a seis níveis
-de deformação: 2,5\%, 5\%, 7,5\%, 10\%, 20\% e 30\%, mantidos por aproximadamente quatro horas,
-em temperatura laboratorial de cerca de $24\,^{\circ}\mathrm{C}$. O total de corpos de prova
-da campanha não corresponde, portanto, ao número de curvas utilizadas no ajuste.
+\citeonline{Caire2011}, utilizando o WebPlotDigitizer, da Automeris
+\cite{RohatgiWebPlotDigitizer}. Foram consideradas as curvas correspondentes
+às deformações de 2,5\%, 5,0\%, 7,5\%, 10,0\%, 20,0\% e 30,0\%,
+mantidas por aproximadamente quatro horas à temperatura laboratorial de
+cerca de $24\,^{\circ}\mathrm{C}$.
 
-Os pares de tempo e tensão digitalizados são organizados em seis arquivos CSV, um para cada
-nível de deformação. O programa lê o tempo em segundos e a tensão em MPa, utilizando a coluna
-de valores de ensaio, e não a coluna de ajuste presente nesses arquivos. Por se tratar de
-digitalização, esses valores não equivalem aos registros
-originais da máquina de ensaio e estão sujeitos à resolução dos gráficos e à precisão da
-leitura.
-
-Antes do ajuste, o programa remove registros sem valores numéricos válidos, ordena os dados
-pelo tempo e, quando há tempos repetidos, utiliza a média das tensões correspondentes.
-Na configuração adotada, são utilizados os pontos com $t\geq1\,\mathrm{s}$, até o último
-instante disponível em cada arquivo. Dessa forma, o ajuste não inclui diretamente o instante
-inicial nem a etapa de aplicação da deformação. A identificação se limita à parte da curva
-disponível nos dados, e não constitui uma avaliação da dispersão entre corpos de prova.
+A rotina de identificação utiliza os pares de tempo e tensão extraídos das
+curvas de ensaio, e não os valores das curvas de ajuste fornecidas junto
+aos dados. São considerados os pontos a partir de um segundo, até o último
+instante disponível, sem incluir a etapa de aplicação da deformação.
+A digitalização fornece a base para a reprodução numérica.
 
 \subsection{Ajuste dos Termos da Série de Prony}
 \label{sec:ajuste-prony}
 
-Cada curva de tensão é representada por um termo constante e quatro termos exponenciais:
+Cada curva de tensão é representada por um termo constante e quatro termos exponenciais,
+conforme a série de Prony apresentada na Subseção~\ref{subsec:serie-prony},
 
 \begin{equation}
   \label{eq:ajuste-tensao-prony}
@@ -3323,48 +3583,67 @@ Esse número de termos acompanha a representação utilizada no caso de referên
 
 % 17/11/2026 - Encadeamento do ajuste linear interno com a busca nao linear dos tempos.
 A identificação combina as duas formas de mínimos quadrados discutidas na
-Subseção~\ref{subsec:minimos-quadrados}. Para cada tentativa dos quatro tempos,
-a rotina \texttt{lsq\_linear} calcula os cinco coeficientes de tensão de cada
+Subseção~\ref{subsec:minimos-quadrados}, com a fundamentação de
+\citeonline{Chapra2011}. Para cada tentativa dos quatro tempos,
+a rotina \texttt{lsq\_linear}, da biblioteca SciPy, calcula os cinco coeficientes de tensão de cada
 curva, impondo valores não negativos. Os resíduos resultantes são fornecidos
-à rotina \texttt{least\_squares}, que propõe novos tempos para reduzir o erro
+à rotina \texttt{least\_squares}, também da biblioteca SciPy, que propõe novos tempos para reduzir o erro
 conjunto das seis curvas. A cada nova avaliação, os coeficientes de tensão
-são calculados novamente: a busca dos tempos utiliza o erro que resta após
+são calculados novamente, de modo que a busca dos tempos utiliza o erro que resta após
 resolver a parte linear, conforme a Equação~\eqref{eq:ajuste-separavel-prony}.
 Os tempos são parametrizados por incrementos positivos, mantendo-se
 $\tau_1<\tau_2<\tau_3<\tau_4$ durante a busca.
 
-Para evitar que uma curva domine o ajuste apenas por apresentar tensões maiores ou mais
-pontos, seus resíduos são divididos pela amplitude de variação da tensão e pela raiz
-quadrada do número de pontos. Para as curvas utilizadas, a função objetivo é:
+% 27/11/2026 - Origem da funcao objetivo e significado da normalizacao escolhida.
+A função objetivo aplica o método dos mínimos quadrados ponderados descrito
+por \citeonline{Chapra2011}. A escolha dos pesos é feita neste trabalho para
+equilibrar a participação das seis curvas, que apresentam diferentes tensões
+e quantidades de pontos. Em cada curva, utiliza-se o erro quadrático médio
+dividido pelo quadrado da amplitude de variação da tensão. A soma dessas
+parcelas define a função objetivo
 
 \begin{equation}
   \label{eq:objetivo-ajuste-global}
-  J=\sum_{i=1}^{6}\frac{1}{n_i(\Delta\sigma_i)^2}
+  S_{\mathrm{rel}}=\sum_{i=1}^{6}\frac{1}{n_i(\Delta\sigma_i)^2}
   \sum_{j=1}^{n_i}
   \left[\widehat{\sigma}_i(t_{ij})-\sigma_i(t_{ij})\right]^2,
 \end{equation}
 
-em que $n_i$ é o número de pontos da curva $i$, $t_{ij}$ é o tempo do ponto $j$ e
-$\Delta\sigma_i$ é a diferença entre a maior e a menor tensão dessa curva. A ponderação
-equilibra a participação das curvas sem alterar as unidades dos coeficientes finais.
-Na notação da Equação~\eqref{eq:minimos-quadrados}, cada ponto da curva $i$
-recebe o peso $w_{ij}=1/[n_i(\Delta\sigma_i)^2]$.
+em que $i$ identifica a curva, $j$ identifica um ponto dessa curva, $n_i$
+é a quantidade de pontos e $t_{ij}$ é o instante correspondente.
+As tensões $\sigma_i$ e $\widehat{\sigma}_i$ são, respectivamente, o valor
+digitalizado e o previsto pela série de Prony. A amplitude $\Delta\sigma_i$
+é a diferença entre as tensões máxima e mínima da curva. A divisão por
+$n_i$ evita favorecer curvas com mais pontos, enquanto a normalização
+pela amplitude permite comparar erros relativos à variação de cada curva.
+O critério resultante é adimensional e não pressupõe que os pesos sejam
+estimativas da variância experimental. Os coeficientes de tensão
+identificados permanecem expressos em MPa.
 
-Na configuração do programa, as estimativas iniciais dos tempos são 1, 10, 100 e
-1000 segundos. Sua atualização utiliza o algoritmo de região de confiança
-\emph{Trust Region Reflective}, identificado pela opção \texttt{trf} da SciPy
+Na configuração da rotina de identificação, o vetor inicial dos quatro tempos é
+\begin{equation}
+  \boldsymbol\tau^{(0)}=(1,\ 10,\ 100,\ 1000)\,\mathrm{s}
+\end{equation}
+e sua atualização utiliza o algoritmo de região de confiança
+\emph{Trust Region Reflective}, identificado pela opção \texttt{trf} da biblioteca SciPy
 \cite{SciPyLeastSquares}. A ideia é prever como uma pequena mudança nos parâmetros altera
 o erro, utilizando uma aproximação local da função objetivo. Em vez de permitir qualquer
 mudança de uma só vez, o algoritmo limita o passo a uma região na qual essa aproximação
 é considerada confiável.
 
-Após testar os novos parâmetros, compara-se a redução de erro obtida com a prevista.
-Quando há boa concordância, a região pode ser ampliada; quando a previsão é inadequada,
-ela pode ser reduzida para que o próximo passo seja mais cauteloso. O procedimento evita
-depender de grandes mudanças baseadas em uma aproximação válida apenas nas proximidades
-da estimativa atual. A variante reflexiva também permite lidar com limites impostos aos
-parâmetros. Na busca dos tempos deste trabalho, porém, a positividade e a ordenação são
-garantidas pela parametrização por incrementos positivos.
+Após testar os novos parâmetros, a biblioteca SciPy compara a redução efetiva do custo
+com a redução prevista pela aproximação local. Se a razão entre essas
+reduções for inferior a 0,25, o raio da região de confiança é reduzido
+para um quarto do comprimento do passo tentado. Se a razão for superior
+a 0,75 e o comprimento do passo superar 95\% do raio da região,
+o raio é duplicado.
+Nos demais casos, ele é mantido. Esses critérios pertencem à rotina
+da biblioteca, e não a uma escolha adicional dos autores
+\cite{SciPyLeastSquares}. A região está no espaço dos parâmetros,
+não no intervalo de tempo dos ensaios. A variante reflexiva também
+trata limites impostos aos parâmetros, embora a positividade e a
+ordenação dos tempos, neste trabalho, sejam asseguradas pela
+parametrização por incrementos positivos.
 
 São utilizadas tolerâncias de $10^{-12}$ para os critérios de parada e um limite de
 5000 avaliações da função objetivo. Os critérios acompanham a mudança do erro, a mudança
@@ -3383,19 +3662,19 @@ representação constitutiva. Em um material viscoelástico linear, dobrar a def
 relaxação dobra a tensão em todos os instantes. Quando essa proporcionalidade não ocorre,
 uma única função linear não descreve toda a família de curvas.
 
-O princípio da superposição modificado (PSM), apresentado na
+O Princípio da Superposição Modificado (PSM), apresentado na
 Subseção~\ref{sub:psm}, fornece uma forma de representar a memória
 do material sem exigir essa proporcionalidade. Na representação integral de
 \citeonline{PipkinRogers1968}, a resposta depende das deformações aplicadas anteriormente,
 e essa dependência pode ser não linear. Para a identificação a partir dos ensaios de
 relaxação, adota-se a aproximação polinomial em que cada potência da deformação possui sua
 própria função de relaxação. Assim, não se exige que todas as curvas sejam múltiplos de
-uma mesma curva. A tensão ajustada é escrita como:
+uma mesma curva. A tensão ajustada é escrita como
 
 \begin{equation}
   \label{eq:psm-constitutivo}
   \widehat{\sigma}(t,\varepsilon)
-  =\sum_{k=1}^{4}G_k(t)\varepsilon^k,
+  =\sum_{k=1}^{4}G_k(t)\varepsilon^k
 \end{equation}
 
 com
@@ -3403,18 +3682,18 @@ com
 \begin{equation}
   \label{eq:psm-relaxacao}
   G_k(t)=G_{0k}
-  +\sum_{m=1}^{4}G_{mk}\exp\left(-\frac{t}{\tau_m}\right).
+  +\sum_{m=1}^{4}G_{mk}\exp\left(-\frac{t}{\tau_m}\right)
 \end{equation}
 
-Nessa representação, $k$ identifica a potência da deformação, $m$ identifica o termo de
+Nessa representação, $\kappa$ identifica a potência da deformação, $m$ identifica o termo de
 relaxação e $G_{0k}$ corresponde ao termo de longo prazo da função $G_k(t)$. A
-Equação~\eqref{eq:psm-constitutivo} descreve os ensaios de relaxação; para um carregamento
+Equação~\eqref{eq:psm-constitutivo} descreve os ensaios de relaxação. Para um carregamento
 que varia no tempo, é necessário considerar o histórico de deformação por meio da relação
 constitutiva integral, e não apenas substituir a deformação instantânea nesse polinômio.
 
 Substituindo a Equação~\eqref{eq:psm-relaxacao} na
 Equação~\eqref{eq:psm-constitutivo}, os coeficientes de tensão de cada curva se relacionam
-aos coeficientes do material por:
+aos coeficientes do material por
 
 \begin{equation}
   \label{eq:regressao-coeficientes-material}
@@ -3424,15 +3703,16 @@ aos coeficientes do material por:
 
 % 17/11/2026 - Diferenca entre a regressao polinomial e a linearidade do material.
 Para cada valor de $m$, ajusta-se um polinômio sem termo independente aos seis níveis de
-deformação. Os quatro coeficientes são obtidos por mínimos quadrados, utilizando
-\texttt{numpy.linalg.lstsq}. O resultado é uma matriz com cinco linhas, correspondentes
+deformação. Os quatro coeficientes são obtidos por mínimos quadrados,
+utilizando \texttt{numpy.linalg.lstsq}, rotina de álgebra linear da
+biblioteca NumPy \cite{Harris2020}. O resultado é uma matriz com cinco linhas, correspondentes
 ao termo de longo prazo e aos quatro termos exponenciais, e quatro colunas, correspondentes
 às funções $G_1$, $G_2$, $G_3$ e $G_4$.
 Esse ajuste é linear nos coeficientes $G_{mk}$, embora represente uma dependência
 não linear em relação à deformação. Não se trata de uma nova identificação
 dos tempos de relaxação.
 
-Para melhorar o comportamento numérico dessa regressão, o programa utiliza temporariamente
+Para melhorar o comportamento numérico dessa regressão, a rotina de identificação utiliza temporariamente
 as deformações divididas por 0,30 e converte os coeficientes de volta à escala original após
 o ajuste. Essa mudança de escala não altera os níveis físicos de deformação. Diferentemente
 dos coeficientes de tensão da primeira etapa, os coeficientes $G_{mk}$ não são restringidos
@@ -3443,7 +3723,7 @@ a valores positivos nessa regressão.
 
 A identificação polinomial permite representar a variação das curvas com o nível de
 deformação, mas a solução estrutural desenvolvida nesta etapa do trabalho utiliza apenas
-a parcela linear, associada a $G_1(t)$. Assim:
+a parcela linear, associada a $G_1(t)$,
 
 \begin{equation}
   \label{eq:relaxacao-material-linear}
@@ -3451,14 +3731,15 @@ a parcela linear, associada a $G_1(t)$. Assim:
   +\sum_{m=1}^{4}G_{m1}\exp\left(-\frac{t}{\tau_m}\right).
 \end{equation}
 
-No programa de solução, $G_{01}$ é utilizado como módulo de longo prazo, $G_{m1}$ como
+Na rotina de solução, $G_{01}$ é utilizado como módulo de longo prazo, $G_{m1}$ como
 contribuições de relaxação e $\tau_m$ como tempos característicos, que correspondem a $G_{\infty}$, $G_m$ e $\tau_m$
 da série de Prony da Equação~\eqref{eq:prony-relaxacao}. Embora se utilize a letra
 $G$, nesta identificação a função relaciona tensão e deformação longitudinais nos ensaios
 de tração, não sendo identificada como módulo de cisalhamento.
 
-Para um ensaio ideal de relaxação no modelo linear, a tensão é dada por
-$\sigma(t)=G_1(t)\varepsilon$. A utilização somente de $G_1$ elimina os termos de segunda,
+Para um ensaio ideal de relaxação no modelo linear, a tensão é proporcional à
+deformação imposta, com o módulo longitudinal de relaxação como fator de
+proporcionalidade. A utilização somente de $G_1$ elimina os termos de segunda,
 terceira e quarta potências da deformação na solução estrutural. Isso não significa que
 todas as curvas utilizadas na identificação, inclusive as de maior deformação, sejam
 lineares. O bom ajuste da representação polinomial completa também não demonstra, por
@@ -3475,11 +3756,17 @@ Consequentemente, reproduzir o caso linear de Caire confere a implementação
 desse modelo, sem comprovar que a aproximação constitutiva descreva o poliuretano
 real em toda a faixa de deformação calculada.
 
-Para o modelo linear de Maxwell generalizado, o programa verifica
+Para o modelo linear de Maxwell generalizado, a implementação em Python verifica
 tempos positivos e contribuições de relaxação não negativas, além da consistência dos
 limites inicial e de longo prazo. Os módulos de armazenamento e de perda são calculados
 a partir desses parâmetros, conforme as Equações~\eqref{eq:modulo-armazenamento} e
 \eqref{eq:modulo-perda}.
+
+% 27/11/2026 - Compatibilidade dimensional na montagem das rigidezes.
+Os resultados da identificação são apresentados em $\mathrm{MPa}$.
+Na montagem das rigidezes, os módulos são expressos em $\mathrm{Pa}$
+e os momentos de área em $\mathrm{m^4}$, mantendo a compatibilidade
+com a rigidez flexional da linha, expressa em $\mathrm{N\,m^2}$.
 
 Mantêm-se separados dois conjuntos de parâmetros: os publicados por
 \citeonline{Caire2011} e os obtidos pela identificação deste trabalho. A escolha do conjunto
@@ -3491,8 +3778,10 @@ não são confundidas com diferenças da implementação da solução estrutural
 
 A qualidade do ajuste é avaliada comparando as tensões calculadas e digitalizadas ao longo
 do tempo, com atenção tanto à parte inicial disponível quanto à parte final de cada curva.
-Além dos gráficos, o programa calcula a raiz do erro quadrático médio (RMSE), o erro absoluto
-médio (MAE) e o coeficiente de determinação ($R^2$). Para uma curva com $n$ pontos:
+além dos gráficos, a implementação em Python calcula a raiz do erro quadrático médio (RMSE), o erro absoluto
+médio (MAE) e o coeficiente de determinação ($R^2$), segundo os critérios
+de comparação de ajustes apresentados por \citeonline{Chapra2011}.
+Para uma curva com $n$ pontos,
 
 \begin{align}
   \mathrm{RMSE}
@@ -3522,9 +3811,10 @@ podem resultar da digitalização, da ponderação das curvas e do procedimento 
 Por isso, uma pequena diferença entre curvas não implica, necessariamente, igualdade entre
 todos os tempos e coeficientes identificados.
 
-Por fim, os tempos, os coeficientes, as curvas reconstruídas e os indicadores são exportados
-em arquivos CSV e gráficos. Esses resultados permitem conferir a identificação antes de
-selecionar os parâmetros que serão utilizados na análise estrutural.
+Por fim, os tempos, os coeficientes e os indicadores são avaliados em
+conjunto com as curvas reconstruídas. Essa avaliação permite conferir
+a identificação e comparar os conjuntos de parâmetros disponíveis
+para a representação do material.
 
 % Sistemas de Equações
 \section{Equacionamento do Sistema Linha Flexível-Enrijecedor}
@@ -3541,7 +3831,7 @@ e quais solicitações são aplicadas ao conjunto.
 
 Utiliza-se a coordenada $s$ medida ao longo do eixo do conjunto, com origem no engaste e
 extremidade em $s=L$. O domínio inclui o trecho envolvido pelo enrijecedor e um trecho
-adicional da linha flexível. Essa distinção é importante: fora do enrijecedor, a resistência
+adicional da linha flexível. Fora do enrijecedor, a resistência
 à flexão é fornecida apenas pela linha.
 
 O perfil adotado possui um trecho cilíndrico, com comprimento $L_{\mathrm{cil}}$ e diâmetro
@@ -3550,23 +3840,21 @@ interno $D_i$ é constante. Ao final do cone, o diâmetro externo do perfil idea
 iguala ao interno, encerrando a contribuição do poliuretano. Definindo
 $L_e=L_{\mathrm{cil}}+L_{\mathrm{con}}$, obtém-se o comprimento ocupado pelo enrijecedor.
 
-A Figura~\ref{fig:geometria-souza} apresenta um esquema com os comprimentos e diâmetros
-principais, reproduzido de \citeonline{Souza2008}. Na notação da figura,
-$L_1$, $L_2$ e $L_{\mathrm{BS}}$ correspondem, respectivamente, a
-$L_{\mathrm{cil}}$, $L_{\mathrm{con}}$ e $L_e$, enquanto $D_1$ corresponde a $D_b$.
-O símbolo $d_1$ indica o diâmetro externo da linha, não o diâmetro interno $D_i$ do furo
-do enrijecedor. A figura auxilia a leitura da geometria, mas o perfil equivalente adotado
-no cálculo é definido pela Equação~\eqref{eq:perfil-enrijecedor-metodologia}.
+% 27/11/2026 - Esquema geometrico redesenhado com a notacao unica do modelo.
+A Figura~\ref{fig:geometria-souza} apresenta os comprimentos e diâmetros
+do perfil adotado, com a notação utilizada nas equações. O desenho é
+esquemático e não está em escala. O comprimento adicional de linha é
+a diferença entre o domínio total e o comprimento do enrijecedor.
 
 \begin{figure}[!htbp]
   \centering
   \caption{Geometria simplificada do conjunto linha flexível-enrijecedor e suas dimensões principais.}
   \label{fig:geometria-souza}
-  \includegraphics[width=0.9\textwidth]{pics/souza2008-geometria.png}
-  \fonte{\citeonline{Souza2008}.}
+  \esquemaGeometria
+  \fonte{Adaptado de \citeonline{Souza2008}.}
 \end{figure}
 
-Com a notação deste trabalho, o diâmetro externo do perfil é escrito como:
+O diâmetro externo do perfil é escrito como
 
 \begin{equation}
   \label{eq:perfil-enrijecedor-metodologia}
@@ -3581,9 +3869,9 @@ Com a notação deste trabalho, o diâmetro externo do perfil é escrito como:
 \end{equation}
 
 No último trecho, $D_e=D_i$ é apenas uma forma de representar a ausência de poliuretano
-no cálculo; não corresponde ao diâmetro externo da linha flexível.
+no cálculo, não correspondendo ao diâmetro externo da linha flexível.
 
-Para cada posição, a área de poliuretano e o momento de inércia da seção anular são:
+Para cada posição, a área de poliuretano e o momento de inércia da seção anular são
 
 \begin{align}
   A_e(s)&=\frac{\pi}{4}\left[D_e(s)^2-D_i^2\right],
@@ -3596,9 +3884,9 @@ O momento de inércia diminui ao longo do cone, reduzindo gradualmente a contrib
 enrijecedor à rigidez do conjunto. Como depende da quarta potência dos diâmetros, pequenas
 mudanças no perfil podem produzir diferenças relevantes na resposta.
 
-O programa obtém $D_e(s)$ por interpolação linear entre os pontos que definem o perfil,
+A implementação em Python obtém $D_e(s)$ por interpolação linear entre os pontos que definem o perfil,
 conforme a Subseção~\ref{subsec:interpolacao-trapezios},
-e calcula a derivada de $I_e(s)$ em cada trecho por:
+e calcula a derivada de $I_e(s)$ em cada trecho por
 
 \begin{equation}
   \label{eq:derivada-inercia-metodologia}
@@ -3610,13 +3898,13 @@ Nas junções, a inclinação do perfil muda. Essas posições são identificada
 integração numérica trate os trechos separadamente, evitando atravessar uma mudança de
 expressão como se o perfil tivesse a mesma inclinação em todo o domínio.
 
-No caso de referência, utilizam-se um trecho cilíndrico de 0,20 m, um trecho cônico de
-1,50 m e mais 1,30 m de linha, totalizando $L=3{,}00\,\mathrm{m}$. O diâmetro externo
-na base é $D_b=0{,}70\,\mathrm{m}$, seguindo a configuração de referência de
+No caso de referência, utilizam-se um trecho cilíndrico de 0,200 m, um trecho cônico de
+1,500 m e mais 1,300 m de linha, totalizando $L=3{,}00\,\mathrm{m}$. O diâmetro externo
+na base é $D_b=0{,}700\,\mathrm{m}$, seguindo a configuração de referência de
 \citeonline{Caire2011}. O diâmetro interno adotado no código é $D_i=0{,}34\,\mathrm{m}$,
 registrado na implementação como parâmetro calibrado para aproximar resultados de
 referência. Portanto, esse valor não deve ser apresentado como uma dimensão diretamente
-fornecida pela tese, nem a comparação utilizada na calibração como uma verificação
+fornecida por \citeonline{Caire2011}, nem a comparação utilizada na calibração como uma verificação
 independente.
 
 A linha flexível é representada por uma rigidez flexional equivalente constante,
@@ -3625,33 +3913,40 @@ adota-se $(EI)_{\mathrm{linha}}=50\,000\,\mathrm{N\,m^2}$. Essa rigidez é somad
 contribuição do poliuretano na montagem dos coeficientes do sistema, enquanto a geometria
 do enrijecedor determina a variação dessa contribuição ao longo de $s$.
 
-O carregamento é definido pela força e pelo ângulo prescritos na extremidade $s=L$:
+O carregamento é definido pela força e pelo ângulo prescritos na extremidade do domínio,
 
 \begin{align}
-  F(t)&=F_0\left[1+\epsilon\sin(\omega t)\right],
+  F(t)&=F_0\left[1+\epsilon_F\sin(\omega t)\right],
     \label{eq:forca-harmonica-metodologia}\\
   \phi_L(t)&=\phi_{0L}
-    \left[1+\alpha\sin(\omega t+\gamma)\right].
+    \left[1+\alpha_\phi\sin(\omega t+\gamma)\right].
     \label{eq:angulo-harmonico-metodologia}
 \end{align}
 
-Os parâmetros $F_0$ e $\phi_{0L}$ são os valores médios, $\epsilon$ e $\alpha$ controlam
+Os parâmetros $F_0$ e $\phi_{0L}$ são os valores médios, $\epsilon_F$ e $\alpha_\phi$ controlam
 as amplitudes relativas e $\gamma$ define a diferença de fase. A frequência angular é
-$\omega=2\pi f$. Aqui, $\epsilon$ representa a amplitude relativa da força, não a
+$\omega=2\pi f$. Aqui, $\epsilon_F$ representa a amplitude relativa da força, não a
 deformação do material usada na caracterização.
 
 A diferença de fase permite que os máximos de força e de ângulo ocorram em instantes
-distintos, o que influencia a resposta do conjunto. Na configuração de referência do
-código, são utilizados $F_0=660\,\mathrm{kN}$, $\phi_{0L}=18^\circ$,
-$\gamma=15{,}47^\circ$, $f=0{,}04\,\mathrm{Hz}$, $\epsilon=0{,}45$ e
-$\alpha=0{,}27$. A partir dessas entradas, são montados os esforços e as equações
+distintos, o que influencia a resposta do conjunto. Na configuração de referência da
+implementação, adotam-se os parâmetros de \citeonline{Caire2011},
+\begin{equation}
+  \begin{aligned}
+    F_0&=660\,\mathrm{kN},& \phi_{0L}&=18^\circ,& f&=0{,}04\,\mathrm{Hz},\\
+    \gamma&=15{,}47^\circ,& \epsilon_F&=0{,}45,& \alpha_\phi&=0{,}27
+  \end{aligned}
+\end{equation}
+A implementação converte os valores angulares de graus para radianos
+antes de avaliar as funções trigonométricas.
+A partir dessas entradas, são montados os esforços e as equações
 diferenciais que serão discutidos a seguir.
 
 \subsection{Relações Trigonométricas}
 \label{sec:relacoes-trigonometricas}
 
 A forma deformada do conjunto pode ser descrita a partir de pequenos trechos de seu
-eixo. A Figura~\ref{fig:elemento-infinitesimal-caire}, reproduzida de
+eixo. A Figura~\ref{fig:elemento-infinitesimal-caire}, extraída de
 \citeonline{Caire2011}, apresenta um elemento de comprimento $\mathrm{d}s$,
 suas projeções $\mathrm{d}x$ e $\mathrm{d}y$ e os esforços internos atuantes nas
 seções. O eixo $X$ aponta para baixo, a partir do engaste, e o eixo $Y$ para a
@@ -3666,10 +3961,9 @@ tangente à linha e o eixo $X$.
   \fonte{\citeonline{Caire2011}.}
 \end{figure}
 
-Para um instante fixo, as projeções do elemento são
-$\mathrm{d}x=\cos\phi\,\mathrm{d}s$ e
-$\mathrm{d}y=\sin\phi\,\mathrm{d}s$. Dividindo pelo comprimento do elemento e tomando
-o limite diferencial, obtêm-se:
+Para um instante fixo, as projeções do elemento nas direções dos eixos
+são determinadas pelo cosseno e pelo seno do ângulo da tangente.
+Dividindo essas projeções pelo comprimento do elemento, obtêm-se
 
 \begin{align}
   \frac{\partial x(s,t)}{\partial s}&=\cos\phi(s,t),
@@ -3683,19 +3977,18 @@ material durante a flexão. As relações anteriores também mostram que as proj
 podem mudar sem que o comprimento do elemento se altere.
 
 A curvatura mede quanto a direção da tangente muda por unidade de comprimento.
-Se o elemento é aproximado localmente por um arco de raio $\rho$, o módulo da
-variação angular é $|\mathrm{d}\phi|=\mathrm{d}s/\rho$. Assim:
+Ela é expressa por
 
 \begin{equation}
   \kappa(s,t)=\frac{\partial\phi(s,t)}{\partial s},
   \label{eq:geometria-curvatura-metodologia}
 \end{equation}
 
-com $|\kappa|=1/\rho$ para o raio geométrico positivo. O sinal da curvatura indica
-o sentido da flexão.
+O módulo da curvatura é o inverso do raio geométrico positivo, indicado
+por $\rho$. O sinal da curvatura indica o sentido da flexão.
 
 Essas relações permitem obter as coordenadas deformadas integrando o ângulo ao
-longo de $s$. Não se utiliza aqui a aproximação $\sin\phi\approx\phi$: o modelo
+longo de $s$. Não se utiliza aqui a aproximação $\sin\phi\approx\phi$, pois o modelo
 admite rotações finitas, ainda que as deformações do material sejam tratadas de
 forma simplificada. A integração geométrica é realizada após a solução dos
 campos de ângulo e curvatura, conforme a Seção~\ref{sec:reconstrucao-da-resposta}.
@@ -3704,7 +3997,7 @@ campos de ângulo e curvatura, conforme a Seção~\ref{sec:reconstrucao-da-respo
 \label{sec:sistema-equacoes}
 
 O diagrama de corpo livre da Figura~\ref{fig:dcl-souza} auxilia a interpretação do
-equilíbrio do conjunto: a linha é engastada em $s=0$, recebe a força $F$ na extremidade
+equilíbrio do conjunto. A linha é engastada em $s=0$, recebe a força $F$ na extremidade
 $s=L$ e apresenta rigidez flexional variável ao longo do trecho envolvido pelo
 enrijecedor. O detalhe de um elemento da linha indica os esforços internos que
 participam do equilíbrio.
@@ -3713,18 +4006,21 @@ participam do equilíbrio.
   \centering
   \caption{Diagrama de forças e equilíbrio de um elemento do conjunto linha flexível-enrijecedor.}
   \label{fig:dcl-souza}
-  \includegraphics[width=0.65\textwidth]{pics/souza2008-dcl.png}
-  % 17/11/2026 - Credito atribuido aos autores originais do diagrama.
-  \fonte{\citeonline{BoefOut1990}.}
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \resizebox{\linewidth}{!}{\esquemaModeloLocal}
+  \end{minipage}\hfill
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{pics/caire2011-elemento-infinitesimal.png}
+  \end{minipage}
+  \fonte{Conjunto adaptado de \citeonline{BoefOut1990} e elemento extraído de \citeonline{Caire2011}.}
 \end{figure}
 
-Mantém-se na figura a notação da fonte original. O ângulo da linha, indicado por
-$\theta$, é representado neste trabalho por $\phi$, e o raio de curvatura $\rho$
-se relaciona à curvatura por $\kappa=1/\rho$. O ângulo $\alpha$ indicado no diagrama
-entre a força e a tangente à linha não deve ser confundido com o parâmetro $\alpha$
-de amplitude relativa do carregamento harmônico. O esquema serve de apoio ao equilíbrio;
-a resposta dependente do tempo é incorporada por meio da descrição viscoelástica
-do material.
+O esquema utiliza o ângulo da tangente $\phi$ e os esforços internos
+de tração $T$, cortante $V$ e momento fletor $M$. O equilíbrio é
+combinado com a descrição viscoelástica do material para calcular
+a resposta dependente do tempo.
 
 O equilíbrio é aplicado para cada instante de tempo, sem forças distribuídas ou
 de inércia no domínio local. Denotando por $\theta_F(t)$ a direção da força em
@@ -3732,7 +4028,7 @@ relação ao eixo $X$, a formulação geral permite escrever
 $\theta_F(t)=\phi_L(t)+\beta$, em que $\beta$ é o ângulo entre a força e a tangente
 na extremidade. No modelo implementado, adota-se $\beta=0$, de modo que a força
 acompanha a direção definida pelo ângulo de contorno. O ângulo relativo entre a
-força e uma seção genérica é:
+força e uma seção genérica é
 
 \begin{equation}
   \theta(s,t)=\theta_F(t)-\phi(s,t).
@@ -3741,7 +4037,7 @@ força e uma seção genérica é:
 
 Projetando a força nas direções tangente e normal à seção, obtêm-se os esforços
 de tração $T$ e cortante $V$. Com a convenção de sinais adotada por
-\citeonline{Caire2011}, escreve-se:
+\citeonline{Caire2011}, escreve-se
 
 \begin{align}
   T(s,t)&=F(t)\cos\theta(s,t),
@@ -3755,8 +4051,8 @@ Figura~\ref{fig:elemento-infinitesimal-caire}. Mesmo com força constante ao lon
 do domínio em um dado instante, essas duas projeções variam porque a direção
 da tangente muda de uma seção para outra.
 
-Utilizando $\partial\phi/\partial s=\kappa$, as relações diferenciais de
-equilíbrio das forças e do momento são:
+Utilizando a relação entre curvatura e variação angular, as relações diferenciais de
+equilíbrio das forças e do momento são
 
 \begin{align}
   \frac{\partial T}{\partial s}&=-\kappa V,
@@ -3772,7 +4068,7 @@ projeção. A terceira relaciona a variação do momento fletor ao esforço cort
 e é utilizada diretamente na obtenção das equações de governo.
 
 O momento em uma seção também pode ser expresso pelo braço da força até
-a extremidade do domínio:
+a extremidade do domínio,
 
 \begin{equation}
   \begin{aligned}
@@ -3790,7 +4086,7 @@ da força. Sua derivada em relação a $s$ fornece, em ambos os casos,
 a Equação~\eqref{eq:cortante-equilibrio}.
 
 Para relacionar o equilíbrio ao material, considera-se a deformação longitudinal
-de uma fibra situada à distância $\eta$ do eixo neutro:
+de uma fibra situada à distância $\eta$ do eixo neutro,
 
 \begin{equation}
   \varepsilon(\eta,s,t)=\eta\,\kappa(s,t),
@@ -3803,7 +4099,7 @@ depende do histórico dessa deformação. Sob as hipóteses de seção concêntr
 e resposta simétrica em tração e compressão, o eixo neutro de flexão passa
 pelo centro da seção.
 
-O momento total é a soma das contribuições da linha e do enrijecedor:
+O momento total é a soma das contribuições da linha e do enrijecedor,
 
 \begin{equation}
   M(s,t)=M_{\mathrm{linha}}(s,t)+M_e(s,t)
@@ -3821,7 +4117,7 @@ do conjunto, embora seu alongamento axial não seja calculado.
 \label{sec:condicoes-contorno}
 
 O engaste fixa a origem e a direção inicial da linha. Na extremidade do domínio,
-prescreve-se o ângulo fornecido pelo carregamento. Assim:
+prescreve-se o ângulo fornecido pelo carregamento. As condições geométricas são
 
 \begin{equation}
   x(0,t)=0,\qquad y(0,t)=0,\qquad
@@ -3831,7 +4127,7 @@ prescreve-se o ângulo fornecido pelo carregamento. Assim:
 
 As duas primeiras condições definem a posição do conjunto, enquanto as duas
 últimas delimitam a solução de ângulo e curvatura. Não se impõe adicionalmente
-$M(L,t)=0$: no domínio finito utilizado pelo programa, o contorno é definido
+$M(L,t)=0$, pois, no domínio finito utilizado pela implementação em Python, o contorno é definido
 pelo ângulo terminal. O momento nessa seção é obtido da solução. As condições
 dos coeficientes harmônicos correspondentes serão apresentadas após sua definição.
 
@@ -3842,7 +4138,7 @@ dos coeficientes harmônicos correspondentes serão apresentadas após sua defin
 As equações de governo reúnem as relações geométricas, o equilíbrio e a resposta
 do material. A formulação apresentada nesta seção segue o desenvolvimento de
 \citeonline{Caire2011}, utilizando a função longitudinal $G_1(t)$.
-Seus parâmetros podem ser os publicados por Caire ou os obtidos pela identificação
+Seus parâmetros podem ser os publicados por \citeonline{Caire2011} ou os obtidos pela identificação
 descrita na Seção~\ref{sec:caracterizacao-do-material}, sem alterar a estrutura
 das equações. No caso de referência e no estudo comparativo, utiliza-se o conjunto
 publicado, conforme a Subseção~\ref{sec:material-ambiente-linha-flexivel}. Apresenta-se primeiro
@@ -3853,7 +4149,7 @@ a formulação harmônica em regime permanente utilizada na solução principal.
 \label{sec:governo-linear-tempo}
 
 Para o material inicialmente sem deformação, a tensão longitudinal pode ser
-escrita em função do histórico de deformação:
+escrita em função do histórico de deformação,
 
 \begin{equation}
   \sigma_e(\eta,s,t)=G_1(0)\varepsilon(\eta,s,t)
@@ -3864,14 +4160,14 @@ escrita em função do histórico de deformação:
 
 O ponto em $\dot G_1$ indica a derivada em relação ao tempo de relaxação,
 $\dot G_1(u)=\mathrm{d}G_1(u)/\mathrm{d}u$, e $\tau$ representa um instante
-anterior. A primeira parcela contém o módulo instantâneo $G_1(0)$; a integral
+anterior. A primeira parcela contém o módulo instantâneo $G_1(0)$, enquanto a integral
 considera a mudança dessa contribuição com o tempo. Para um ensaio ideal de
 relaxação, a deformação aplicada permanece constante e essa expressão se reduz
 a $\sigma_e(t)=G_1(t)\varepsilon$. Para um histórico variável, entretanto, a
 integral não pode ser substituída por essa multiplicação.
 
 Substituindo a Equação~\eqref{eq:deformacao-fibra-metodologia} na relação
-constitutiva e integrando as tensões na seção, obtém-se:
+constitutiva e integrando as tensões na seção, obtém-se
 
 \begin{equation}
   \begin{aligned}
@@ -3882,13 +4178,13 @@ constitutiva e integrando as tensões na seção, obtém-se:
   \label{eq:momento-curvatura-linear-tempo}
 \end{equation}
 
-O momento de inércia $I_e(s)$ aparece porque
-$\int_{A_e}\eta^2\,\mathrm{d}A=I_e(s)$. A contribuição elástica da linha
+O momento de inércia $I_e(s)$ resulta da integração do quadrado da distância
+ao eixo neutro sobre a área de poliuretano. A contribuição elástica da linha
 responde à curvatura atual, enquanto o poliuretano também conserva a influência
 das curvaturas anteriores.
 
-Diferenciando o momento em relação a $s$ e utilizando
-$\partial M/\partial s=V=-F(t)\sin\theta(s,t)$, chega-se à equação de governo:
+Diferenciando o momento em relação à coordenada de arco e aplicando a
+relação de equilíbrio com o esforço cortante, chega-se à equação de governo
 
 \begin{equation}
   \begin{aligned}
@@ -3914,7 +4210,7 @@ integro-diferenciais no domínio do tempo, sujeito às condições da
 Equação~\eqref{eq:contorno-geometrico-metodologia}.
 
 No instante inicial idealizado, as integrais se anulam e o sistema apresenta a
-rigidez instantânea $(EI)_{\mathrm{linha}}+G_1(0)I_e(s)$. Já durante a evolução,
+rigidez instantânea $(EI)_{\mathrm{linha}}+G_1(0)I_e(s)$. Durante a evolução,
 o cálculo requer o histórico de curvatura. A solução harmônica a seguir evita
 acompanhar esse histórico explicitamente quando o interesse é a resposta
 periódica após o desaparecimento dos transientes.
@@ -3925,13 +4221,13 @@ periódica após o desaparecimento dos transientes.
 O carregamento é definido pelas
 Equações~\eqref{eq:forca-harmonica-metodologia} e
 \eqref{eq:angulo-harmonico-metodologia}, com frequência angular $\omega$ e
-parâmetros $\epsilon$ e $\alpha$. A expansão perturbativa permite separar a
+parâmetros $\epsilon_F$ e $\alpha_\phi$. A expansão perturbativa permite separar a
 configuração de referência, associada aos valores médios prescritos, das
 correções produzidas por suas oscilações.
 
 O material é linear no sentido constitutivo, mas o equilíbrio ainda contém a
 função $\sin[\phi_L(t)-\phi(s,t)]$. Portanto, o sistema mantém uma não
-linearidade geométrica. Para tratar essa relação, define-se:
+linearidade geométrica. Para tratar essa relação, define-se
 
 \begin{align}
   \theta_0(s)&=\phi_{0L}-\phi_0(s),
@@ -3941,7 +4237,7 @@ linearidade geométrica. Para tratar essa relação, define-se:
 \end{align}
 
 O ângulo de referência $\theta_0$ é mantido nas funções trigonométricas, enquanto
-a variação $\Delta\theta$ é expandida até a terceira ordem:
+a variação $\Delta\theta$ é expandida até a terceira ordem,
 
 \begin{equation}
   \begin{aligned}
@@ -3956,53 +4252,24 @@ Assim, não se aproxima o ângulo total por uma pequena rotação. A aproximaç�
 recai sobre sua variação em torno da referência e deve ser avaliada para as
 amplitudes utilizadas.
 
-As expansões do ângulo, da curvatura, do momento e do cortante utilizam a mesma
-base temporal:
-
-\begin{equation}
-  \begin{bmatrix}\phi(s,t)\\ \kappa(s,t)\\ M(s,t)\\ V(s,t)\end{bmatrix}
-  \approx\sum_{i=0}^{29}
-  \begin{bmatrix}\phi_i(s)\\ \kappa_i(s)\\ M_i(s)\\ V_i(s)\end{bmatrix}
-  b_i(t;\epsilon,\alpha).
-  \label{eq:base-perturbativa-sistema}
-\end{equation}
-
-Cada função $b_i$ contém uma potência de $\epsilon$ e $\alpha$ multiplicada
-por uma função constante, seno ou cosseno. A Tabela~\ref{tab:ordens-perturbativas}
-mostra a organização adotada. São retidos somente os produtos cuja soma das
-potências é menor ou igual a três.
-
-\begin{table}[!htbp]
-  \centering
-  \caption{Organização dos coeficientes da expansão perturbativa até a terceira ordem.}
-  \label{tab:ordens-perturbativas}
-  \begin{tabular}{c c c c}
-    \hline
-    Ordem & Produtos de perturbação & Componentes temporais & Coeficientes\\
-    \hline
-    0 & $1$ & Constante & 1\\
-    1 & $\epsilon,\ \alpha$ & $\sin\omega t,\ \cos\omega t$ & 4\\
-    2 & $\epsilon^2,\ \alpha^2,\ \epsilon\alpha$
-      & $1,\ \sin2\omega t,\ \cos2\omega t$ & 9\\
-    3 & $\epsilon^3,\ \alpha^3,\ \epsilon^2\alpha,\ \epsilon\alpha^2$
-      & \shortstack{$\sin\omega t,\ \cos\omega t,$\\
-        $\sin3\omega t,\ \cos3\omega t$} & 16\\
-    \hline
-    \multicolumn{3}{r}{Total para cada grandeza} & 30\\
-    \hline
-  \end{tabular}
-  \fonte{Autoria própria.}
-\end{table}
+% 28/11/2026 - Aplicacao da base temporal agora apresentada no referencial.
+As expansões do ângulo, da curvatura, do momento e do cortante utilizam
+a base temporal da Equação~\eqref{eq:base-perturbativa-sistema}.
+A organização dos trinta coeficientes de cada grandeza está reunida
+na Tabela~\ref{tab:ordens-perturbativas}. Na implementação, retêm-se
+os produtos das amplitudes cuja soma das potências é menor ou igual
+a três.
 
 Na indexação adotada, o coeficiente zero corresponde à configuração de referência.
-Os termos de primeira ordem do ângulo são:
+Os termos de primeira ordem do ângulo são
 
 \begin{equation}
   \begin{aligned}
-    \phi(s,t)\approx\phi_0(s)
-      &+\epsilon\bigl[\phi_1(s)\sin\omega t+\phi_2(s)\cos\omega t\bigr]\\
-      &+\alpha\bigl[\phi_3(s)\sin\omega t+\phi_4(s)\cos\omega t\bigr]
-      +\text{termos de segunda e terceira ordens}.
+    \phi(s,t)\approx{}&\phi_0(s)
+      +\epsilon_F\bigl[\phi_1(s)\sin\omega t+\phi_2(s)\cos\omega t\bigr]\\
+      &+\alpha_\phi\bigl[\phi_3(s)\sin\omega t+\phi_4(s)\cos\omega t\bigr]
+      \\
+      &+\text{termos de segunda e terceira ordens}
   \end{aligned}
   \label{eq:angulo-primeira-ordem}
 \end{equation}
@@ -4012,7 +4279,7 @@ Por isso, $\phi_0$ é a solução de referência, não necessariamente a média 
 exata da resposta reconstruída.
 
 Substituindo a expansão trigonométrica no cortante e agrupando os termos da mesma
-base, seus coeficientes são escritos como:
+base, seus coeficientes são escritos como
 
 \begin{equation}
   V_i(s)=F_0\left[A_i(s)\sin\theta_0(s)+B_i(s)\cos\theta_0(s)\right],
@@ -4023,176 +4290,21 @@ base, seus coeficientes são escritos como:
 As funções $A_i$ e $B_i$ reúnem os produtos dos coeficientes angulares e os
 dados do contorno. Na implementação, são obtidas por manipulação simbólica,
 seguindo a organização proposta por \citeonline{Caire2011}. O sinal do cortante já está
-incluído nessas funções; não se acrescenta outro sinal negativo à expressão.
+incluído nessas funções, dispensando outro sinal negativo na expressão.
 Por exemplo, $A_0=-1$ e $B_0=0$ fornecem
 $V_0=-F_0\sin\theta_0$, como exige o equilíbrio.
 
-\subsection{Sistema de Equações no Domínio da Frequência}
-\label{sec:governo-linear-frequencia}
-
-Em regime permanente, a ação da memória sobre cada componente harmônica é
-representada pelos módulos de armazenamento $G'$ e de perda $G''$, definidos
-nas Equações~\eqref{eq:modulo-armazenamento} e \eqref{eq:modulo-perda}.
-Para uma componente constante, após a relaxação, utiliza-se o módulo de longo
-prazo $G_{01}$. Os coeficientes de rigidez do conjunto são:
-
-\begin{align}
-  C_0(s)&=(EI)_{\mathrm{linha}}+G_{01}I_e(s),
-    \label{eq:rigidez-constante-linear}\\
-  C_1(s,n\omega)&=(EI)_{\mathrm{linha}}+G'(n\omega)I_e(s),
-    \label{eq:rigidez-armazenamento-linear}\\
-  C_2(s,n\omega)&=G''(n\omega)I_e(s),\qquad n=1,2,3.
-    \label{eq:rigidez-perda-linear}
-\end{align}
-
-$C_1$ contém a contribuição elástica da linha e a parcela de armazenamento do
-poliuretano. $C_2$ representa a parcela de perda do enrijecedor, sem acrescentar
-amortecimento à linha. A dependência espacial dessas rigidezes vem de $I_e(s)$,
-pois os parâmetros do material são considerados uniformes.
-
-Para um par de coeficientes, ordenados como seno e cosseno na frequência
-$n\omega$, a relação momento-curvatura é:
-
-\begin{equation}
-  \begin{bmatrix}M_{\mathrm{sen}}\\ M_{\mathrm{cos}}\end{bmatrix}
-  =\underbrace{\begin{bmatrix}
-    C_1(s,n\omega)&-C_2(s,n\omega)\\
-    C_2(s,n\omega)& C_1(s,n\omega)
-  \end{bmatrix}}_{\mathbf H_n(s)}
-  \begin{bmatrix}\kappa_{\mathrm{sen}}\\ \kappa_{\mathrm{cos}}\end{bmatrix}.
-  \label{eq:bloco-rigidez-harmonico}
-\end{equation}
-
-Os termos fora da diagonal indicam que o momento não acompanha a curvatura
-com a mesma fase. Esses sinais correspondem à convenção
-$G^*=G'+iG''$ e à ordenação seno-cosseno. Quando $G''=0$, não há esse
-acoplamento de fase e o bloco se reduz a uma rigidez real.
-
-Reunindo os trinta coeficientes em vetores
-$\boldsymbol M=[M_0,\ldots,M_{29}]^{\mathsf T}$,
-$\boldsymbol\kappa=[\kappa_0,\ldots,\kappa_{29}]^{\mathsf T}$ e
-$\boldsymbol V=[V_0,\ldots,V_{29}]^{\mathsf T}$, escreve-se:
-
-\begin{equation}
-  \boldsymbol M(s)=\mathbf K(s)\boldsymbol\kappa(s).
-  \label{eq:momento-curvatura-vetorial-linear}
-\end{equation}
-
-A matriz $\mathbf K$ é diagonal em blocos. Na ordem de coeficientes utilizada
-na implementação:
-
-\begin{align}
-  \mathbf K&=\operatorname{diag}
-    (\mathbf K_0,\mathbf K_1,\mathbf K_1,
-     \mathbf K_2,\mathbf K_2,\mathbf K_2,
-     \mathbf K_3,\mathbf K_3,\mathbf K_3,\mathbf K_3),
-    \label{eq:matriz-rigidez-global-linear}\\
-  \mathbf K_0&=[C_0],\qquad
-  \mathbf K_1=\mathbf H_1,\qquad
-  \mathbf K_2=\operatorname{diag}(C_0,\mathbf H_2),\qquad
-  \mathbf K_3=\operatorname{diag}(\mathbf H_1,\mathbf H_3).
-    \label{eq:blocos-por-ordem-linear}
-\end{align}
-
-Os blocos têm dimensões 1, 2, 3 e 4, respectivamente, conforme as componentes
-temporais da Tabela~\ref{tab:ordens-perturbativas}.
-
-É importante distinguir dois tipos de acoplamento. A matriz $\mathbf K$ não é
-diagonal termo a termo: quando $C_2\neq0$, cada bloco $\mathbf H_n$ acopla os
-coeficientes de seno e cosseno de uma mesma frequência. Por exemplo, o momento
-associado ao seno depende tanto de $\kappa_{\mathrm{sen}}$ quanto de
-$\kappa_{\mathrm{cos}}$, conforme a
-Equação~\eqref{eq:bloco-rigidez-harmonico}. Entretanto, os elementos fora dos
-blocos são nulos. Portanto, a relação constitutiva linear não acopla diretamente
-frequências distintas nem os diferentes grupos perturbativos.
-
-Isso não torna independentes as equações do sistema completo. Os coeficientes
-do cortante dependem dos coeficientes angulares por meio da relação geométrica
-de equilíbrio e dos produtos da expansão perturbativa. Assim, há acoplamento
-constitutivo dentro de cada par harmônico e acoplamento geométrico entre
-equações. Se $G''=0$, desaparece o primeiro, mas o segundo pode permanecer.
-
-Aplicando $\mathrm{d}\boldsymbol M/\mathrm{d}s=\boldsymbol V$ à relação
-vetorial e isolando a derivada da curvatura, obtém-se:
-
-\begin{equation}
-  \frac{\mathrm{d}\boldsymbol\kappa}{\mathrm{d}s}
-  =-\mathbf K^{-1}\frac{\mathrm{d}\mathbf K}{\mathrm{d}s}
-    \boldsymbol\kappa+\mathbf K^{-1}\boldsymbol V.
-  \label{eq:governo-linear-vetorial}
-\end{equation}
-
-O primeiro termo considera a mudança da rigidez ao longo do conjunto; o segundo
-introduz o cortante. No trecho sem poliuretano, $I_e=0$ e
-$\mathrm{d}\mathbf K/\mathrm{d}s=0$, restando apenas a rigidez da linha.
-
-Para uma componente constante, essa equação se reduz a:
-
-\begin{equation}
-  \frac{\mathrm{d}\kappa_i}{\mathrm{d}s}
-  =-\frac{1}{C_0}\frac{\mathrm{d}C_0}{\mathrm{d}s}\kappa_i
-    +\frac{V_i}{C_0},\qquad i\in\{0,5,8,11\}.
-  \label{eq:governo-linear-componente-constante}
-\end{equation}
-
-Para cada par harmônico, utiliza-se o bloco $\mathbf H_n$:
-
-\begin{equation}
-  \frac{\mathrm{d}}{\mathrm{d}s}
-  \begin{bmatrix}\kappa_{\mathrm{sen}}\\ \kappa_{\mathrm{cos}}\end{bmatrix}
-  =-\mathbf H_n^{-1}\frac{\mathrm{d}\mathbf H_n}{\mathrm{d}s}
-    \begin{bmatrix}\kappa_{\mathrm{sen}}\\ \kappa_{\mathrm{cos}}\end{bmatrix}
-    +\mathbf H_n^{-1}
-    \begin{bmatrix}V_{\mathrm{sen}}\\ V_{\mathrm{cos}}\end{bmatrix}.
-  \label{eq:governo-linear-par-harmonico}
-\end{equation}
-
-Essa forma em blocos corresponde à organização das Equações (3.28)--(3.31)
-de Caire, sem repetir separadamente a mesma estrutura para cada ordem.
-
-A relação geométrica completa o sistema:
-
-\begin{equation}
-  \frac{\mathrm{d}\phi_i(s)}{\mathrm{d}s}=\kappa_i(s),
-  \qquad i=0,\ldots,29.
-  \label{eq:governo-linear-coeficientes-angulo}
-\end{equation}
-
-São, portanto, trinta equações para as curvaturas e trinta para os ângulos.
-O vetor de estado utilizado na integração é:
-
-\begin{equation}
-  \boldsymbol z(s)=
-    [\kappa_0,\ldots,\kappa_{29},\phi_0,\ldots,\phi_{29}]^{\mathsf T}.
-  \label{eq:estado-sistema-linear}
-\end{equation}
-
-Embora a relação constitutiva seja linear, as sessenta equações permanecem
-acopladas e geometricamente não lineares, pois $\boldsymbol V$ depende dos
-coeficientes angulares. As coordenadas $x$ e $y$ não precisam integrar esse
-vetor: são calculadas posteriormente pelas relações trigonométricas.
-
-As condições de engaste exigem $\phi_i(0)=0$ para todos os coeficientes.
-Na extremidade $s=L$, expandindo
-$\sin(\omega t+\gamma)=\sin\omega t\cos\gamma+\cos\omega t\sin\gamma$,
-a condição angular prescrita resulta em:
-
-\begin{equation}
-  \begin{cases}
-    \phi_0(L)=\phi_{0L},\\
-    \phi_3(L)=\phi_{0L}\cos\gamma,\\
-    \phi_4(L)=\phi_{0L}\sin\gamma,\\
-    \phi_i(L)=0,\quad i\in\{1,2,5,\ldots,29\}.
-  \end{cases}
-  \label{eq:contorno-coeficientes-lineares}
-\end{equation}
-
-Os fatores $\alpha$ já estão incluídos na base temporal e, por isso, não
-multiplicam novamente os valores de $\phi_3(L)$ e $\phi_4(L)$. As trinta
-curvaturas iniciais são as incógnitas ajustadas pelo método do tiro para
-satisfazer esse contorno, utilizando a integração RK4 e a correção de Newton
-apresentadas no referencial teórico. Após a convergência, esses coeficientes
-alimentam a reconstrução descrita a seguir.
+% 28/11/2026 - Ligacao com o sistema transferido ao referencial teorico.
+Os coeficientes de cortante são combinados com a matriz de rigidez
+da Subseção~\ref{sec:governo-linear-frequencia}. A implementação resolve
+a Equação~\eqref{eq:governo-linear-vetorial} em conjunto com a relação
+geométrica da Equação~\eqref{eq:governo-linear-coeficientes-angulo},
+utilizando o vetor de estado da Equação~\eqref{eq:estado-sistema-linear}.
+As condições terminais seguem a
+Equação~\eqref{eq:contorno-coeficientes-lineares}, com os parâmetros
+de carregamento definidos na Subseção~\ref{sec:caracterizacao-sistema}.
+O método do tiro ajusta as trinta curvaturas iniciais, e a solução
+convergida fornece os coeficientes usados na reconstrução.
 
 % 16/11/2026 - Criterios efetivos do tiro e separacao das verificacoes de precisao.
 \subsection{Controles Numéricos da Solução}
@@ -4210,26 +4322,22 @@ infinita,
   \label{eq:tolerancia-angular-tiro}
 \end{equation}
 
-São permitidas até trinta iterações de Newton por tentativa de solução, com
+São permitidas até trinta iterações do método de Newton amortecido por tentativa de solução, com
 amortecimento e continuação em carga conforme a Subseção~\ref{subsec:metodo-tiro}.
 O passo espacial nominal é de 0,01 m, com inclusão das junções do perfil na malha.
 A reconstrução utiliza 361 fases. A tolerância angular controla o atendimento
 ao contorno dos coeficientes, não a precisão dos máximos físicos reconstruídos.
 
-As fontes de erro discutidas na Subseção~\ref{subsec:convergencia-erros} exigem
-avaliações distintas. O refinamento espacial deve acompanhar os máximos de
-curvatura e deformação e suas posições, enquanto o aumento do número de fases
-avalia a amostragem dos extremos. As reconstruções de primeira, segunda e terceira
-ordens permitem examinar a contribuição das correções perturbativas. A solução
-temporal complementar permite uma comparação sem essa truncagem geométrica,
-desde que seus próprios erros e transientes sejam avaliados.
-
-Esses controles não substituem a avaliação do comprimento do domínio:
-o ângulo é prescrito em uma seção finita da linha, cuja proximidade pode
-influenciar a região do enrijecedor. Os valores de passo e tolerância aqui
-informados são configurações de cálculo, não resultados de um estudo de
-convergência. A suficiência da malha, da amostragem e do domínio não deve ser
-concluída apenas porque o tiro convergiu.
+As fontes de erro discutidas na Subseção~\ref{subsec:convergencia-erros}
+orientam controles distintos. O refinamento espacial acompanha os
+máximos de curvatura e deformação e suas posições, enquanto o aumento
+do número de fases avalia a amostragem dos extremos. As reconstruções
+de primeira, segunda e terceira ordens permitem examinar a contribuição
+das correções perturbativas. A avaliação do comprimento do domínio
+considera a proximidade da seção em que o ângulo é prescrito.
+Os valores informados definem a configuração de cálculo adotada,
+distinguindo o atendimento ao contorno da avaliação de precisão
+dos resultados.
 
 % 16/11/2026 - Procedimento complementar de comparacao entre tempo e frequencia.
 \subsection{Verificação Complementar no Domínio do Tempo}
@@ -4238,8 +4346,8 @@ concluída apenas porque o tiro convergiu.
 A rotina temporal utiliza a mesma lei viscoelástica linear e o mesmo domínio
 local da solução principal, mas resolve o equilíbrio em momento e ângulo a
 cada instante. A curvatura é obtida da
-Equação~\eqref{eq:momento-variaveis-internas}, utilizando
-$G=G_1$, $I_{BS}=I_e$ e $k=\kappa$ na notação da metodologia.
+Equação~\eqref{eq:momento-variaveis-internas}, com a função de relaxação
+linear e a geometria adotadas.
 As variáveis internas são atualizadas pela
 Equação~\eqref{eq:recursao-viscoelastica}. Não se aplica, nessa rotina,
 a expansão perturbativa do seno do ângulo relativo; por isso, a comparação
@@ -4247,8 +4355,9 @@ permite examinar o efeito dessa aproximação na solução harmônica.
 O equilíbrio permanece quase-estático em ambas as abordagens, sem forças de inércia.
 
 O cálculo parte de uma condição descarregada e sem memória, com $q_m(s,0)=0$.
-Em cada passo temporal, o programa atualiza a contribuição das curvaturas
-anteriores, estima o momento no engaste e integra as equações espaciais por RK4.
+Em cada passo temporal, a implementação em Python atualiza a contribuição das curvaturas
+anteriores, estima o momento no engaste e integra as equações espaciais pelo
+método de Runge-Kutta de quarta ordem.
 O momento inicial é corrigido pelo método de Illinois até que o módulo
 da diferença entre o ângulo terminal calculado e o prescrito seja inferior a
 $10^{-11}\,\mathrm{rad}$. Essa tolerância não elimina o erro da atualização temporal.
@@ -4263,22 +4372,19 @@ O último ciclo é utilizado para comparar o maior módulo da curvatura nas duas
 soluções. A fase da solução em frequência é contada a partir do início
 da etapa harmônica, e não do início da simulação temporal.
 
-A duração prescrita não garante, por si só, que o regime permanente tenha sido
-atingido. É necessário examinar a repetição entre ciclos e a sensibilidade a
-tempos simulados maiores, além de refinar o passo temporal. Somente quando a
-influência dos transientes for suficientemente pequena a diferença entre as
-respostas pode ser interpretada principalmente em termos da aproximação
-perturbativa e dos erros numéricos restantes.
+O regime permanente é examinado pela repetição da resposta entre ciclos,
+em conjunto com a avaliação da duração simulada e do passo temporal.
+Esse procedimento separa a influência dos transientes daquela associada
+à aproximação perturbativa da solução em frequência.
 
 A implementação também permite comparar a aplicação harmônica desde o instante
 inicial com sua aplicação após um intervalo sob carregamento médio constante.
 Essa comparação evidencia que histórias anteriores diferentes podem produzir
 respostas distintas durante a evolução, mesmo com o mesmo carregamento no
-intervalo observado. Para o trabalho, a solução temporal oferece, portanto,
-uma conferência complementar à reprodução de Caire, sem constituir uma nova
-validação experimental. As configurações descritas identificam o procedimento
-disponível; sua existência no programa não comprova, isoladamente, a concordância
-entre as soluções nem a eliminação dos transientes.
+intervalo observado. A solução temporal é apresentada como um recurso
+complementar da implementação. Os comparativos quantitativos do capítulo
+de resultados concentram-se na reprodução do caso de
+\citeonline{Caire2011} e no estudo das três geometrias.
 
 % Reconstrução das Respostas para o Modelo de Caire
 \section{Reconstrução da Resposta}
@@ -4296,50 +4402,57 @@ O procedimento segue a representação harmônica de
 \citeonline{Caire2011}. Na implementação, os coeficientes são avaliados ao
 longo de um ciclo completo, permitindo determinar os históricos de resposta,
 os envelopes espaciais e as posições críticas. Trata-se da resposta periódica
-em regime permanente: o instante $t=0$ marca a origem de fase do ciclo
+em regime permanente. O instante inicial marca a origem de fase do ciclo
 reconstruído, não o início físico da aplicação do carregamento.
 
 \subsection{Reconstrução dos Campos de Ângulo e Curvatura}
 \label{sec:reconstrucao-campos-lineares}
 
-Define-se a fase $\psi=\omega t$. Para um ciclo, $0\leq\psi\leq2\pi$, e
-o período é $P=2\pi/\omega$. Na configuração linear utilizada pelo programa,
-adotam-se 361 pontos de fase, incluindo os extremos 0 e $2\pi$. Essa escolha
-corresponde a intervalos de um grau de fase. Para $f=0{,}04\,\mathrm{Hz}$,
-o ciclo possui 25 s e o intervalo entre pontos reconstruídos é aproximadamente
-0,0694 s.
+% 27/11/2026 - Fase definida como posicao no ciclo e frequencia ligada ao caso de referencia.
+A reconstrução acompanha a posição da resposta dentro de um ciclo do
+carregamento. Essa posição é descrita pela fase $\psi$, medida em radianos,
+que relaciona o instante à frequência angular. A fase e o período $P$ são
+\begin{equation}
+  \psi=\omega t,\qquad P=\frac{2\pi}{\omega}=\frac{1}{f}
+\end{equation}
+e a fase percorre de zero a $2\pi$ durante um ciclo completo. A frequência
+de $0{,}04\,\mathrm{Hz}$ é mantida para reproduzir o caso de referência
+de \citeonline{Caire2011}, correspondendo a um período de $25\,\mathrm{s}$.
+A reconstrução utiliza 361 pontos, incluindo o início e o fim do ciclo,
+com intervalo de um grau de fase e intervalo temporal correspondente
+de aproximadamente $0{,}0694\,\mathrm{s}$.
 
 Essa discretização apenas seleciona os instantes em que a expansão harmônica
 será avaliada. Ela não constitui um passo de integração temporal das equações
 constitutivas. Uma vez conhecidos os coeficientes, a resposta pode ser
 calculada em outras fases sem resolver novamente o problema de contorno.
 
-Para uma posição $s_j$ e uma fase $\psi_\ell$, os campos são obtidos por:
+Para uma posição $s_j$ e uma fase $\psi_\ell$, os campos são obtidos por
 
 \begin{align}
   \phi(s_j,\psi_\ell)&\approx
-    \sum_{i=0}^{29}\phi_i(s_j)b_i(\psi_\ell;\epsilon,\alpha),
+    \sum_{i=0}^{29}\phi_i(s_j)b_i(\psi_\ell;\epsilon_F,\alpha_\phi),
     \label{eq:reconstrucao-angulo-linear}\\
   \kappa(s_j,\psi_\ell)&\approx
-    \sum_{i=0}^{29}\kappa_i(s_j)b_i(\psi_\ell;\epsilon,\alpha).
+    \sum_{i=0}^{29}\kappa_i(s_j)b_i(\psi_\ell;\epsilon_F,\alpha_\phi).
     \label{eq:reconstrucao-curvatura-linear}
 \end{align}
 
 As funções $b_i$ são as mesmas da
 Equação~\eqref{eq:base-perturbativa-sistema}, agora avaliadas em termos da
-fase. Por exemplo, $b_0=1$, $b_1=\epsilon\sin\psi$,
-$b_2=\epsilon\cos\psi$, $b_3=\alpha\sin\psi$ e
-$b_4=\alpha\cos\psi$. Os demais termos incorporam os produtos de segunda
+fase. O primeiro termo é constante, enquanto os quatro termos seguintes
+reúnem as componentes de seno e cosseno associadas às amplitudes de
+força e de ângulo. Os demais termos incorporam os produtos de segunda
 e terceira ordens e os harmônicos correspondentes.
 
-No programa, as funções temporais são organizadas em uma matriz
+Na implementação em Python, as funções temporais são organizadas em uma matriz
 $\mathbf B$, com uma linha por fase e uma coluna por coeficiente. As matrizes
-$\boldsymbol\Phi$ e $\boldsymbol{\mathcal C}$ armazenam, respectivamente,
+$\boldsymbol{\mathcal P}$ e $\boldsymbol{\mathcal C}$ armazenam, respectivamente,
 os coeficientes de ângulo e curvatura, com uma linha por posição espacial.
-A reconstrução é realizada pelos produtos:
+A reconstrução é realizada pelos produtos
 
 \begin{equation}
-  \boldsymbol\phi_{\mathrm{rec}}=\mathbf B\boldsymbol\Phi^{\mathsf T},
+  \boldsymbol\phi_{\mathrm{rec}}=\mathbf B\boldsymbol{\mathcal P}^{\mathsf T},
   \qquad
   \boldsymbol\kappa_{\mathrm{rec}}=\mathbf B\boldsymbol{\mathcal C}^{\mathsf T}.
   \label{eq:reconstrucao-matricial-linear}
@@ -4353,9 +4466,8 @@ valor em todo o domínio.
 Também são reconstruídas respostas truncadas na primeira e na segunda ordens,
 anulando na base os termos de ordem superior à escolhida. Essa comparação
 utiliza os mesmos coeficientes calculados e permite examinar a influência
-das correções perturbativas. A proximidade entre as ordens é um indicador
-da sensibilidade à truncagem, mas não substitui uma verificação independente
-da solução nem garante a validade da aproximação para qualquer amplitude.
+das correções perturbativas, conforme os controles da
+Subseção~\ref{sec:controles-numericos}.
 
 \subsection{Reconstrução da Geometria Deformada}
 \label{sec:reconstrucao-geometria-linear}
@@ -4386,8 +4498,8 @@ Para duas posições consecutivas, por exemplo:
 \end{align}
 
 As grandezas nessas expressões são avaliadas na mesma fase. Parte-se de
-$x_0=y_0=0$ e somam-se as contribuições até a extremidade. Ao contrário
-da integração RK4 usada para resolver as equações de governo, essa etapa
+coordenadas nulas no engaste e somam-se as contribuições até a extremidade. Ao contrário
+da integração pelo método de Runge-Kutta de quarta ordem utilizada para resolver as equações de governo, essa etapa
 é uma integração de campos já conhecidos.
 
 As curvas $(x(s,\psi),y(s,\psi))$ representam a posição do eixo do conjunto
@@ -4400,7 +4512,7 @@ finitas, dentro da aproximação adotada para esse campo angular.
 \label{sec:reconstrucao-envelopes-lineares}
 
 O envelope espacial reúne os extremos atingidos em cada posição ao longo
-do ciclo. Para a curvatura, calculam-se:
+do ciclo. Para a curvatura, calculam-se
 
 \begin{align}
   \kappa_{\max}(s_j)&=\max_\ell\kappa(s_j,\psi_\ell),&
@@ -4410,19 +4522,19 @@ do ciclo. Para a curvatura, calculam-se:
     \label{eq:envelope-curvatura-absoluta}
 \end{align}
 
-O envelope não corresponde a uma única forma deformada: seus extremos
-podem ocorrer em fases diferentes para cada posição. O programa também
-calcula a semiamplitude
-$(\kappa_{\max}-\kappa_{\min})/2$ e o ponto médio do intervalo
-$(\kappa_{\max}+\kappa_{\min})/2$. Embora este último seja identificado
-como \texttt{mean} nos arquivos de saída, ele não é, em geral, a média
-temporal da curvatura quando há mais de um harmônico.
+O envelope não corresponde a uma única forma deformada, pois seus extremos
+podem ocorrer em fases diferentes para cada posição. A implementação em Python também
+calcula a amplitude, dada por $(\kappa_{\max}-\kappa_{\min})/2$, e o
+ponto médio do intervalo, dado por $(\kappa_{\max}+\kappa_{\min})/2$. Esse ponto
+médio não equivale, em geral, à média temporal da curvatura quando há
+mais de um harmônico.
 
 O maior valor absoluto é procurado em toda a matriz reconstruída, registrando-se
 sua posição $s$, fase e instante. Não se pressupõe que esse máximo ocorra
 no engaste. O raio mínimo calculado para a resposta é o inverso desse
-valor e deve ser distinguido do MBR, que é o limite prescrito de projeto.
-A utilização do limite é calculada por:
+valor e deve ser distinguido do menor raio de curvatura admissível,
+que é o limite prescrito de projeto.
+A utilização do limite é calculada por
 
 \begin{equation}
   U_{\mathrm{MBR}}=\mathrm{MBR}\,
@@ -4434,7 +4546,7 @@ O critério é atendido quando $U_{\mathrm{MBR}}\leq1$.
 
 A deformação nas fibras externas do poliuretano é calculada pela
 Equação~\eqref{eq:deformacao-maxima}, considerando o diâmetro variável
-$D_e(s)$, apenas no trecho ocupado pelo enrijecedor. O programa desconsidera
+$D_e(s)$, apenas no trecho ocupado pelo enrijecedor. A implementação em Python desconsidera
 as posições posteriores a $L_e$ nessa busca. A posição da maior deformação
 é determinada separadamente da posição da maior curvatura, pois a presença
 do diâmetro variável pode deslocar o ponto crítico.
@@ -4442,14 +4554,14 @@ do diâmetro variável pode deslocar o ponto crítico.
 Esses máximos são valores encontrados nos pontos discretizados, e não extremos
 contínuos determinados analiticamente. Por isso, as resoluções espacial e de
 fase influenciam sua estimativa. A avaliação de refinamento deve acompanhar
-tanto os valores extremos quanto suas posições; simplesmente aumentar o
+tanto os valores extremos quanto suas posições. Aumentar o
 número de fases não elimina o erro da solução espacial ou da truncagem
 perturbativa.
 
 \subsection{Verificações da Reconstrução e Organização dos Resultados}
 \label{sec:verificacoes-reconstrucao-linear}
 
-Antes de utilizar os resultados, o programa verifica se os campos apresentam
+Antes de utilizar os resultados, a implementação em Python verifica se os campos apresentam
 dimensões consistentes e valores finitos. Também confere se o ângulo no
 engaste permanece nulo e se o ângulo reconstruído na extremidade reproduz
 $\phi_L(t)$. A força e o ângulo prescritos são avaliados nas mesmas fases
@@ -4457,15 +4569,15 @@ dos campos, mantendo sua diferença de fase $\gamma$.
 
 Quando os extremos 0 e $2\pi$ estão presentes, são comparados os campos de
 ângulo, curvatura e coordenadas no início e no fim do ciclo, além dos valores
-do carregamento. A coincidência confirma a periodicidade da reconstrução,
-mas não comprova a exatidão do modelo físico. O ponto final repete a fase
+do carregamento. A coincidência confirma o fechamento periódico da
+reconstrução. O ponto final repete a fase
 inicial e é mantido para fechar o ciclo e realizar essa verificação.
 
-Os resultados são organizados em arquivos CSV e gráficos de históricos,
-envelopes e formas deformadas. Os resumos registram os máximos de curvatura
-e deformação, suas posições e instantes e o atendimento aos critérios
-adotados. O volume do enrijecedor, calculado a partir da geometria, é apresentado
-junto a esses indicadores, mas não depende da reconstrução temporal.
+Os históricos, envelopes e formas deformadas permitem interpretar a
+resposta ao longo do ciclo. A comparação entre os casos utiliza os
+máximos de curvatura e deformação, suas posições e instantes, o atendimento
+aos critérios adotados e o volume de poliuretano. O volume é calculado
+a partir da geometria e não depende da reconstrução temporal.
 As verificações de consistência desta etapa são distintas da comparação
 com resultados externos, tratada na Seção~\ref{sec:validacao-da-solucao}.
 
@@ -4481,7 +4593,7 @@ de sua aplicação ao estudo de caso seguinte.
 Na primeira etapa, foram utilizadas as curvas digitalizadas dos ensaios de
 relaxação para refazer a identificação dos parâmetros do material. As curvas
 reconstruídas e os parâmetros obtidos foram comparados com os resultados
-apresentados na tese. Essa comparação permitiu avaliar a reprodução do
+apresentados por \citeonline{Caire2011}. Essa comparação permitiu avaliar a reprodução do
 comportamento de relaxação e examinar as diferenças decorrentes da digitalização
 e do procedimento de ajuste, conforme a
 Seção~\ref{sec:avaliacao-ajuste-material}. Não foram realizados novos ensaios
@@ -4490,9 +4602,9 @@ experimentais.
 Na segunda etapa, foi reproduzido o caso do conjunto linha flexível-enrijecedor,
 considerando as condições geométricas, de material e de carregamento adotadas
 como referência. Os resultados da solução estrutural foram comparados com os
-de Caire, especialmente quanto à distribuição de curvatura e às deformações
+de \citeonline{Caire2011}, especialmente quanto à distribuição de curvatura e às deformações
 por flexão. Para conferir a implementação da solução, utilizaram-se os
-parâmetros de material publicados na tese, mantendo essa comparação separada
+parâmetros de material publicados por \citeonline{Caire2011}, mantendo essa comparação separada
 da avaliação dos parâmetros identificados na primeira etapa.
 
 As duas etapas serviram de base para a calibração e a conferência da ferramenta
@@ -4503,29 +4615,23 @@ dimensões fornecidas pela fonte de parâmetros calibrados. Os comparativos
 e as diferenças observadas são apresentados no
 Capítulo~\ref{sec:resultados-e-discussao}.
 
-A concordância com o caso de referência indica a capacidade de reproduzir
-essa solução nas condições analisadas, mas não constitui uma validação
-experimental independente nem garante precisão para qualquer geometria ou
-carregamento. Dessa forma, a aplicação ao estudo de caso permanece limitada
-às premissas e ao modelo viscoelástico linear adotados neste trabalho.
-
 
 \section{Estudo de Caso}
 \label{sec:estudo-de-caso}
 
 O estudo de caso compara três geometrias de enrijecedores submetidas às mesmas
 condições de material, linha flexível e carregamento. Além do caso de referência
-de \citeonline{Caire2011}, são selecionadas duas geometrias de
-\citeonline{BoefOut1990} e de \citeonline{Lane1995}.
+de \citeonline{Caire2011}, seleciona-se uma geometria de
+\citeonline{BoefOut1990} e outra de \citeonline{Lane1995}.
 O objetivo é avaliar como a mudança das dimensões
 do enrijecedor altera a curvatura da linha, a deformação do poliuretano e o volume
 de material necessário.
 
 Os casos são identificados como E1, E2 e E3, respectivamente. E1 preserva a
-configuração utilizada na comparação com o doutorado de Caire; E2 e E3 utilizam
+configuração utilizada na comparação com \citeonline{Caire2011}; E2 e E3 utilizam
 dimensões selecionadas na literatura, com as adaptações descritas nesta seção.
 Não se pretende reproduzir as condições operacionais originais dos trabalhos
-de Boef e Out e de Lane et al., mas comparar suas geometrias adaptadas sob
+de \citeonline{BoefOut1990} e de \citeonline{Lane1995}, mas comparar suas geometrias adaptadas sob
 um carregamento comum.
 
 \subsection{Material, ambiente e linha flexível}
@@ -4542,7 +4648,8 @@ propriedades constitutivas.
 O ambiente é representado pelas mesmas solicitações harmônicas de força e
 ângulo na extremidade do modelo local. Não são simulados estados de mar
 distintos nem realizada uma nova análise global para cada enrijecedor.
-A linha mantém a mesma rigidez flexional equivalente e o mesmo MBR.
+A linha mantém a mesma rigidez flexional equivalente e o mesmo
+limite de menor raio de curvatura.
 A Tabela~\ref{tab:condicoes-comuns-estudo} reúne as condições comuns adotadas.
 
 \begin{table}[!htbp]
@@ -4560,10 +4667,10 @@ A Tabela~\ref{tab:condicoes-comuns-estudo} reúne as condições comuns adotadas
     Ângulo médio na extremidade & $\phi_{0L}$ & $18^\circ$\\
     Frequência do carregamento & $f$ & $0{,}04\,\mathrm{Hz}$\\
     Diferença de fase & $\gamma$ & $15{,}47^\circ$\\
-    Amplitude relativa da força & $\epsilon$ & $0{,}45$\\
-    Amplitude relativa do ângulo & $\alpha$ & $0{,}27$\\
-    Raio mínimo admissível da linha & MBR & $2{,}00\,\mathrm{m}$\\
-    Limite de deformação do poliuretano & $\varepsilon_{\mathrm{lim}}$ & $0{,}15$\\
+    Amplitude relativa da força & $\epsilon_F$ & $0{,}45$\\
+    Amplitude relativa do ângulo & $\alpha_\phi$ & $0{,}27$\\
+    Menor raio de curvatura admissível da linha & MBR & $2{,}00\,\mathrm{m}$\\
+    Limite de deformação do poliuretano & $\varepsilon_{\mathrm{lim}}$ & $15\,\%$\\
     \hline
   \end{tabular}
   \fonte{Autoria própria.}
@@ -4571,36 +4678,38 @@ A Tabela~\ref{tab:condicoes-comuns-estudo} reúne as condições comuns adotadas
 
 O valor $D_i=0{,}34\,\mathrm{m}$ é o parâmetro calibrado descrito na
 Seção~\ref{sec:caracterizacao-sistema}. Seu uso comum representa a adaptação
-dos enrijecedores à mesma linha, sob a hipótese de folga radial desprezada;
-não se trata de uma dimensão fornecida por todas as referências. Os limites
+dos enrijecedores à mesma linha, sob a hipótese de folga radial desprezada,
+pois não se trata de uma dimensão fornecida por todas as referências. Os limites
 de curvatura e deformação são critérios do caso adotado, e não limites
 universais aplicáveis a qualquer linha ou poliuretano.
 
 \subsection{Enrijecedores Selecionados e Adaptações}
 \label{sec:enrijecedores}
 
-A Figura~\ref{fig:dimensoes-comparacao-souza} apresenta a notação utilizada por
-Souza para reunir as dimensões das geometrias da literatura. Os símbolos
-$A$ e $B$ indicam os diâmetros externos na base e na ponta do enrijecedor;
-$C$ e $D$ representam os comprimentos cilíndrico e cônico; $E$ indica o
-trecho adicional de linha e $F$ o comprimento total do modelo. O símbolo
-$G$ representa o diâmetro externo da linha, não seu diâmetro interno.
+% 27/11/2026 - Dimensoes do estudo de caso com o mesmo esquema e a mesma notacao.
+A Figura~\ref{fig:dimensoes-comparacao-souza} retoma o esquema das dimensões
+adotadas no modelo, com a mesma notação da
+Subseção~\ref{sec:caracterizacao-sistema}. Os perfis são comparados
+pelos diâmetros e pelos comprimentos dos trechos cilíndrico e cônico.
 
 \begin{figure}[!htbp]
   \centering
-  \caption{Notação das dimensões dos conjuntos linha flexível-enrijecedor reunidos por Souza.}
+  \caption{Dimensões utilizadas para comparar os perfis dos enrijecedores.}
   \label{fig:dimensoes-comparacao-souza}
-  \includegraphics[width=0.95\textwidth]{pics/souza2008-dimensoes-comparacao.png}
-  \fonte{\citeonline{Souza2008}.}
+  \esquemaGeometria
+  \fonte{Adaptado de \citeonline{Souza2008}.}
 \end{figure}
 
 % 17/11/2026 - Dados geometricos creditados aos trabalhos que os originaram.
 A Tabela~\ref{tab:geometrias-originais-estudo} apresenta as duas
 geometrias adicionais selecionadas, preservando suas dimensões originais.
+Nessa tabela, $D_{\mathrm{ponta}}$ e $D_{\mathrm{linha}}$ indicam os
+diâmetros externos na ponta do enrijecedor e da linha da aplicação
+original, enquanto $L_{\mathrm{livre}}$ indica o trecho adicional de linha.
 A escolha permite comparar um enrijecedor de maior diâmetro na base
 e menor comprimento, E2, com outro de menor diâmetro e maior comprimento,
-E3. As diferenças incluem o trecho cilíndrico e a inclinação do cone;
-portanto, não se trata de variar uma única dimensão isoladamente.
+E3. As diferenças incluem o trecho cilíndrico e a inclinação do cone.
+Portanto, não se trata de variar uma única dimensão isoladamente.
 
 \begin{table}[!htbp]
   \centering
@@ -4608,7 +4717,8 @@ portanto, não se trata de variar uma única dimensão isoladamente.
   \label{tab:geometrias-originais-estudo}
   \begin{tabular}{l c c c c c c c}
     \hline
-    Origem & $A$ & $B$ & $C$ & $D$ & $E$ & $F$ & $G$\\
+    Origem & $D_b$ & $D_{\mathrm{ponta}}$ & $L_{\mathrm{cil}}$
+      & $L_{\mathrm{con}}$ & $L_{\mathrm{livre}}$ & $L$ & $D_{\mathrm{linha}}$\\
     \hline
     Boef e Out & 0,660 & 0,234 & 0,200 & 1,700 & 1,300 & 3,200 & 0,180\\
     Lane et al. & 0,575 & 0,248 & 0,425 & 1,925 & 3,850 & 5,775 & 0,248\\
@@ -4617,37 +4727,25 @@ portanto, não se trata de variar uma única dimensão isoladamente.
   \fonte{\citeonline{BoefOut1990} e \citeonline{Lane1995}.}
 \end{table}
 
-Na compilação de \citeonline{Souza2008}, informa-se que o trecho cilíndrico de Lane et al.
-não foi avaliado analiticamente. O comprimento total registrado,
-$F=5{,}775\,\mathrm{m}$, corresponde a $D+E$, sem somar o valor de $C$.
-Também informa, para Boef e Out, um diâmetro interno da linha de 0,1016 m,
-distinto do diâmetro externo $G=0{,}180\,\mathrm{m}$. Essas informações
-não são utilizadas para substituir a linha comum definida neste estudo.
+O comprimento total original informado para \citeonline{Lane1995}
+não inclui o trecho cilíndrico, conforme a compilação de
+\citeonline{Souza2008}. Os valores originais da tabela não substituem
+as condições comuns definidas para este estudo.
 
-Para construir os perfis no modelo, são mantidos os valores de $A$, $C$
-e $D$ de E2 e E3, correspondentes a $D_b$, $L_{\mathrm{cil}}$ e
-$L_{\mathrm{con}}$ na notação deste trabalho. As demais adaptações são:
-\begin{enumerate}
-  \item O diâmetro interno de ambos os enrijecedores é fixado em 0,34 m,
-  compatível com a representação da linha comum. Não são utilizados os
-  diâmetros externos de linha $G$ da tabela original.
-  \item A ponta do cone termina em $D_e=D_i=0{,}34\,\mathrm{m}$.
-  Os valores originais de $B$, 0,234 m e 0,248 m, são menores que o
-  diâmetro interno adotado e não poderiam representar a ponta externa
-  nessa configuração. Com essa adaptação, o perfil equivalente termina
-  com espessura de poliuretano nula. Em E2, também se despreza a
-  espessura residual indicada pela diferença original entre $B$ e $G$.
-  \item O domínio total é fixado em 3,00 m, em vez dos comprimentos $F$
-  da literatura. O trecho de linha após o enrijecedor é calculado por
-  $L-L_e$, e não pelos valores originais de $E$.
-  \item O trecho cilíndrico de Lane et al., com 0,425 m, é incluído no
-  modelo deste trabalho, embora a compilação indique que não foi
-  considerado na análise analítica original.
-  \item E1 mantém o diâmetro de base de 0,70 m e o cone de 1,50 m do
-  caso de referência do doutorado de Caire. Não são utilizados os valores
-  da linha denominada ``Caire'' na tabela de Souza, que se refere a uma
-  configuração anterior e distinta.
-\end{enumerate}
+% 27/11/2026 - Adaptacoes resumidas, preservando os parametros efetivamente utilizados.
+As geometrias foram adaptadas para representar a aplicação a uma mesma
+linha flexível, mantendo as condições de material e carregamento.
+Em E2 e E3, preservam-se o diâmetro de base e os comprimentos cilíndrico
+e cônico das referências, enquanto o diâmetro interno e o domínio total
+seguem as condições comuns da Tabela~\ref{tab:condicoes-comuns-estudo}.
+E1 mantém a configuração utilizada na reprodução de
+\citeonline{Caire2011}.
+
+% 27/11/2026 - Encerramento da contribuicao do enrijecedor sem alterar o perfil calculado.
+Os diâmetros originais da ponta são menores que o diâmetro interno
+adotado para acomodar a linha comum e, por isso, não foram mantidos.
+No perfil equivalente, a contribuição do enrijecedor se encerra na
+ponta, e o trecho seguinte apresenta apenas a rigidez da linha.
 
 A Tabela~\ref{tab:geometrias-adotadas-estudo} reúne as dimensões efetivamente
 utilizadas nas simulações. Os três perfis seguem a
@@ -4671,18 +4769,15 @@ constante e interpolação linear no cone.
   \fonte{Autoria própria.}
 \end{table}
 
-O menor trecho de linha após E3, de 0,65 m, merece atenção: a proximidade
-do contorno pode influenciar a resposta na região do enrijecedor. A
-comparação é realizada para o domínio finito adotado, sem afirmar que
-seu comprimento seja suficiente para eliminar essa influência em todas
-as geometrias. Uma avaliação de sensibilidade ao comprimento do domínio
-é necessária antes de estender os resultados a uma aplicação de projeto.
+Os diferentes comprimentos de linha após cada enrijecedor também estão
+registrados na tabela e são considerados na interpretação dos resultados.
 
 \subsection{Procedimento de Simulação e Comparação}
 \label{sec:procedimento-estudo-de-caso}
 
 Cada geometria é analisada pelo mesmo procedimento de solução, com expansão
-perturbativa até a terceira ordem, integração espacial por RK4 e ajuste
+perturbativa até a terceira ordem, integração espacial pelo método de
+Runge-Kutta de quarta ordem e ajuste
 das curvaturas iniciais pelo método do tiro. Utilizam-se o mesmo passo
 espacial nominal de 0,01 m e os mesmos critérios de convergência.
 A reconstrução é realizada em 361 pontos de fase ao longo de um ciclo,
@@ -4690,8 +4785,8 @@ conforme a Seção~\ref{sec:reconstrucao-da-resposta}.
 
 São comparados os envelopes de curvatura, as deformações nas fibras externas
 do poliuretano, os máximos e suas posições, além do volume do enrijecedor.
-Para sintetizar o atendimento aos dois critérios adotados, o programa
-calcula as razões:
+Para sintetizar o atendimento aos dois critérios adotados, a implementação em Python
+calcula as razões
 
 \begin{align}
   \mathrm{FS}_{\varepsilon}
@@ -4708,10 +4803,19 @@ calcula as razões:
 
 Os máximos são estimados nos pontos discretizados, e a busca de deformação
 é restrita ao poliuretano. Essas razões, denominadas fatores de segurança
-no programa, expressam a margem em relação aos limites escolhidos: valores
+na implementação em Python, expressam a margem em relação aos limites escolhidos. Valores
 iguais a um indicam que o limite foi atingido, e valores inferiores a um
 indicam seu excedimento. O caso atende aos dois critérios quando
 $\mathrm{FS}_{\mathrm{global}}\geq1$.
+
+% 27/11/2026 - Fator unitario adotado para comparacao, nao como margem industrial.
+Neste estudo, o valor mínimo adotado para o fator global é igual a um,
+pois o objetivo é comparar as três geometrias quanto ao atendimento
+aos mesmos limites de curvatura e deformação. Essa escolha não define
+a margem requerida para um dimensionamento industrial. Em uma aplicação
+em serviço, o valor mínimo deve ser estabelecido conforme os critérios
+de engenharia do projeto, as incertezas que se pretende cobrir e o
+conservadorismo adotado, podendo ser superior à unidade.
 
 O critério associado à menor razão é identificado como governante. Sua
 análise junto ao volume permite discutir o desempenho das geometrias sob
@@ -4733,14 +4837,14 @@ comuns do estudo de caso. A comparação considera curvatura, deformação do
 poliuretano, raio mínimo, volume e atendimento aos critérios adotados, sem
 extrapolar as hipóteses e as resoluções numéricas descritas na metodologia.
 
-\section{Validação do Programa}
+\section{Validação da Implementação}
 \label{sec:validacao-programa}
 
-A avaliação do programa abrange duas verificações complementares: a
+A avaliação da implementação em Python abrange duas verificações complementares, a
 identificação da resposta de relaxação, com exame da parcela linear do
-material, e a reprodução da solução estrutural linear de Caire. Na
+material, e a reprodução da solução estrutural linear de \citeonline{Caire2011}. Na
 primeira, utilizam-se os parâmetros identificados a partir dos dados
-digitalizados; na segunda, empregam-se os parâmetros publicados na tese.
+digitalizados. Na segunda, empregam-se os parâmetros publicados por \citeonline{Caire2011}.
 Essa separação evita atribuir ao método de solução uma diferença causada
 pela escolha do material. A comparação entre as três geometrias é feita
 somente na Seção~\ref{sec:solucao-do-estudo-de-caso}.
@@ -4788,7 +4892,7 @@ grau quatro.
   \centering
   \begin{tabular}{ccccc}
     \hline
-    Deformação & $\sigma_0$ & RMSE & MAE & $R^2$\\
+    Deformação & $\sigma_{0i}$ & RMSE & MAE & $R^2$\\
     $(\%)$ & $(\mathrm{MPa})$ & $(\mathrm{MPa})$
       & $(\mathrm{MPa})$ & $-$\\
     \hline
@@ -4802,7 +4906,7 @@ grau quatro.
   \end{tabular}
   \fonte{Autoria própria.}
   \smallskip
-  {\small Nota: $\sigma_0$ representa a tensão de longo prazo do ajuste,
+  {\small Nota: $\sigma_{0i}$ representa a tensão de longo prazo do ajuste,
   e não a tensão inicial do ensaio.}
 \end{table}
 
@@ -4825,7 +4929,7 @@ relação à referência. A reconstrução das séries individuais publicadas
 por Caire forneceu RMSE entre $0{,}0080$ e
 $0{,}0332\,\mathrm{MPa}$ frente aos dados digitalizados. Tampouco se
 recuperaram exatamente todos os coeficientes constitutivos publicados ao
-refazer a regressão dos coeficientes de tensão tabulados na tese.
+refazer a regressão dos coeficientes de tensão tabulados por \citeonline{Caire2011}.
 Digitalização, arredondamento e diferenças no ajuste devem, portanto,
 ser considerados antes de atribuir as discrepâncias ao modelo físico.
 
@@ -4860,7 +4964,7 @@ modelo linear discutidas no referencial teórico.
 \end{table}
 
 O conjunto identificado apresenta módulo de armazenamento aproximadamente
-$7{,}8\,\%$ maior e módulo de perda aproximadamente $10{,}9\,\%$ menor
+$7{,}81\,\%$ maior e módulo de perda aproximadamente $10{,}87\,\%$ menor
 nessa frequência. Assim, sua utilização na estrutura alteraria tanto a
 rigidez quanto a dissipação, mesmo que a formulação numérica fosse a mesma.
 Por essa razão, a reprodução estrutural e o estudo entre geometrias
@@ -5087,7 +5191,7 @@ e envelopes apresentados a seguir.
 \end{figure}
 
 \begin{table}[htb]
-  \caption{Síntese dos resultados do dimensionamento das três geometrias.}
+  \caption{Síntese dos resultados da comparação entre as três geometrias.}
   \label{tab:resultados-dimensionamento}
   \centering
   \begin{tabular}{cccccccc}
@@ -5098,9 +5202,9 @@ e envelopes apresentados a seguir.
     & $(\mathrm{m})$ & $(\mathrm{m})$ & $(\mathrm{m^3})$
       & $(\mathrm{m^{-1}})$ & $(\%)$ & $-$ & $-$\\
     \hline
-    E1 & 0,700 & 1,700 & 0,2539 & 0,3761 & 13,16 & 1,139 & Atende\\
-    E2 & 0,660 & 1,900 & 0,2411 & 0,4426 & 14,61 & 1,027 & Atende\\
-    E3 & 0,575 & 2,350 & 0,2204 & 0,6364 & 18,30 & 0,786 & Não atende\\
+    E1 & 0,700 & 1,700 & 0,2539 & 0,3761 & 13,16 & 1,1394 & Atende\\
+    E2 & 0,660 & 1,900 & 0,2411 & 0,4426 & 14,61 & 1,0269 & Atende\\
+    E3 & 0,575 & 2,350 & 0,2204 & 0,6364 & 18,30 & 0,7857 & Não atende\\
     \hline
   \end{tabular}
   \fonte{Autoria própria.}
@@ -5228,7 +5332,7 @@ dimensão.
 \begin{figure}[htb]
   \centering
   \includegraphics[width=0.86\textwidth]{pics/fatores-seguranca.png}
-  \caption{Fatores de segurança por critério e fator global das geometrias E1, E2 e E3.}
+  \caption{Fatores de segurança associados à deformação e ao menor raio de curvatura para E1, E2 e E3.}
   \label{fig:fatores-seguranca}
   \fonte{Autoria própria.}
 \end{figure}
@@ -5254,7 +5358,7 @@ luz da resposta não linear do poliuretano. A comparação estrutural de
 \citeonline{Caire2011} é especialmente útil porque mantém o termo
 $G_1$ no modelo linear e acrescenta os efeitos constitutivos não lineares
 no modelo mais completo. Para a geometria e as condições examinadas
-naquela tese, os resultados indicam curvaturas máximas menores no modelo
+por \citeonline{Caire2011}, os resultados indicam curvaturas máximas menores no modelo
 viscoelástico não linear. A
 Tabela~\ref{tab:caire-linear-naolinear} reúne as diferenças publicadas
 para a frequência adotada neste trabalho, sem apresentá-las como novas
@@ -5266,7 +5370,7 @@ simulações.
   \label{tab:caire-linear-naolinear}
   \begin{tabular}{ccc}
     \hline
-    $\epsilon$ & $\alpha$ & Diferença linear $\rightarrow$ não linear\\
+    $\epsilon_F$ & $\alpha_\phi$ & Diferença linear $\rightarrow$ não linear\\
     $(\%)$ & $(\%)$ & $(\%)$\\
     \hline
     10 & 10 & 6,76\\
@@ -5280,8 +5384,9 @@ simulações.
   Na comparação publicada, a curvatura máxima não linear é menor.}
 \end{table}
 
-Para as amplitudes $\epsilon=0{,}45$ e $\alpha=0{,}27$, comuns ao estudo
-de caso, a diferença indicada por Caire é $9{,}92\,\%$. Nesse caso de
+Para as amplitudes relativas de $45\,\%$ na força e $27\,\%$ no ângulo,
+comuns ao estudo de caso, a diferença indicada por \citeonline{Caire2011}
+é $9{,}92\,\%$. Nesse caso de
 referência, a solução linear é mais conservadora quanto ao máximo de
 curvatura: prevê um raio mínimo menor. Como o maior diâmetro do perfil
 é $D_b$, vale $|\varepsilon_{\mathrm{ext}}|\leq\kappa_{\max}D_b/2$.
@@ -5292,19 +5397,19 @@ Essa evidência diz respeito ao modelo
 viscoelástico linear com o conjunto publicado, e não a qualquer escolha
 de módulo elástico nem a qualquer linearização do material.
 
-Esse conservadorismo não transforma a diferença de $9{,}92\,\%$ em um
-fator de correção para E2 e E3. A alteração do perfil modifica a
-distribuição de deformações e pode mudar a relevância dos termos não
-lineares. Assim, o não atendimento de E3 nos cálculos lineares não
-comprova seu não atendimento no modelo não linear; por outro lado, não
-autoriza presumir que a inclusão da não linearidade o tornaria adequado.
-Uma conclusão desse tipo exige resolver cada geometria com a mesma lei
-não linear e as mesmas condições de contorno.
+O conservadorismo observado caracteriza o caso de referência.
+A alteração do perfil modifica a distribuição de deformações e pode
+mudar a relevância dos termos não lineares. Por isso, a diferença de
+$9{,}92\,\%$ não é aplicada como fator de correção a E2 e E3.
+O resultado de E3 expressa seu não atendimento no modelo linear
+adotado, enquanto sua avaliação com uma lei não linear exige resolver
+essa geometria sob as mesmas condições de contorno.
 
 Também é necessário separar a limitação constitutiva da aproximação
-numérica. A diferença de apenas $0{,}18\,\%$ entre as ordens
-perturbativas de E1 não limita o erro de malha, o erro da reconstrução
-temporal ou o efeito do contorno. Na própria comparação de Caire entre
+numérica. A diferença de $0{,}18\,\%$ entre as ordens
+perturbativas de E1 caracteriza a sensibilidade à truncagem examinada.
+O erro de malha, a amostragem de fase e o efeito do contorno são
+avaliados por controles distintos. Na própria comparação de Caire entre
 a solução no tempo por elementos finitos e a solução na frequência,
 a diferença de curvatura máxima para essas amplitudes foi
 $2{,}48\,\%$. Esse valor pertence à verificação realizada pelo autor;
@@ -5314,8 +5419,8 @@ somado à diferença entre modelos constitutivos.
 Em termos de decisão de projeto, a margem de E2 merece maior cautela:
 um aumento de aproximadamente $2{,}7\,\%$ em sua deformação máxima já
 seria suficiente para atingir o limite adotado. Em E1, esse aumento
-seria de aproximadamente $13{,}9\,\%$. Esses valores decorrem de
-$\mathrm{FS}_{\varepsilon}-1$ e não são probabilidades de falha.
+seria de aproximadamente $13{,}9\,\%$. Esses valores decorrem da margem expressa por
+$\mathrm{FS}_{\varepsilon}-1$.
 A comparação evidencia por que o menor consumo de material de E2 não
 deve ser escolhido sem verificar a sensibilidade a parâmetros e
 resoluções numéricas, mesmo diante da tendência conservadora observada
@@ -5323,15 +5428,15 @@ para a lei linear no caso de referência.
 
 % A implementar: refinamentos espacial, de fase e de dominio para E1, E2 e E3;
 % comparacao propria tempo x frequencia e analise nao linear de cada geometria.
-O domínio comum de $3\,\mathrm{m}$ deixa somente $0{,}65\,\mathrm{m}$
-de linha após E3, em contraste com $1{,}30\,\mathrm{m}$ em E1.
+O domínio comum de $3{,}00\,\mathrm{m}$ deixa somente $0{,}650\,\mathrm{m}$
+de linha após E3, em contraste com $1{,}300\,\mathrm{m}$ em E1.
 A influência dessa proximidade do contorno ainda precisa ser quantificada
 variando o comprimento de linha livre sem alterar o enrijecedor.
 Do mesmo modo, são necessários refinamentos espacial e de fase e a
 comparação própria entre os domínios do tempo e da frequência.
-Sem essas verificações, não se atribui um sentido conservador a todos
-os erros da solução apenas porque uma simplificação constitutiva
-apresentou essa tendência na literatura.
+Esses controles permitem distinguir as incertezas numéricas da
+tendência conservadora associada à simplificação constitutiva
+no caso de referência.
 
 % A implementar: propagacao da identificacao propria ate a resposta estrutural;
 % dados independentes em pequenas deformacoes para avaliar a validade de G1.
@@ -5339,20 +5444,15 @@ Outra distinção importante é que o estudo estrutural utiliza os
 parâmetros publicados, e não fecha a sequência de simulação com os
 parâmetros da identificação própria. A comparação estrutural entre esses
 dois conjuntos permitiria avaliar a repercussão das diferenças da
-Tabela~\ref{tab:comparacao-material-linear}. Uma avaliação experimental
-independente em pequenas deformações seria necessária para estabelecer
-a faixa de validade física do modelo linear, além da reprodução numérica
-do caso bibliográfico.
+Tabela~\ref{tab:comparacao-material-linear}.
 
-Por fim, os fatores calculados expressam apenas o atendimento ao MBR e
-ao limite de deformação sob um carregamento harmônico e uma temperatura.
-Não incluem a dispersão do material, a fadiga por histórico de serviço,
-o aquecimento por dissipação, o contato com folga ou todos os modos de
-falha do conjunto. E1 apresenta a maior margem entre as configurações
-avaliadas; E2 reduz o volume com menor margem; E3 ultrapassa ambos os
-limites no modelo adotado. Essa comparação fornece uma base para
-selecionar configurações para análises posteriores, mas não constitui
-otimização global, certificação de segurança ou liberação final de projeto.
+Os fatores calculados permitem comparar o atendimento aos limites
+comuns de curvatura e deformação. E1 apresenta a maior margem entre
+as configurações avaliadas, E2 reduz o volume com menor margem e E3
+ultrapassa ambos os limites no modelo adotado. Essa comparação fornece
+uma base para selecionar configurações para análises posteriores,
+considerando as condições de serviço e os critérios de projeto
+aplicáveis.
 
 % ----------------------------------------------------------------------
 
@@ -5390,7 +5490,8 @@ destacam-se os seguintes resultados:
 
   \item \textbf{Implementação da formulação estrutural.} Foi implementada
   a solução viscoelástica linear no domínio da frequência, com expansão
-  perturbativa até a terceira ordem, integração espacial por RK4 e
+  perturbativa até a terceira ordem, integração espacial pelo método de
+  Runge-Kutta de quarta ordem e
   ajuste das condições iniciais pelo método do tiro. A reconstrução
   permitiu obter históricos, distribuições de curvatura, deformações e
   formas deformadas, bem como localizar os máximos usados nas
@@ -5406,10 +5507,8 @@ destacam-se os seguintes resultados:
   $1{,}1\times10^{-3}\,\mathrm{m^{-1}}$. A comparação entre ordens
   perturbativas também mostrou baixa sensibilidade da curvatura máxima
   de E1 à passagem da segunda para a terceira ordem. Essas evidências
-  sustentam a reprodução numérica do caso bibliográfico, mas o
-  atendimento deste objetivo fica restrito a esse âmbito: houve
-  calibração geométrica e não foi realizada validação experimental
-  independente.
+  sustentam a reprodução numérica do caso bibliográfico com a
+  geometria de referência calibrada.
 
   \item \textbf{Realização do estudo de caso.} Foram comparadas três
   geometrias adaptadas à mesma linha, ao mesmo material e ao mesmo
@@ -5444,36 +5543,24 @@ daqueles identificados neste trabalho.
 \label{sec:limitacoes-trabalho}
 
 % 20/11/2026 - Sintese dos limites de validacao, representatividade e aplicacao de projeto.
-A caracterização foi baseada em dados digitalizados, sem acesso aos
-registros experimentais originais e sem novos ensaios. Por isso, os
-indicadores de ajuste não quantificam a dispersão do material nem
-constituem validação com dados independentes. Além disso, a parcela
-$G_1$ isolada apresentou diferenças relevantes frente às curvas
-disponíveis; sua consistência física não basta para estabelecer uma
-faixa experimental de validade, sobretudo sem dados abaixo de
-$2{,}5\,\%$ de deformação.
+Os resultados se referem ao modelo local, quase-estático, isotérmico
+e viscoelástico linear definido pelas premissas da metodologia.
+A caracterização foi baseada em curvas digitalizadas, sem novos ensaios
+ou acesso aos registros originais. Os indicadores medem a reprodução
+dessa base, e a faixa de validade experimental da parcela linear
+permanece a ser estabelecida, sobretudo para deformações inferiores
+às disponíveis.
 
-A solução estrutural representa um problema local, quase-estático,
-isotérmico e em regime harmônico permanente. O comportamento constitutivo
-foi limitado à viscoelasticidade linear, sem incluir os efeitos térmicos
-e de contato com folga. A concordância com o caso bibliográfico não
-elimina essas simplificações nem demonstra que elas sejam conservadoras
-em qualquer condição.
+A avaliação numérica apresentou a comparação entre ordens perturbativas.
+Os refinamentos espacial e de fase e a sensibilidade ao comprimento do
+domínio ainda precisam ser quantificados, com atenção à proximidade
+do contorno em E3 e à menor margem de E2. A identificação própria
+também permanece separada do conjunto publicado utilizado nas simulações.
 
-Do ponto de vista numérico, a proximidade entre as ordens perturbativas
-não substitui estudos de refinamento espacial e de fase ou de
-sensibilidade ao comprimento do domínio. A influência do contorno merece
-atenção especial em E3, que possui o menor trecho de linha após o
-enrijecedor. Essas incertezas ainda não foram quantificadas e são
-particularmente importantes quando a margem calculada é pequena, como
-em E2.
-
-Por fim, os fatores apresentados expressam apenas a relação com os
-limites escolhidos para deformação e MBR. Não abrangem todos os modos
-de falha, a variabilidade dos parâmetros ou a vida em fadiga sob um
-histórico de serviço. Assim, o atendimento aos critérios nos casos
-calculados não equivale à comprovação de segurança do conjunto em
-operação.
+Os fatores calculados comparam os limites adotados de deformação e de
+menor raio de curvatura. Para uma aplicação em serviço, essa base deve
+ser complementada pela consideração das incertezas do material,
+da vida em fadiga e dos demais modos de falha relevantes ao conjunto.
 
 \section{Sugestões de Trabalhos Futuros}
 \label{sec:trabalhos-futuros}

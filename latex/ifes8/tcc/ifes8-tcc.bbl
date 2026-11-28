@@ -43,6 +43,22 @@ Tese (Doutorado em Engenharia Oceânica) --- Universidade Federal do Rio de
 {CHAPRA, Steven~C.; CANALE, Raymond~P. \emph{Métodos Numéricos para
   Engenharia}. 5. ed. Porto Alegre: AMGH, 2011.}
 
+\bibitem[Harris et al. 2020]{Harris2020}
+\abntrefinfo{Harris et al.}{HARRIS et al.}{2020}
+{HARRIS, Charles~R. et al. Array programming with {NumPy}.
+\emph{Nature}, v.~585, n.~7825, p. 357--362, 2020.}
+
+\bibitem[Hibbeler 2024]{Hibbeler2024}
+\abntrefinfo{Hibbeler}{HIBBELER}{2024}
+{HIBBELER, Russell~C. \emph{Mechanics of Materials, SI Edition}. 11. ed.
+  [S.l.]: Pearson, 2024.
+ISBN 978-1-292-72572-7.}
+
+\bibitem[Hunter 2007]{Hunter2007}
+\abntrefinfo{Hunter}{HUNTER}{2007}
+{HUNTER, John~D. {Matplotlib}: A 2d graphics environment.
+\emph{Computing in Science \& Engineering}, v.~9, n.~3, p. 90--95, 2007.}
+
 \bibitem[Lane et al. 1995]{Lane1995}
 \abntrefinfo{Lane et al.}{LANE et al.}{1995}
 {LANE, M. et al. Bend stiffeners for flexible risers. In:  \emph{Proceedings of
@@ -57,6 +73,11 @@ Tese (Doutorado em Engenharia Oceânica) --- Universidade Federal do Rio de
   diferenças finitas no projeto de um enrijecedor de curvatura}.
 Monografia (Bacharelado em Engenharia Mecânica) --- Instituto Federal do
   Espírito Santo, Vitória, 2025.}
+
+\bibitem[Meurer et al. 2017]{Meurer2017}
+\abntrefinfo{Meurer et al.}{MEURER et al.}{2017}
+{MEURER, Aaron et al. {SymPy}: symbolic computing in python.
+\emph{PeerJ Computer Science}, v.~3, p.~e103, 2017.}
 
 \bibitem[Norton 2013]{Norton2013}
 \abntrefinfo{Norton}{NORTON}{2013}
@@ -86,6 +107,12 @@ Disserta\c{c}\~{a}o (Mestrado em Engenharia Mecânica) --- Universidade Federal
   1968.
 Dispon{\'\i}vel em: \url{https://doi.org/10.1016/0022-5096(68)90016-1}. Acesso
   em: 7 nov. 2026.}
+
+\bibitem[Rohatgi s.d.]{RohatgiWebPlotDigitizer}
+\abntrefinfo{Rohatgi}{ROHATGI}{s.d.}
+{ROHATGI, Ankit. \emph{WebPlotDigitizer}. s.d.
+Programa de digitalização gráfica.
+Dispon{\'\i}vel em: \url{https://automeris.io}. Acesso em: 27 nov. 2026.}
 
 \bibitem[SciPy s.d.]{SciPyLeastSquares}
 \abntrefinfo{SciPy}{SCIPY}{s.d.}
@@ -123,6 +150,12 @@ ISBN 978-85-359-2788-7.}
   Science}, v.~41, n.~245, p. 744--746, 1921.
 Dispon{\'\i}vel em: \url{https://doi.org/10.1080/14786442108636264}. Acesso em:
   2 nov. 2026.}
+
+\bibitem[Virtanen et al. 2020]{Virtanen2020}
+\abntrefinfo{Virtanen et al.}{VIRTANEN et al.}{2020}
+{VIRTANEN, Pauli et al. {SciPy} 1.0: Fundamental algorithms for scientific
+  computing in python.
+\emph{Nature Methods}, v.~17, p. 261--272, 2020.}
 
 \bibitem[Zill e Cullen 2001]{Zill2001v2}
 \abntrefinfo{Zill e Cullen}{ZILL; CULLEN}{2001}
