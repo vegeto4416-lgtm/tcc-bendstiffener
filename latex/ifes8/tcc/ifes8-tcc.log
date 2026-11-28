@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.11.14)  28 NOV 2026 18:10
+This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.11.14)  28 NOV 2026 18:34
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1342,12 +1342,12 @@ LaTeX Warning: Reference `eq:edo-linear-n' on page 38 undefined on input line 21
 
 LaTeX Warning: Reference `eq:edo-linear-n' on page 39 undefined on input line 2233.
 
-[39] [40] [41] [42] [43] [44] [45] [46] [47] [48] [49] [50] [51] [52] [53] [54] [55] [56] [57] [58]
+[39] [40] [41] Excluding 'comment' comment. [42] [43] [44] [45] [46] [47] [48] [49] [50] [51] [52] [53] [54] [55] [56] [57] [58]
 Cap\'{\i }tulo 3.
 [59
 
 ] [60] [61]
-Underfull \hbox (badness 1888) in paragraph at lines 3518--3523
+Underfull \hbox (badness 1888) in paragraph at lines 3521--3526
 \TU/Arial(0)/m/n/12 flexível-enrijecedor, considerando o comportamento viscoelástico do poliuretano.
  []
 
@@ -1359,7 +1359,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
  [67] [68] [69] [70] [71] [72]
-Underfull \hbox (badness 1259) in paragraph at lines 4011--4016
+Underfull \hbox (badness 1259) in paragraph at lines 4014--4019
 []\TU/Arial(0)/m/n/12 A linha flexível é representada por uma rigidez flexional equivalente constante,
  []
 
@@ -1429,4 +1429,4 @@ Here is how much of TeX's memory you used:
  1348 hyphenation exceptions out of 8191
  113i,19n,121p,1078b,859s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on ifes8-tcc.xdv (113 pages, 2308688 bytes).
+Output written on ifes8-tcc.xdv (113 pages, 2306708 bytes).

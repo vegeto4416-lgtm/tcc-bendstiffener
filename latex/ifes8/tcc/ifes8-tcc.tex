@@ -2294,23 +2294,22 @@ analítica pronta.
 \label{sub:edo-enrijecedor}
  
 % 17/11/2026 - Idealizacao apoiada em trabalhos convergentes, sem citacoes a cada passo.
-O conjunto linha flexível-enrijecedor submetido à força de topo $F$ pode ser
-representado, no caso elástico, por
-uma viga esbelta engastada que sofre grandes deslocamentos, trabalha em flexão e possui
-seção variável ao longo do comprimento, em razão do formato cônico do enrijecedor
+O conjunto linha flexível-enrijecedor submetido à força de topo $F$ (Figura~\ref{fig:esquema-enrijecedor}) 
+pode serrepresentado, no caso elástico, poruma viga esbelta engastada que sofre grandes deslocamentos, 
+trabalha em flexão e possui seção variável ao longo do comprimento, em razão do formato cônico do enrijecedor
 \cite{Caire2005,Souza2008}.
 A viga é inicialmente reta. Seja $s$ o comprimento de arco medido a partir da extremidade
-engastada, com $0 \le s \le L$. As coordenadas cartesianas $x(s)$ e $y(s)$ do eixo
+engastada, com $0 \le s \le L$. As coordenadas cartesianas $x'(s)$ e $y'(s)$ do eixo
 deformado e o ângulo de inclinação $\phi(s)$ da tangente em relação ao eixo $x$ se
 relacionam com a curvatura $\kappa(s)$ por
 
 \begin{align}
-  \frac{dx}{ds} &= \cos\phi(s), \label{eq:geo-x}\\
-  \frac{dy}{ds} &= \sin\phi(s), \label{eq:geo-y}\\
+  \frac{dx'}{ds} &= \cos\phi(s), \label{eq:geo-x}\\
+  \frac{dy'}{ds} &= \sin\phi(s), \label{eq:geo-y}\\
   \frac{d\phi}{ds} &= \kappa(s), \label{eq:geo-phi}
 \end{align}
 
-em que, nesta subseção, $x$ e $y$ designam as coordenadas do eixo deformado
+em que, nesta subseção, $x'$ e $y'$ designam as coordenadas do eixo deformado
 (Figura~\ref{fig:esquema-enrijecedor}), e não a variável independente e a deflexão das
 subseções anteriores.
  
@@ -2372,11 +2371,11 @@ sujeita às condições de contorno
 
 \begin{equation}
   \label{eq:cc-estatica}
-  x(0) = y(0) = \phi(0) = 0, \qquad \phi(L) = \phi_L
+  x'(0) = y'(0) = \phi(0) = 0, \qquad \phi(L) = \phi_L
 \end{equation}
 
 As Equações~(\ref{eq:geo-x}) a (\ref{eq:geo-phi}) e (\ref{eq:dk-ds-estatica}) formam um
-sistema de quatro EDOs não lineares de primeira ordem nas incógnitas $x$, $y$, $\phi$ e
+sistema de quatro EDOs não lineares de primeira ordem nas incógnitas $x'$, $y'$, $\phi$ e
 $\kappa$, com quatro condições impostas em $s = 0$ e $s = L$, isto é, um PVC.
 A não linearidade provém dos termos $\cos\phi$, $\sin\phi$ e
 $\sin(\phi_L - \phi)$, razão pela qual o princípio da superposição e a solução geral
@@ -2394,10 +2393,14 @@ No caso viscoelástico, a relação elástica $M=EI\,k$ é substituída pela rel
 memória da Subseção~\ref{sub:rigidez}. O equilíbrio continua geometricamente não linear,
 e as condições permanecem impostas nas duas extremidades. Para uma solicitação
 periódica, a dependência temporal pode ser representada por componentes harmônicas,
-deixando como incógnitas seus coeficientes espaciais. A ideia dessa aproximação é
+deixando como incógnitas seus coeficientes espaciais. 
+
+\begin{comment}
+A ideia dessa aproximação é
 apresentada na Subseção~\ref{subsec:expansao-perturbativa}; o desenvolvimento do sistema
 harmônico, sua matriz de rigidez e as condições de contorno específicas ficam reunidos
 na Seção~\ref{sec:implementando-viscoelasticidade}, na metodologia.
+\end{comment}
 
 % ---------------------------------------------------------------------
 
