@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.11.14)  27 NOV 2026 17:15
+This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.11.14)  28 NOV 2026 09:05
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1038,7 +1038,14 @@ File: pgfmodulematrix.code.tex 2026-08-01 v3.1.12 (3.1.12)
 \tikz@expandcount=\count436
  (C:\Users\Usuario\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarytopaths.code.tex
 File: tikzlibrarytopaths.code.tex 2026-08-01 v3.1.12 (3.1.12)
-))) (C:\Users\Usuario\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryshapes.geometric.code.tex
+))) (C:\Users\Usuario\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count437
+\float@exts=\toks46
+\float@box=\box74
+\@float@everytoks=\toks47
+\@floatcapt=\box75
+) (C:\Users\Usuario\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryshapes.geometric.code.tex
 File: tikzlibraryshapes.geometric.code.tex 2026-08-01 v3.1.12 (3.1.12)
  (C:\Users\Usuario\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\pgflibraryshapes.geometric.code.tex
 File: pgflibraryshapes.geometric.code.tex 2026-08-01 v3.1.12 (3.1.12)
@@ -1047,7 +1054,7 @@ Package: mathtools 2024/10/04 v1.31 mathematical typesetting tools
  (C:\Users\Usuario\AppData\Local\Programs\MiKTeX\tex/latex/mathtools\mhsetup.sty
 Package: mhsetup 2021/03/18 v1.4 programming setup (MH)
 )
-\g_MT_multlinerow_int=\count437
+\g_MT_multlinerow_int=\count438
 \l_MT_multwidth_dim=\dimen334
 \origjot=\skip282
 \l_MT_shortvdotswithinadjustabove_dim=\dimen335
@@ -1056,19 +1063,11 @@ Package: mhsetup 2021/03/18 v1.4 programming setup (MH)
 \l_MT_below_intertext_sep=\dimen338
 \l_MT_above_shortintertext_sep=\dimen339
 \l_MT_below_shortintertext_sep=\dimen340
-\xmathstrut@box=\box74
+\xmathstrut@box=\box76
 \xmathstrut@dim=\dimen341
 ) (C:\Users\Usuario\AppData\Local\Programs\MiKTeX\tex/latex/algorithms\algorithm.sty
 Invalid UTF-8 byte or sequence at line 11 replaced by U+FFFD.
 Package: algorithm 2009/08/24 v0.1 Document Style `algorithm' - floating environment
- (C:\Users\Usuario\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty
-Package: float 2001/11/08 v1.3d Float enhancements (AL)
-\c@float@type=\count438
-\float@exts=\toks46
-\float@box=\box75
-\@float@everytoks=\toks47
-\@floatcapt=\box76
-)
 \@float@every@algorithm=\toks48
 \c@algorithm=\count439
 ) (C:\Users\Usuario\AppData\Local\Programs\MiKTeX\tex/latex/algorithmicx\algpseudocode.sty
@@ -1120,37 +1119,34 @@ File: listings.cfg 2025/11/14 1.11b listings configuration
 Package: listings 2025/11/14 1.11b (Carsten Heinz)
  (configlistings.tex)
 Package babel Info: 'brazilian' activates 'portuges' shorthands.
-(babel)             Reported on input line 41.
- (ifes8-tcc.aux)
+(babel)             Reported on input line 55.
+ (ifes8-tcc.aux
+Package babel Info: 'brazil' activates 'portuges' shorthands.
+(babel)             Reported on input line 13.
+)
 \openout1 = `ifes8-tcc.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 83.
-LaTeX Font Info:    ... okay on input line 83.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 83.
-LaTeX Font Info:    ... okay on input line 83.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 83.
-LaTeX Font Info:    ... okay on input line 83.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 83.
-LaTeX Font Info:    ... okay on input line 83.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 83.
-LaTeX Font Info:    ... okay on input line 83.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 83.
-LaTeX Font Info:    ... okay on input line 83.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 83.
-LaTeX Font Info:    ... okay on input line 83.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 83.
-LaTeX Font Info:    ... okay on input line 83.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 83.
-LaTeX Font Info:    ... okay on input line 83.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 83.
-LaTeX Font Info:    ... okay on input line 83.
-Package hyperref Info: Link coloring OFF on input line 83.
-
-
-Package hyperref Warning: Rerun to get /PageLabels entry.
-
-Package babel Info: 'brazil' activates 'portuges' shorthands.
-(babel)             Reported on input line 83.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+Package hyperref Info: Link coloring OFF on input line 97.
 \myptabbox=\box80
 \myptabboxwidth=\skip286
 Package caption Info: Begin \AtBeginDocument code.
@@ -1164,63 +1160,63 @@ Package fontspec Info:
 
 \symlegacymaths=\mathgroup4
 LaTeX Font Info:    Overwriting symbol font `legacymaths' in version `bold'
-(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 83.
-LaTeX Font Info:    Redeclaring math accent \acute on input line 83.
-LaTeX Font Info:    Redeclaring math accent \grave on input line 83.
-LaTeX Font Info:    Redeclaring math accent \ddot on input line 83.
-LaTeX Font Info:    Redeclaring math accent \tilde on input line 83.
-LaTeX Font Info:    Redeclaring math accent \bar on input line 83.
-LaTeX Font Info:    Redeclaring math accent \breve on input line 83.
-LaTeX Font Info:    Redeclaring math accent \check on input line 83.
-LaTeX Font Info:    Redeclaring math accent \hat on input line 83.
-LaTeX Font Info:    Redeclaring math accent \dot on input line 83.
-LaTeX Font Info:    Redeclaring math accent \mathring on input line 83.
-LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 83.
-LaTeX Font Info:    Redeclaring math symbol \Delta on input line 83.
-LaTeX Font Info:    Redeclaring math symbol \Theta on input line 83.
-LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 83.
-LaTeX Font Info:    Redeclaring math symbol \Xi on input line 83.
-LaTeX Font Info:    Redeclaring math symbol \Pi on input line 83.
-LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 83.
-LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 83.
-LaTeX Font Info:    Redeclaring math symbol \Phi on input line 83.
-LaTeX Font Info:    Redeclaring math symbol \Psi on input line 83.
-LaTeX Font Info:    Redeclaring math symbol \Omega on input line 83.
-LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 83.
-LaTeX Font Info:    Redeclaring symbol font `operators' on input line 83.
+(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 97.
+LaTeX Font Info:    Redeclaring math accent \acute on input line 97.
+LaTeX Font Info:    Redeclaring math accent \grave on input line 97.
+LaTeX Font Info:    Redeclaring math accent \ddot on input line 97.
+LaTeX Font Info:    Redeclaring math accent \tilde on input line 97.
+LaTeX Font Info:    Redeclaring math accent \bar on input line 97.
+LaTeX Font Info:    Redeclaring math accent \breve on input line 97.
+LaTeX Font Info:    Redeclaring math accent \check on input line 97.
+LaTeX Font Info:    Redeclaring math accent \hat on input line 97.
+LaTeX Font Info:    Redeclaring math accent \dot on input line 97.
+LaTeX Font Info:    Redeclaring math accent \mathring on input line 97.
+LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 97.
+LaTeX Font Info:    Redeclaring math symbol \Delta on input line 97.
+LaTeX Font Info:    Redeclaring math symbol \Theta on input line 97.
+LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 97.
+LaTeX Font Info:    Redeclaring math symbol \Xi on input line 97.
+LaTeX Font Info:    Redeclaring math symbol \Pi on input line 97.
+LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 97.
+LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 97.
+LaTeX Font Info:    Redeclaring math symbol \Phi on input line 97.
+LaTeX Font Info:    Redeclaring math symbol \Psi on input line 97.
+LaTeX Font Info:    Redeclaring math symbol \Omega on input line 97.
+LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 97.
+LaTeX Font Info:    Redeclaring symbol font `operators' on input line 97.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `normal' on input line 83.
+(Font)              `operators' in the math version `normal' on input line 97.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/cmr/m/n --> TU/Arial(0)/m/n on input line 83.
+(Font)                  OT1/cmr/m/n --> TU/Arial(0)/m/n on input line 97.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `bold' on input line 83.
+(Font)              `operators' in the math version `bold' on input line 97.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/cmr/bx/n --> TU/Arial(0)/m/n on input line 83.
+(Font)                  OT1/cmr/bx/n --> TU/Arial(0)/m/n on input line 97.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  TU/Arial(0)/m/n --> TU/Arial(0)/m/n on input line 83.
+(Font)                  TU/Arial(0)/m/n --> TU/Arial(0)/m/n on input line 97.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
-(Font)                  OT1/cmr/m/it --> TU/Arial(0)/m/it on input line 83.
+(Font)                  OT1/cmr/m/it --> TU/Arial(0)/m/it on input line 97.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
-(Font)                  OT1/cmr/bx/n --> TU/Arial(0)/b/n on input line 83.
+(Font)                  OT1/cmr/bx/n --> TU/Arial(0)/b/n on input line 97.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/cmss/m/n --> TU/Arial(0)/m/n on input line 83.
+(Font)                  OT1/cmss/m/n --> TU/Arial(0)/m/n on input line 97.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 83.
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 97.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  TU/Arial(0)/m/n --> TU/Arial(0)/b/n on input line 83.
+(Font)                  TU/Arial(0)/m/n --> TU/Arial(0)/b/n on input line 97.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  OT1/cmr/bx/it --> TU/Arial(0)/b/it on input line 83.
+(Font)                  OT1/cmr/bx/it --> TU/Arial(0)/b/it on input line 97.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/bx/n --> TU/Arial(0)/b/n on input line 83.
+(Font)                  OT1/cmss/bx/n --> TU/Arial(0)/b/n on input line 97.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 83.
-LaTeX Info: Redefining \microtypecontext on input line 83.
-Package microtype Info: Applying patch `item' on input line 83.
-Package microtype Info: Applying patch `toc' on input line 83.
-Package microtype Info: Applying patch `eqnum' on input line 83.
-Package microtype Info: Applying patch `footnote' on input line 83.
-Package microtype Info: Applying patch `verbatim' on input line 83.
-LaTeX Info: Redefining \microtypesetup on input line 83.
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 97.
+LaTeX Info: Redefining \microtypecontext on input line 97.
+Package microtype Info: Applying patch `item' on input line 97.
+Package microtype Info: Applying patch `toc' on input line 97.
+Package microtype Info: Applying patch `eqnum' on input line 97.
+Package microtype Info: Applying patch `footnote' on input line 97.
+Package microtype Info: Applying patch `verbatim' on input line 97.
+LaTeX Info: Redefining \microtypesetup on input line 97.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
 Package microtype Info: No adjustment of tracking.
@@ -1232,7 +1228,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             See the microtype manual for details.
 \c@lstlisting=\count455
 Package babel Info: Main language set to 'brazil'.
-[1
+ [1
 
 ] (C:\Users\Usuario\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-cmr.cfg
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (RS)
@@ -1241,35 +1237,32 @@ File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (
 
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 135--135
+Underfull \hbox (badness 10000) in paragraph at lines 149--149
 
  []
 
 
-LaTeX Warning: Reference `LastPage' on page 1 undefined on input line 135.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 135--135
+Underfull \hbox (badness 10000) in paragraph at lines 149--149
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 135--135
+Underfull \hbox (badness 10000) in paragraph at lines 149--149
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 135--135
+Underfull \hbox (badness 10000) in paragraph at lines 149--149
 
  []
 
 [0]
-Underfull \hbox (badness 1147) in paragraph at lines 158--159
+Underfull \hbox (badness 1147) in paragraph at lines 172--173
 \TU/Arial(0)/m/n/10 do Instituto Federal do Espírito Santo, Campus
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 158--159
+Underfull \hbox (badness 10000) in paragraph at lines 172--173
 
  []
 
@@ -1278,11 +1271,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 158--159
 ] [2
 
 
-]
-
-LaTeX Warning: Citation `Szymborska2016' on page 3 undefined on input line 214.
-
-[3
+] [3
 
 ] [4
 
@@ -1291,991 +1280,98 @@ LaTeX Warning: Citation `Szymborska2016' on page 3 undefined on input line 214.
 ] [6
 
 
-] [7] [8] [9] [10]
-No file ifes8-tcc.toc.
-[11
+] [7] [8] [9] [10] (ifes8-tcc.toc [11
 
 
-]
+]) [12]
 Cap\'{\i }tulo 1.
-
-LaTeX Warning: Citation `ANP2023' on page 12 undefined on input line 481.
-
-
-LaTeX Warning: Citation `Caire2011' on page 12 undefined on input line 501.
-
-
-LaTeX Warning: Citation `Lopes2025' on page 12 undefined on input line 501.
-
-
-LaTeX Warning: Reference `fig:enrijecedor_flexao' on page 12 undefined on input line 502.
-
 File: pics/Bend stiffener, installation expo_windjounal_haracop.jpeg Graphic file (type bmp)
 <pics/Bend stiffener, installation expo_windjounal_haracop.jpeg>
-
-LaTeX Warning: Reference `fig:arranjo-tipico-souza' on page 12 undefined on input line 543.
-
-[12
+[13
 
 
 ]
 File: pics/souza2008-arranjo-tipico.png Graphic file (type bmp)
 <pics/souza2008-arranjo-tipico.png>
-
-
-LaTeX Warning: Citation `Lane1995' on page 13 undefined on input line 564.
-
-
-LaTeX Warning: Citation `Pagliosa2004' on page 13 undefined on input line 577.
-
-
-LaTeX Warning: Citation `Caire2011' on page 13 undefined on input line 578.
-
-
-LaTeX Warning: Citation `Pagliosa2004' on page 13 undefined on input line 582.
-
-
-LaTeX Warning: Citation `Lopes2025' on page 13 undefined on input line 591.
-
-
-LaTeX Warning: Citation `Caire2011' on page 13 undefined on input line 592.
-
-[13]
-
-LaTeX Warning: Citation `Petrobras2024' on page 14 undefined on input line 607.
-
-
-LaTeX Warning: Citation `Petrobras2024' on page 14 undefined on input line 612.
-
-[14] [15]
+ [14] [15] [16]
 Cap\'{\i }tulo 2.
 
-LaTeX Warning: Citation `Norton2013' on page 16 undefined on input line 697.
-
-
-LaTeX Warning: Citation `Souza2008' on page 16 undefined on input line 697.
-
-
-LaTeX Warning: Reference `fig:tipos-vigas' on page 16 undefined on input line 706.
-
-
 LaTeX Warning: `h' float specifier changed to `ht'.
 
+[17
 
-LaTeX Warning: Reference `sec:metodologia' on page 16 undefined on input line 771.
+] [18] [19] [20] [21]
 
-[16
+LaTeX Warning: Reference `tab:tau-max' on page 22 undefined on input line 1038.
 
-]
-
-LaTeX Warning: Citation `Norton2013' on page 17 undefined on input line 787.
-
-[17]
-
-LaTeX Warning: Reference `fig:flexao-pura' on page 18 undefined on input line 839.
-
-
-LaTeX Warning: Citation `Norton2013' on page 18 undefined on input line 844.
-
-[18] [19]
-
-LaTeX Warning: Reference `fig:distribuicao-tensao' on page 20 undefined on input line 945.
-
-
-LaTeX Warning: Reference `eq:sigma-flexao' on page 20 undefined on input line 983.
-
-
-LaTeX Warning: Reference `eq:sigma-Z' on page 20 undefined on input line 983.
-
-[20]
-
-LaTeX Warning: Reference `eq:sigma-flexao' on page 21 undefined on input line 991.
-
-
-LaTeX Warning: Reference `eq:sigma-Z' on page 21 undefined on input line 992.
-
-
-LaTeX Warning: Citation `Norton2013' on page 21 undefined on input line 992.
-
-
-LaTeX Warning: Citation `Norton2013' on page 21 undefined on input line 1003.
-
-
-LaTeX Warning: Reference `tab:tau-max' on page 21 undefined on input line 1024.
-
-Excluding 'comment' comment.
-
-LaTeX Warning: Citation `Norton2013' on page 21 undefined on input line 1056.
-
-
-LaTeX Warning: Citation `Timoshenko1921' on page 21 undefined on input line 1064.
-
-
-LaTeX Warning: Citation `Caire2011' on page 21 undefined on input line 1067.
-
-[21]
-
-LaTeX Warning: Citation `Norton2013' on page 22 undefined on input line 1076.
-
-
-LaTeX Warning: Reference `eq:viga-EI' on page 22 undefined on input line 1085.
-
-
-LaTeX Warning: Reference `eq:viga-EI' on page 22 undefined on input line 1089.
-
-[22]
-
-LaTeX Warning: Reference `sec:viscoelasticidade' on page 23 undefined on input line 1120.
-
-
-LaTeX Warning: Reference `sub:rigidez' on page 23 undefined on input line 1121.
-
-
-LaTeX Warning: Citation `Pagliosa2004' on page 23 undefined on input line 1135.
-
-
-LaTeX Warning: Citation `Caire2011' on page 23 undefined on input line 1135.
-
-Excluding 'comment' comment.
-
-LaTeX Warning: Reference `fig:fluencia-relaxacao' on page 23 undefined on input line 1163.
-
-[23]
-
-LaTeX Warning: Citation `Caire2011' on page 24 undefined on input line 1232.
-
-[24]
-
-LaTeX Warning: Citation `Pagliosa2004' on page 25 undefined on input line 1260.
-
-
-LaTeX Warning: Reference `fig:modelo-maxwell' on page 25 undefined on input line 1267.
-
-c:/Users/Usuario/Downloads/IFES/Repos/tcc-bendstiffener/latex/ifes8/tcc/ifes8-tcc.tex:1303: Misplaced alignment tab character &.
-l.1303   \sigma(t) &
-                    = \sigma_0\,e^{-t/\tau_R},\\
-I can't figure out why you would want to use a tab mark
-here. If you just want an ampersand, the remedy is
-simple: Just type `I\&' now. But if some right brace
-up above has ended a previous alignment prematurely,
-you're probably due for more error messages, and you
-might try typing `S' now just to see what is salvageable.
-
-c:/Users/Usuario/Downloads/IFES/Repos/tcc-bendstiffener/latex/ifes8/tcc/ifes8-tcc.tex:1304: Misplaced alignment tab character &.
-l.1304   \tau_R &
-                 = \frac{\mu}{E},\\
-I can't figure out why you would want to use a tab mark
-here. If you just want an ampersand, the remedy is
-simple: Just type `I\&' now. But if some right brace
-up above has ended a previous alignment prematurely,
-you're probably due for more error messages, and you
-might try typing `S' now just to see what is salvageable.
-
-c:/Users/Usuario/Downloads/IFES/Repos/tcc-bendstiffener/latex/ifes8/tcc/ifes8-tcc.tex:1305: Misplaced alignment tab character &.
-l.1305   G(t) &
-               = E\,e^{-t/\tau_R}.
-I can't figure out why you would want to use a tab mark
-here. If you just want an ampersand, the remedy is
-simple: Just type `I\&' now. But if some right brace
-up above has ended a previous alignment prematurely,
-you're probably due for more error messages, and you
-might try typing `S' now just to see what is salvageable.
-
-c:/Users/Usuario/Downloads/IFES/Repos/tcc-bendstiffener/latex/ifes8/tcc/ifes8-tcc.tex:1312: Misplaced alignment tab character &.
-l.1312   \varepsilon(t) &
-                         = \sigma_0\left(\frac{1}{E} + \frac{t}{\mu}\right),\\
-I can't figure out why you would want to use a tab mark
-here. If you just want an ampersand, the remedy is
-simple: Just type `I\&' now. But if some right brace
-up above has ended a previous alignment prematurely,
-you're probably due for more error messages, and you
-might try typing `S' now just to see what is salvageable.
-
-c:/Users/Usuario/Downloads/IFES/Repos/tcc-bendstiffener/latex/ifes8/tcc/ifes8-tcc.tex:1313: Misplaced alignment tab character &.
-l.1313   J(t) &
-               = \frac{1 + t/\tau_R}{E}.
-I can't figure out why you would want to use a tab mark
-here. If you just want an ampersand, the remedy is
-simple: Just type `I\&' now. But if some right brace
-up above has ended a previous alignment prematurely,
-you're probably due for more error messages, and you
-might try typing `S' now just to see what is salvageable.
-
-[25]
-
-LaTeX Warning: Reference `fig:modelo-kelvin-voigt' on page 26 undefined on input line 1322.
-
-
-LaTeX Warning: Reference `eq:ve-kelvin' on page 26 undefined on input line 1355.
-
-
-Overfull \hbox (13.34367pt too wide) in paragraph at lines 1355--1362
-[]\TU/Arial(0)/m/n/12 Sob tensão constante $\OML/cmm/m/it/12 ^^[[]$\TU/Arial(0)/m/n/12 , a integração da Equação ([]) fornece $\OML/cmm/m/it/12 "\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 t\OT1/cmr/m/n/12 ) = [] []$\TU/Arial(0)/m/n/12 ,
+Excluding 'comment' comment. [22] [23] Excluding 'comment' comment. [24] [25] [26]
+Overfull \hbox (12.03117pt too wide) in paragraph at lines 1374--1381
+[]\TU/Arial(0)/m/n/12 Sob tensão constante $\OML/cmm/m/it/12 ^^[[]$\TU/Arial(0)/m/n/12 , a integração da Equação ([]24[]) fornece $\OML/cmm/m/it/12 "\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 t\OT1/cmr/m/n/12 ) = [] []$\TU/Arial(0)/m/n/12 ,
  []
-
-
-LaTeX Warning: Reference `fig:modelo-solido-linear-padrao' on page 26 undefined on input line 1365.
-
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-
-LaTeX Warning: Reference `tab:modelos-mecanicos' on page 26 undefined on input line 1407.
-
-
-LaTeX Warning: Reference `subsec:serie-prony' on page 26 undefined on input line 1410.
-
-[26]
-
-LaTeX Warning: Citation `Caire2005' on page 27 undefined on input line 1458.
-
-
-LaTeX Warning: Reference `fig:maxwell-generalizado' on page 27 undefined on input line 1465.
-
-
-LaTeX Warning: Reference `eq:prony-relaxacao' on page 27 undefined on input line 1470.
 
 [27]
 
-LaTeX Warning: Citation `Pagliosa2004' on page 28 undefined on input line 1524.
+LaTeX Warning: `h' float specifier changed to `ht'.
 
-
-LaTeX Warning: Reference `sub:rigidez' on page 28 undefined on input line 1543.
-
-[28]
-
-LaTeX Warning: Reference `eq:prony-relaxacao' on page 29 undefined on input line 1574.
-
-
-LaTeX Warning: Reference `sub:modelos-mecanicos' on page 29 undefined on input line 1576.
-
-
-LaTeX Warning: Citation `Caire2011' on page 29 undefined on input line 1593.
-
-
-LaTeX Warning: Reference `eq:ve-def-harmonica' on page 29 undefined on input line 1602.
-
-
-LaTeX Warning: Reference `eq:ve-relaxacao-integral' on page 29 undefined on input line 1602.
-
-[29]
-
-LaTeX Warning: Reference `eq:modulo-armazenamento' on page 30 undefined on input line 1627.
-
-
-LaTeX Warning: Reference `eq:modulo-perda' on page 30 undefined on input line 1628.
-
-
-LaTeX Warning: Citation `Pagliosa2004' on page 30 undefined on input line 1660.
-
-
-LaTeX Warning: Citation `Caire2011' on page 30 undefined on input line 1660.
-
-
-LaTeX Warning: Reference `sub:psm' on page 30 undefined on input line 1665.
-
-[30]
-
-LaTeX Warning: Reference `sec:parametros-material-linear' on page 31 undefined on input line 1675.
-
-
-LaTeX Warning: Reference `fig:linearidade-material' on page 31 undefined on input line 1678.
-
-[31]
-
-LaTeX Warning: Citation `PipkinRogers1968' on page 32 undefined on input line 1752.
-
-
-LaTeX Warning: Citation `Caire2011' on page 32 undefined on input line 1753.
-
-
-Overfull \hbox (38.66333pt too wide) detected at line 1763
+[28] [29] [30] [31] [32]
+Overfull \hbox (38.66333pt too wide) detected at line 1782
 [][][]\OML/cmm/m/it/12 ^^[\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 t\OT1/cmr/m/n/12 ) = [] \OML/cmm/m/it/12 G[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 t\OT1/cmr/m/n/12 ) \OML/cmm/m/it/12 "\OT1/cmr/m/n/12 (0)[] + [][] []\OML/cmm/m/it/12 G[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 t \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 ^^\\OT1/cmr/m/n/12 ) + 2\OML/cmm/m/it/12 G[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 t \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 ^^\\OT1/cmr/m/n/12 ) \OML/cmm/m/it/12 "\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 ^^\\OT1/cmr/m/n/12 ) + 3\OML/cmm/m/it/12 G[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 t \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 ^^\\OT1/cmr/m/n/12 ) \OML/cmm/m/it/12 "\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 ^^\\OT1/cmr/m/n/12 )[] + 4\OML/cmm/m/it/12 G[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 t \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 ^^\\OT1/cmr/m/n/12 ) \OML/cmm/m/it/12 "\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 ^^\\OT1/cmr/m/n/12 )[][][] []\OML/cmm/m/it/12 ^^\:
  []
 
-
-LaTeX Warning: Reference `eq:ve-psm' on page 32 undefined on input line 1765.
-
-
-LaTeX Warning: Reference `eq:ve-relaxacao-integral' on page 32 undefined on input line 1766.
-
-
-LaTeX Warning: Reference `sec:identificacao-funcoes-relaxacao' on page 32 undefined on input line 1773.
-
-
-LaTeX Warning: Reference `sec:parametros-material-linear' on page 32 undefined on input line 1774.
-
-
-LaTeX Warning: Reference `sec:flexao' on page 32 undefined on input line 1780.
-
-
-LaTeX Warning: Reference `sec:premissas-adotadas' on page 32 undefined on input line 1786.
-
-[32]
-
-LaTeX Warning: Reference `eq:ve-relaxacao-integral' on page 33 undefined on input line 1798.
-
-
-LaTeX Warning: Citation `Caire2011' on page 33 undefined on input line 1800.
-
-
-LaTeX Warning: Reference `eq:ve-M-k' on page 33 undefined on input line 1812.
-
-
-LaTeX Warning: Reference `eq:ve-M-k' on page 33 undefined on input line 1823.
-
-
-LaTeX Warning: Reference `subsec:integracao-temporal' on page 33 undefined on input line 1831.
-
-
-LaTeX Warning: Reference `subsec:expansao-perturbativa' on page 33 undefined on input line 1837.
-
-
-LaTeX Warning: Reference `sub:regime-harmonico' on page 33 undefined on input line 1840.
-
-[33]
-
-LaTeX Warning: Citation `Caire2011' on page 34 undefined on input line 1855.
-
-
-LaTeX Warning: Reference `eq:modulo-complexo' on page 34 undefined on input line 1866.
-
-
-LaTeX Warning: Reference `sec:equacoes-diferenciais' on page 34 undefined on input line 1874.
-
-
-LaTeX Warning: Reference `sec:governo-linear-frequencia' on page 34 undefined on input line 1876.
-
-
-LaTeX Warning: Reference `sec:metodos-numericos' on page 34 undefined on input line 1891.
-
-
-LaTeX Warning: Citation `Zill2001v2' on page 34 undefined on input line 1899.
-
-
-LaTeX Warning: Reference `sub:edo-enrijecedor' on page 34 undefined on input line 1905.
-
-[34]
-
-LaTeX Warning: Reference `eq:viga-q' on page 35 undefined on input line 1928.
-
-[35]
-
-LaTeX Warning: Reference `eq:pvi-1' on page 36 undefined on input line 1959.
-
-
-LaTeX Warning: Citation `Zill2001v2' on page 36 undefined on input line 1960.
-
-
-LaTeX Warning: Reference `eq:edo-linear-n' on page 36 undefined on input line 1965.
-
-
-LaTeX Warning: Reference `sub:deflexao-vigas' on page 36 undefined on input line 1996.
-
-
-LaTeX Warning: Reference `sub:edo-enrijecedor' on page 36 undefined on input line 2000.
-
-[36]
-
-LaTeX Warning: Reference `eq:edo-linear-n' on page 37 undefined on input line 2013.
-
-
-LaTeX Warning: Citation `Zill2001v2' on page 37 undefined on input line 2014.
-
-
-LaTeX Warning: Reference `eq:linear-1' on page 37 undefined on input line 2029.
-
-
-LaTeX Warning: Reference `eq:solucao-linear-1' on page 37 undefined on input line 2041.
-
-
-LaTeX Warning: Reference `sub:edo-enrijecedor' on page 37 undefined on input line 2043.
-
-
-LaTeX Warning: Citation `Zill2001v2' on page 37 undefined on input line 2051.
-
-
-LaTeX Warning: Reference `eq:viga-q' on page 37 undefined on input line 2052.
-
-
-LaTeX Warning: Reference `eq:viga-theta' on page 37 undefined on input line 2052.
-
-[37]
-
-LaTeX Warning: Reference `eq:sistema-nh' on page 38 undefined on input line 2091.
-
-
-LaTeX Warning: Reference `tab:existencia-unicidade' on page 38 undefined on input line 2094.
-
-
-LaTeX Warning: Reference `eq:pvi-1' on page 38 undefined on input line 2114.
-
-
-LaTeX Warning: Reference `eq:edo-linear-n' on page 38 undefined on input line 2121.
-
-
-LaTeX Warning: Reference `eq:pvi-n' on page 38 undefined on input line 2121.
-
-
-LaTeX Warning: Reference `eq:sistema-nh' on page 38 undefined on input line 2128.
-
-
-LaTeX Warning: Citation `Zill2001v2' on page 38 undefined on input line 2138.
-
-
-LaTeX Warning: Reference `eq:sistema-nh' on page 38 undefined on input line 2150.
-
-[38]
-
-LaTeX Warning: Citation `Caire2005' on page 39 undefined on input line 2189.
-
-
-LaTeX Warning: Citation `Souza2008' on page 39 undefined on input line 2189.
-
-[39]
-
-LaTeX Warning: Reference `fig:esquema-enrijecedor' on page 40 undefined on input line 2202.
-
-[40]
-
-LaTeX Warning: Reference `eq:geo-x' on page 41 undefined on input line 2266.
-
-
-LaTeX Warning: Reference `eq:geo-phi' on page 41 undefined on input line 2266.
-
-
-LaTeX Warning: Reference `eq:dk-ds-estatica' on page 41 undefined on input line 2266.
-
-
-LaTeX Warning: Reference `eq:dk-ds-estatica' on page 41 undefined on input line 2272.
-
-
-LaTeX Warning: Reference `eq:linear-1' on page 41 undefined on input line 2273.
-
-
-LaTeX Warning: Reference `eq:fator-integracao' on page 41 undefined on input line 2274.
-
-
-LaTeX Warning: Reference `eq:geo-phi' on page 41 undefined on input line 2277.
-
-
-LaTeX Warning: Reference `sub:rigidez' on page 41 undefined on input line 2282.
-
-
-LaTeX Warning: Reference `subsec:expansao-perturbativa' on page 41 undefined on input line 2286.
-
-
-LaTeX Warning: Reference `sec:implementando-viscoelasticidade' on page 41 undefined on input line 2288.
-
-[41]
-
-LaTeX Warning: Reference `sub:modelos-mecanicos' on page 42 undefined on input line 2333.
-
-
-LaTeX Warning: Reference `sub:regime-harmonico' on page 42 undefined on input line 2364.
-
-[42]
-
-LaTeX Warning: Citation `Chapra2011' on page 43 undefined on input line 2405.
-
-[43]
-
-LaTeX Warning: Reference `subsec:metodo-tiro' on page 44 undefined on input line 2448.
-
-[44]
-
-LaTeX Warning: Reference `sec:avaliacao-ajuste-material' on page 45 undefined on input line 2483.
-
-
-LaTeX Warning: Reference `sec:ajuste-prony' on page 45 undefined on input line 2484.
-
-[45]
-
-LaTeX Warning: Reference `tab:ordens-perturbativas' on page 46 undefined on input line 2554.
-
-
-LaTeX Warning: Reference `sec:governo-linear-frequencia' on page 46 undefined on input line 2566.
-
-
-LaTeX Warning: Citation `Chapra2011' on page 46 undefined on input line 2586.
-
-[46] [47]
-
-LaTeX Warning: Citation `Chapra2011' on page 48 undefined on input line 2705.
-
-[48]
-
-LaTeX Warning: Citation `Lopes2025' on page 49 undefined on input line 2753.
-
-
-LaTeX Warning: Citation `Chapra2011' on page 49 undefined on input line 2764.
-
-[49]
-
-LaTeX Warning: Reference `sec:reconstrucao-geometria-linear' on page 50 undefined on input line 2792.
-
-[50]
-
-LaTeX Warning: Citation `Chapra2011' on page 51 undefined on input line 2842.
-
-[51]
-
-LaTeX Warning: Reference `eq:ve-M-k' on page 52 undefined on input line 2923.
-
-[52]
-
-LaTeX Warning: Reference `subsec:busca-raizes' on page 53 undefined on input line 2979.
-
-[53]
-
-LaTeX Warning: Reference `eq:expansao-harmonica' on page 54 undefined on input line 2990.
-
-
-LaTeX Warning: Reference `sec:reconstrucao-da-resposta' on page 54 undefined on input line 2993.
-
-[54]
+[33] [34] [35] [36] [37] [38] [39] [40] [41] [42] [43] [44] [45] [46] [47] [48] [49] [50] [51] [52] [53] [54]
 Cap\'{\i }tulo 3.
-
-LaTeX Warning: Reference `sec:verificacao-tempo-frequencia' on page 55 undefined on input line 3010.
-
-
-LaTeX Warning: Citation `Caire2011' on page 55 undefined on input line 3013.
-
-
-LaTeX Warning: Citation `Pagliosa2004' on page 55 undefined on input line 3016.
-
-
-LaTeX Warning: Citation `Lopes2025' on page 55 undefined on input line 3018.
-
 [55
 
-]
-
-LaTeX Warning: Reference `fig:fluxo-metodologia-linear' on page 56 undefined on input line 3044.
-
-
-LaTeX Warning: Reference `sec:controles-numericos' on page 56 undefined on input line 3062.
-
-[56] [57]
-
-LaTeX Warning: Citation `Caire2011' on page 58 undefined on input line 3160.
-
-
-LaTeX Warning: Citation `Caire2011' on page 58 undefined on input line 3177.
-
-
-LaTeX Warning: Citation `Caire2011' on page 58 undefined on input line 3189.
-
-
-Underfull \hbox (badness 1888) in paragraph at lines 3186--3191
+] [56] [57]
+Underfull \hbox (badness 1888) in paragraph at lines 3205--3210
 \TU/Arial(0)/m/n/12 flexível-enrijecedor, considerando o comportamento viscoelástico do poliuretano.
  []
 
 [58
 
-]
-
-LaTeX Warning: Reference `sub:deflexao-vigas' on page 59 undefined on input line 3195.
-
-
-LaTeX Warning: Citation `Caire2011' on page 59 undefined on input line 3230.
-
-[59] [60]
-
-LaTeX Warning: Citation `Pagliosa2004' on page 61 undefined on input line 3290.
-
-
-LaTeX Warning: Citation `Caire2011' on page 61 undefined on input line 3297.
-
-[61]
-
-LaTeX Warning: Citation `Caire2011' on page 62 undefined on input line 3334.
-
-
-LaTeX Warning: Reference `subsec:minimos-quadrados' on page 62 undefined on input line 3338.
-
+] [59] [60] [61]
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-
-LaTeX Warning: Reference `eq:ajuste-separavel-prony' on page 62 undefined on input line 3344.
-
-[62]
-
-LaTeX Warning: Reference `eq:minimos-quadrados' on page 63 undefined on input line 3362.
-
-
-LaTeX Warning: Citation `SciPyLeastSquares' on page 63 undefined on input line 3368.
-
-
-LaTeX Warning: Reference `sub:psm' on page 63 undefined on input line 3399.
-
-
-LaTeX Warning: Citation `PipkinRogers1968' on page 63 undefined on input line 3401.
-
-[63]
-
-LaTeX Warning: Reference `eq:psm-constitutivo' on page 64 undefined on input line 3423.
-
-
-LaTeX Warning: Reference `eq:psm-relaxacao' on page 64 undefined on input line 3427.
-
-
-LaTeX Warning: Reference `eq:psm-constitutivo' on page 64 undefined on input line 3428.
-
-[64]
-
-LaTeX Warning: Reference `eq:prony-relaxacao' on page 65 undefined on input line 3468.
-
-
-LaTeX Warning: Reference `eq:modulo-armazenamento' on page 65 undefined on input line 3493.
-
-
-LaTeX Warning: Reference `eq:modulo-perda' on page 65 undefined on input line 3494.
-
-
-LaTeX Warning: Citation `Caire2011' on page 65 undefined on input line 3497.
-
-[65]
-
-LaTeX Warning: Reference `fig:fluxo-metodologia-linear' on page 66 undefined on input line 3550.
-
-[66]
-
-LaTeX Warning: Reference `fig:geometria-souza' on page 67 undefined on input line 3565.
-
-
-LaTeX Warning: Citation `Souza2008' on page 67 undefined on input line 3566.
-
-
-LaTeX Warning: Reference `eq:perfil-enrijecedor-metodologia' on page 67 undefined on input line 3571.
-
+ [62] [63] [64] [65] [66]
 File: pics/souza2008-geometria.png Graphic file (type bmp)
 <pics/souza2008-geometria.png>
-
-LaTeX Warning: Citation `Souza2008' on page 67 undefined on input line 3578.
-
-[67]
-
-LaTeX Warning: Reference `subsec:interpolacao-trapezios' on page 68 undefined on input line 3612.
-
-
-LaTeX Warning: Citation `Caire2011' on page 68 undefined on input line 3628.
-
-
-Underfull \hbox (badness 1259) in paragraph at lines 3634--3639
+ [67]
+Underfull \hbox (badness 1259) in paragraph at lines 3653--3658
 []\TU/Arial(0)/m/n/12 A linha flexível é representada por uma rigidez flexional equivalente constante,
  []
 
 [68]
-
-LaTeX Warning: Reference `fig:elemento-infinitesimal-caire' on page 69 undefined on input line 3666.
-
-
-LaTeX Warning: Citation `Caire2011' on page 69 undefined on input line 3667.
-
 File: pics/caire2011-elemento-infinitesimal.png Graphic file (type bmp)
 <pics/caire2011-elemento-infinitesimal.png>
-
-LaTeX Warning: Citation `Caire2011' on page 69 undefined on input line 3678.
-
-[69]
-
-LaTeX Warning: Reference `sec:reconstrucao-da-resposta' on page 70 undefined on input line 3713.
-
-
-LaTeX Warning: Reference `fig:dcl-souza' on page 70 undefined on input line 3718.
-
+ [69]
 File: pics/souza2008-dcl.png Graphic file (type bmp)
 <pics/souza2008-dcl.png>
-
-LaTeX Warning: Citation `BoefOut1990' on page 70 undefined on input line 3730.
-
-[70]
-
-LaTeX Warning: Citation `Caire2011' on page 71 undefined on input line 3756.
-
-
-LaTeX Warning: Reference `fig:elemento-infinitesimal-caire' on page 71 undefined on input line 3766.
-
-[71]
-
-LaTeX Warning: Reference `eq:cortante-equilibrio' on page 72 undefined on input line 3802.
-
-[72]
-
-LaTeX Warning: Citation `Caire2011' on page 73 undefined on input line 3856.
-
-
-LaTeX Warning: Reference `sec:caracterizacao-do-material' on page 73 undefined on input line 3858.
-
-
-LaTeX Warning: Reference `sec:material-ambiente-linha-flexivel' on page 73 undefined on input line 3860.
-
-[73]
-
-LaTeX Warning: Reference `eq:deformacao-fibra-metodologia' on page 74 undefined on input line 3885.
-
-
-LaTeX Warning: Reference `eq:geometria-x-metodologia' on page 74 undefined on input line 3922.
-
-
-LaTeX Warning: Reference `eq:geometria-y-metodologia' on page 74 undefined on input line 3923.
-
-
-LaTeX Warning: Reference `eq:geometria-curvatura-metodologia' on page 74 undefined on input line 3924.
-
-
-LaTeX Warning: Reference `eq:contorno-geometrico-metodologia' on page 74 undefined on input line 3926.
-
-[74]
-
-LaTeX Warning: Reference `eq:forca-harmonica-metodologia' on page 75 undefined on input line 3938.
-
-
-LaTeX Warning: Reference `eq:angulo-harmonico-metodologia' on page 75 undefined on input line 3939.
-
-
-LaTeX Warning: Reference `tab:ordens-perturbativas' on page 75 undefined on input line 3983.
-
-[75]
-
-LaTeX Warning: Citation `Caire2011' on page 76 undefined on input line 4037.
-
-
-LaTeX Warning: Reference `eq:modulo-armazenamento' on page 76 undefined on input line 4047.
-
-
-LaTeX Warning: Reference `eq:modulo-perda' on page 76 undefined on input line 4047.
-
-[76]
-
-LaTeX Warning: Reference `tab:ordens-perturbativas' on page 77 undefined on input line 4110.
-
-
-LaTeX Warning: Reference `eq:bloco-rigidez-harmonico' on page 77 undefined on input line 4117.
-
-[77] [78]
-
-LaTeX Warning: Reference `subsec:metodo-tiro' on page 79 undefined on input line 4226.
-
-[79]
-
-LaTeX Warning: Reference `subsec:convergencia-erros' on page 80 undefined on input line 4231.
-
-
-LaTeX Warning: Reference `eq:momento-variaveis-internas' on page 80 undefined on input line 4253.
-
-
-LaTeX Warning: Reference `eq:recursao-viscoelastica' on page 80 undefined on input line 4256.
-
-[80]
-
-LaTeX Warning: Reference `fig:fluxo-metodologia-linear' on page 81 undefined on input line 4304.
-
-
-LaTeX Warning: Citation `Caire2011' on page 81 undefined on input line 4308.
-
-[81]
-
-LaTeX Warning: Reference `eq:base-perturbativa-sistema' on page 82 undefined on input line 4341.
-
-
-LaTeX Warning: Reference `eq:geometria-x-metodologia' on page 82 undefined on input line 4376.
-
-
-LaTeX Warning: Reference `eq:geometria-y-metodologia' on page 82 undefined on input line 4377.
-
-[82]
-
-LaTeX Warning: Reference `subsec:interpolacao-trapezios' on page 83 undefined on input line 4388.
-
-[83]
-
-LaTeX Warning: Reference `eq:deformacao-maxima' on page 84 undefined on input line 4448.
-
-
-LaTeX Warning: Reference `sec:validacao-da-solucao' on page 84 undefined on input line 4482.
-
-[84]
-
-LaTeX Warning: Citation `Caire2011' on page 85 undefined on input line 4489.
-
-
-LaTeX Warning: Reference `sec:avaliacao-ajuste-material' on page 85 undefined on input line 4499.
-
-
-LaTeX Warning: Reference `sec:caracterizacao-sistema' on page 85 undefined on input line 4513.
-
-
-LaTeX Warning: Reference `sec:resultados-e-discussao' on page 85 undefined on input line 4516.
-
-
-LaTeX Warning: Citation `Caire2011' on page 85 undefined on input line 4530.
-
-
-LaTeX Warning: Citation `BoefOut1990' on page 85 undefined on input line 4531.
-
-
-LaTeX Warning: Citation `Lane1995' on page 85 undefined on input line 4531.
-
-[85]
-
-LaTeX Warning: Citation `Caire2011' on page 86 undefined on input line 4547.
-
-
-LaTeX Warning: Reference `sec:parametros-material-linear' on page 86 undefined on input line 4549.
-
-
-LaTeX Warning: Reference `tab:condicoes-comuns-estudo' on page 86 undefined on input line 4558.
-
-
-LaTeX Warning: Reference `sec:caracterizacao-sistema' on page 86 undefined on input line 4585.
-
-[86]
-
-LaTeX Warning: Reference `fig:dimensoes-comparacao-souza' on page 87 undefined on input line 4594.
-
+ [70] [71] [72] [73] [74] [75] [76] [77] [78] [79] [80] [81] [82] [83] [84] [85]
 File: pics/souza2008-dimensoes-comparacao.png Graphic file (type bmp)
 <pics/souza2008-dimensoes-comparacao.png>
-
-LaTeX Warning: Citation `Souza2008' on page 87 undefined on input line 4606.
-
-
-LaTeX Warning: Reference `tab:geometrias-originais-estudo' on page 87 undefined on input line 4610.
-
-
-LaTeX Warning: Citation `BoefOut1990' on page 87 undefined on input line 4629.
-
-
-LaTeX Warning: Citation `Lane1995' on page 87 undefined on input line 4629.
-
-
-LaTeX Warning: Citation `Souza2008' on page 87 undefined on input line 4632.
-
-[87]
-
-LaTeX Warning: Reference `tab:geometrias-adotadas-estudo' on page 88 undefined on input line 4664.
-
-
-LaTeX Warning: Reference `eq:perfil-enrijecedor-metodologia' on page 88 undefined on input line 4666.
-
-
-LaTeX Warning: Reference `sec:reconstrucao-da-resposta' on page 88 undefined on input line 4701.
-
-[88]
-
-LaTeX Warning: Reference `sec:solucao-do-estudo-de-caso' on page 89 undefined on input line 4734.
-
-[89]
+ [86] [87] [88] [89]
 Cap\'{\i }tulo 4.
-
-LaTeX Warning: Reference `sec:solucao-do-estudo-de-caso' on page 90 undefined on input line 4758.
-
-
-LaTeX Warning: Reference `fig:ajustes-relaxacao' on page 90 undefined on input line 4770.
-
-
-LaTeX Warning: Reference `tab:qualidade-ajustes-relaxacao' on page 90 undefined on input line 4772.
-
-
-LaTeX Warning: Reference `tab:qualidade-ajustes-relaxacao' on page 90 undefined on input line 4777.
-
 File: pics/all-relaxation-fits.png Graphic file (type bmp)
 <pics/all-relaxation-fits.png>
 [90
 
-] [91]
+] [91] [92
 
-LaTeX Warning: Citation `Caire2011' on page 92 undefined on input line 4826.
-
-
-LaTeX Warning: Reference `tab:qualidade-ajustes-relaxacao' on page 92 undefined on input line 4832.
-
-
-LaTeX Warning: Reference `tab:comparacao-material-linear' on page 92 undefined on input line 4845.
-
-
-LaTeX Warning: Citation `Caire2011' on page 92 undefined on input line 4868.
-
-
-LaTeX Warning: Reference `tab:erro-parcela-linear' on page 92 undefined on input line 4882.
-
-[92
-
-]
-
-LaTeX Warning: Citation `Caire2011' on page 93 undefined on input line 4907.
-
-
-LaTeX Warning: Reference `tab:qualidade-ajustes-relaxacao' on page 93 undefined on input line 4914.
-
-
-LaTeX Warning: Reference `sec:limitacoes-projeto-resultados' on page 93 undefined on input line 4922.
-
-
-LaTeX Warning: Reference `tab:ordem-perturbativa' on page 93 undefined on input line 4931.
-
-[93]
-
-LaTeX Warning: Reference `fig:validacao-curvatura-caire' on page 94 undefined on input line 4968.
-
-
-LaTeX Warning: Citation `Caire2011' on page 94 undefined on input line 5033.
-
-
-LaTeX Warning: Reference `tab:ordem-perturbativa' on page 94 undefined on input line 5044.
-
-[94]
-
-LaTeX Warning: Reference `tab:resultados-dimensionamento' on page 95 undefined on input line 5076.
-
-
-LaTeX Warning: Reference `fig:superficie-curvatura-e1' on page 95 undefined on input line 5081.
-
+] [93] [94]
 File: pics/caire-curvature-surface.png Graphic file (type bmp)
 <pics/caire-curvature-surface.png>
-[95] [96]
-
-LaTeX Warning: Reference `fig:comparacao-envelopes-estudo' on page 97 undefined on input line 5156.
-
-
-LaTeX Warning: Reference `fig:validacao-curvatura-caire' on page 97 undefined on input line 5159.
-
-
-LaTeX Warning: Reference `fig:comparacao-geometria' on page 97 undefined on input line 5225.
-
+ [95] [96]
 File: pics/comparacao-geometria.png Graphic file (type bmp)
 <pics/comparacao-geometria.png>
 File: pics/fatores-seguranca.png Graphic file (type bmp)
 <pics/fatores-seguranca.png>
-
-LaTeX Warning: Reference `fig:fatores-seguranca' on page 97 undefined on input line 5248.
-
-[97] [98]
-
-LaTeX Warning: Citation `Caire2011' on page 99 undefined on input line 5266.
-
-
-LaTeX Warning: Reference `tab:caire-linear-naolinear' on page 99 undefined on input line 5271.
-
-
-LaTeX Warning: Citation `Caire2011' on page 99 undefined on input line 5289.
-
-[99]
-
-LaTeX Warning: Reference `tab:comparacao-material-linear' on page 100 undefined on input line 5354.
-
-[100]
+ [97] [98] [99] [100]
 Cap\'{\i }tulo 5.
 [101
 
-] [102]
-
-LaTeX Warning: Citation `Tanaka2009' on page 103 undefined on input line 5522.
-
-[103] (ifes8-tcc.bbl [104]
+] [102] [103] (ifes8-tcc.bbl [104]
 bibitemlist
 [105
 
@@ -2294,20 +1390,14 @@ L3 programming layer <2020/03/25>
 
 LaTeX Warning: There were undefined references.
 
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
-
-Package lastpage Warning: Rerun to get the references right on input line 5540.
-
  ) 
 Here is how much of TeX's memory you used:
- 36214 strings out of 402560
- 707258 string characters out of 5437509
- 1236122 words of memory out of 5000000
- 64843 multiletter control sequences out of 15000+600000
+ 36234 strings out of 402560
+ 707823 string characters out of 5437509
+ 1259184 words of memory out of 5000000
+ 64861 multiletter control sequences out of 15000+600000
  636094 words of font info for 98 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  113i,19n,121p,1078b,839s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on ifes8-tcc.xdv (109 pages, 2127320 bytes).
+Output written on ifes8-tcc.xdv (109 pages, 2256772 bytes).

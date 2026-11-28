@@ -18,10 +18,24 @@
 \usepackage{morefloats}         % permite mais floats
 \usepackage{blindtext}          % para gerar texto aleatório (dummy text)
 \usepackage{tikz}
+\usepackage{float}
 \usetikzlibrary[topaths]
 % 16/11/2026 - Forma de decisao para explicitar a convergencia no fluxograma.
 \usetikzlibrary{shapes.geometric}
 \usepackage{mathtools}
+\setlength{\jot}{6pt}
+\newcommand{\setIFESdisplaygaps}{%
+  \setlength{\abovedisplayskip}{\belowdisplayskip}%
+  \addtolength{\abovedisplayskip}{-\parskip}%
+  \setlength{\abovedisplayshortskip}{\belowdisplayskip}%
+  \addtolength{\abovedisplayshortskip}{-\parskip}%
+  % Ajuste fino para igualar visualmente os intervalos acima e abaixo.
+  \addtolength{\abovedisplayskip}{-3pt}%
+  \addtolength{\abovedisplayshortskip}{-3pt}%
+  \setlength{\belowdisplayshortskip}{\belowdisplayskip}%
+}
+\AddToHook{env/equation/before}{\setIFESdisplaygaps}
+\AddToHook{env/align/before}{\setIFESdisplaygaps}
 \usepackage{xcolor}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
@@ -1263,16 +1277,21 @@ ao material estudado.
 
 % 16/11/2026 - Citacoes agrupadas por modelo e interpretacao das respostas calculadas.
 No modelo de Maxwell, uma mola e um amortecedor são associados em série: a tensão é a
-mesma nos dois elementos e a deformação total é a soma das deformações individuais, de
+mesma nos dois elementos e a deformação total é a soma das deformações individuais,
 conforme ilustrado na Figura~\ref{fig:modelo-maxwell}. Sua equação constitutiva é
+
+
 
 \begin{equation}
   \label{eq:ve-maxwell}
   \dot{\varepsilon} = \frac{\dot{\sigma}}{E} + \frac{\sigma}{\mu}.
 \end{equation}
 
+Nela, $\dot{\varepsilon}$ e $\dot{\sigma}$ representam, respectivamente, a taxa de deformação
+e a taxa de tensão em relação ao tempo.
+
 % 27/11/2026 - Esquema autoral do arranjo em serie do modelo de Maxwell.
-\begin{figure}[h]
+\begin{figure}[H]
   \centering
   \caption{Modelo de Maxwell: mola de módulo $E$ e amortecedor de viscosidade $\mu$
     associados em série.}
@@ -1297,21 +1316,21 @@ conforme ilustrado na Figura~\ref{fig:modelo-maxwell}. Sua equação constitutiv
 \end{figure}
 
 Em um ensaio de relaxação, com $\dot{\varepsilon} = 0$, a tensão decai
-exponencialmente. A tensão, o tempo de relaxação e a função de relaxação são dados por
+exponencialmente. A tensão, o tempo de relaxação e a função de relaxação, respectivamente, são dados por
 
-\begin{equation}
+\begin{align}
   \sigma(t) &= \sigma_0\,e^{-t/\tau_R},\\
   \tau_R &= \frac{\mu}{E},\\
   G(t) &= E\,e^{-t/\tau_R}.
-\end{equation}
+\end{align}
 
-Em um ensaio de fluência, com $\dot{\sigma} = 0$, obtêm-se a deformação e a função de
+Em um ensaio de fluência, com $\dot{\sigma} = 0$, obtêm-se, respectivamente, a deformação e a função de
 fluência:
 
-\begin{equation}
+\begin{align}
   \varepsilon(t) &= \sigma_0\left(\frac{1}{E} + \frac{t}{\mu}\right),\\
   J(t) &= \frac{1 + t/\tau_R}{E}.
-\end{equation}
+\end{align}
 
 A deformação cresce
 linearmente, sem limite, como em um fluido, razão pela qual o modelo não representa o
