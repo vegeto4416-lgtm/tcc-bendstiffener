@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.11.14)  28 NOV 2026 11:10
+This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.11.14)  28 NOV 2026 11:14
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1339,7 +1339,7 @@ Cap\'{\i }tulo 3.
 [59
 
 ] [60] [61]
-Underfull \hbox (badness 1888) in paragraph at lines 3483--3488
+Underfull \hbox (badness 1888) in paragraph at lines 3487--3492
 \TU/Arial(0)/m/n/12 flexível-enrijecedor, considerando o comportamento viscoelástico do poliuretano.
  []
 
@@ -1351,7 +1351,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
  [67] [68] [69] [70] [71] [72]
-Underfull \hbox (badness 1259) in paragraph at lines 3976--3981
+Underfull \hbox (badness 1259) in paragraph at lines 3980--3985
 []\TU/Arial(0)/m/n/12 A linha flexível é representada por uma rigidez flexional equivalente constante,
  []
 
@@ -1400,10 +1400,10 @@ L3 programming layer <2020/03/25>
 Here is how much of TeX's memory you used:
  36767 strings out of 402560
  723525 string characters out of 5437509
- 1282989 words of memory out of 5000000
+ 1282993 words of memory out of 5000000
  65354 multiletter control sequences out of 15000+600000
  636246 words of font info for 117 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  113i,19n,121p,1078b,859s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on ifes8-tcc.xdv (109 pages, 2335984 bytes).
+Output written on ifes8-tcc.xdv (109 pages, 2336544 bytes).

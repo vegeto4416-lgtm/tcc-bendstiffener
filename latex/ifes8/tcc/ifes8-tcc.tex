@@ -1682,10 +1682,14 @@ e são denominados módulo de armazenamento e módulo de perda, respectivamente.
 de Prony, essas integrais conduzem às expressões das Equações~(\ref{eq:modulo-armazenamento})
 e (\ref{eq:modulo-perda}). A resposta de tensão a uma deformação senoidal oscila na mesma
 frequência $\omega$, com uma diferença de fase $\delta(\omega)$ em relação à deformação.
-Para um histórico cossenoidal,
-$\varepsilon(t) = \varepsilon_0 + \Delta\varepsilon\cos\omega t$, tem-se
-$\sigma(t) = \varepsilon_0\,G_{\infty} + \Delta\varepsilon\left[G'(\omega)\cos\omega t
-- G''(\omega)\sin\omega t\right]$.
+Para um histórico cossenoidal, deformação e tensão são dadas por
+
+\begin{align}
+  \varepsilon(t) &= \varepsilon_0 + \Delta\varepsilon\cos\omega t,\\
+  \sigma(t) &= \varepsilon_0\,G_{\infty}
+    + \Delta\varepsilon\left[G'(\omega)\cos\omega t
+    - G''(\omega)\sin\omega t\right]
+\end{align}
 
 O módulo de armazenamento está associado à parcela da resposta em fase com a deformação,
 isto é, ao armazenamento e à recuperação de energia elástica, e o módulo de perda, à
