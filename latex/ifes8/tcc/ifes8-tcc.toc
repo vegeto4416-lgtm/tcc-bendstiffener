@@ -7,11 +7,11 @@
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {1}\MakeTextUppercase []{Introdução}}{13}{chapter.1}%
+\contentsline {chapter}{\chapternumberline {1}Introdução}{13}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Objetivo Geral}{16}{section.1.1}%
 \contentsline {section}{\numberline {1.2}Objetivos Específicos}{16}{section.1.2}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {2}\MakeTextUppercase []{Referencial Teórico}}{17}{chapter.2}%
+\contentsline {chapter}{\chapternumberline {2}Referencial Teórico}{17}{chapter.2}%
 \contentsline {section}{\numberline {2.1}Flexão}{17}{section.2.1}%
 \contentsline {subsection}{\numberline {2.1.1}Vigas e Tipos de Carregamento}{17}{subsection.2.1.1}%
 \contentsline {subsection}{\numberline {2.1.2}Força Cortante e Momento Fletor}{18}{subsection.2.1.2}%
@@ -44,7 +44,7 @@
 \contentsline {subsection}{\numberline {2.4.9}Localização de raízes pelo método de Newton e pelo método de Illinois}{56}{subsection.2.4.9}%
 \contentsline {subsection}{\numberline {2.4.10}Integração no domínio do tempo e variáveis internas viscoelásticas}{57}{subsection.2.4.10}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {3}\MakeTextUppercase []{Metodologia}}{59}{chapter.3}%
+\contentsline {chapter}{\chapternumberline {3}Metodologia}{59}{chapter.3}%
 \contentsline {section}{\numberline {3.1}Premissas Adotadas}{62}{section.3.1}%
 \contentsline {section}{\numberline {3.2}Caracterização do Material}{65}{section.3.2}%
 \contentsline {subsection}{\numberline {3.2.1}Dados Experimentais}{66}{subsection.3.2.1}%
@@ -73,7 +73,7 @@
 \contentsline {subsection}{\numberline {3.7.2}Enrijecedores Selecionados e Adaptações}{87}{subsection.3.7.2}%
 \contentsline {subsection}{\numberline {3.7.3}Procedimento de Simulação e Comparação}{89}{subsection.3.7.3}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {4}\MakeTextUppercase []{Resultados e Discussão}}{91}{chapter.4}%
+\contentsline {chapter}{\chapternumberline {4}Resultados e Discussão}{91}{chapter.4}%
 \contentsline {section}{\numberline {4.1}Validação da Implementação}{91}{section.4.1}%
 \contentsline {subsection}{\numberline {4.1.1}Reprodução do Comportamento de Relaxação}{91}{subsection.4.1.1}%
 \contentsline {subsection}{\numberline {4.1.2}Reprodução da Resposta Estrutural}{94}{subsection.4.1.2}%
@@ -82,7 +82,7 @@
 \contentsline {subsection}{\numberline {4.2.2}Comparação dos Resultados}{98}{subsection.4.2.2}%
 \contentsline {subsection}{\numberline {4.2.3}Limitações da Solução e Implicações para o Projeto}{100}{subsection.4.2.3}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {5}\MakeTextUppercase []{Conclusão}}{102}{chapter.5}%
+\contentsline {chapter}{\chapternumberline {5}Conclusão}{102}{chapter.5}%
 \contentsline {section}{\numberline {5.1}Limitações do Trabalho}{103}{section.5.1}%
 \contentsline {section}{\numberline {5.2}Sugestões de Trabalhos Futuros}{104}{section.5.2}%
 \vspace {\cftbeforechapterskip }
