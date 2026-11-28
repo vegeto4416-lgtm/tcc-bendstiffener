@@ -1854,7 +1854,7 @@ o poliuretano do enrijecedor, essa rigidez deixa de ser constante e passa a depe
 tempo ou da frequência. Considera-se, como hipótese simplificadora, que a resposta
 viscoelástica é simétrica em tração e compressão; nesse caso, o eixo neutro passa pelo
 centroide da área da seção para qualquer instante, premissa
-adotada na Seção~\ref{sec:premissas-adotadas}. Sendo $\eta$ a distância ao eixo
+adotada na Seção~\ref{sec:premissas-adotadas}. Seja $\eta$ a distância ao eixo
 neutro, a deformação é proporcional à curvatura, $\varepsilon(\eta, s, t) = \eta\,\kappa(s,t)$,
 e o equilíbrio de momentos na seção, somando-se as contribuições do duto flexível
 (índice $PIPE$) e do enrijecedor (índice $BS$), é
@@ -1865,6 +1865,7 @@ e o equilíbrio de momentos na seção, somando-se as contribuições do duto fl
   + \int_{A_{BS}} \sigma_{BS}\,\eta\,dA
 \end{equation}
 
+Nessa expressão, $s$ representa a posição ao longo do eixo da linha e $t$, o tempo.
 Adotando-se para o enrijecedor a equação constitutiva integral
 (\ref{eq:ve-relaxacao-integral}) e rigidez à flexão $(EI)_{\mathrm{linha}}$ constante ao longo do
 comprimento para o duto, obtém-se a relação entre momento fletor e curvatura
@@ -1877,7 +1878,7 @@ comprimento para o duto, obtém-se a relação entre momento fletor e curvatura
 \end{equation}
 
 em que $I_e(s) = \int_{A_{BS}} \eta^2\,dA$ é o segundo momento de área do
-enrijecedor e $s$ é a coordenada ao longo do eixo. Em $t = 0$ a integral se anula e a
+enrijecedor. Em $t = 0$ a integral se anula e a
 relação é a do caso linear elástico, com $G(0)$ no papel do módulo de elasticidade do
 enrijecedor. Para uma curvatura imposta e mantida constante, a integral
 resulta em $\left[G(t) - G(0)\right]k$, e a Equação~(\ref{eq:ve-M-k}) se reduz a
