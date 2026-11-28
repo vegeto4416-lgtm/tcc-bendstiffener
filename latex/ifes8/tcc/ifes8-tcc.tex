@@ -1905,12 +1905,23 @@ formulação harmônica é desenvolvida a seguir.
 
 % 28/11/2026 - Interpretacao fisica ligada ao sistema harmonico no referencial.
 No regime harmônico, a curvatura é escrita como uma soma de componentes constantes e
-senoidais e cossenoidais de frequências $\omega$, $2\omega$ e $3\omega$, conforme a
-expansão em perturbação da Subseção~\ref{subsec:expansao-perturbativa}. Para uma componente de
-frequência $n\omega$, com curvatura $\kappa(s,t) = \kappa_{\mathrm{sen}}\sin n\omega t + \kappa_{\mathrm{cos}}\cos n\omega t$, a
-aplicação das respostas às histórias senoidal e cossenoidal da
-Subseção~\ref{sub:regime-harmonico} ao material do enrijecedor fornece as componentes do
-momento
+senoidais e cossenoidais nas frequências $\omega$, $2\omega$ e $3\omega$, conforme a
+expansão em perturbação da Subseção~\ref{subsec:expansao-perturbativa}. Para representar
+uma dessas componentes de forma compacta, considera-se $n$ igual a $1$, $2$ ou $3$ e uma
+frequência $n\omega$. A curvatura nessa frequência pode ser decomposta em suas parcelas
+senoidal e cossenoidal:
+
+\begin{equation}
+  \kappa(s,t)
+  = \kappa_{\mathrm{sen}}\sin(n\omega t)
+  + \kappa_{\mathrm{cos}}\cos(n\omega t),
+\end{equation}
+
+em que $\kappa_{\mathrm{sen}}$ e $\kappa_{\mathrm{cos}}$ são as amplitudes das componentes
+da curvatura na posição $s$. A aplicação das respostas às histórias senoidal e cossenoidal,
+apresentadas na Subseção~\ref{sub:regime-harmonico}, ao material do enrijecedor relaciona
+essas duas amplitudes às componentes correspondentes do momento fletor por meio da matriz
+harmônica
 
 \begin{equation}
   \label{eq:ve-rigidez-bloco}
@@ -1923,12 +1934,25 @@ momento
   \begin{bmatrix} \kappa_{\mathrm{sen}} \\ \kappa_{\mathrm{cos}} \end{bmatrix},
 \end{equation}
 
-em que os termos fora da diagonal representam a defasagem entre momento e curvatura
-\cite{Caire2011}. O
-coeficiente $C_1 = (EI)_{\mathrm{linha}} + G'(n\omega)\,I_e(s)$ é a rigidez em fase com a
-curvatura, e o coeficiente $C_2 = G''(n\omega)\,I_e(s)$ é a rigidez defasada, associada à
-dissipação. Os dois são, respectivamente, a parte real e a parte imaginária de uma rigidez
-à flexão complexa,
+O vetor à direita contém as amplitudes senoidal e cossenoidal da curvatura, enquanto o
+vetor à esquerda contém as componentes correspondentes do momento fletor. Nesse vetor,
+$M_{\mathrm{sen}}$ é a amplitude da parcela do momento fletor que varia com
+$\sin(n\omega t)$, e $M_{\mathrm{cos}}$ é a amplitude da parcela que varia com
+$\cos(n\omega t)$, de modo que
+$M(s,t)=M_{\mathrm{sen}}\sin(n\omega t)+M_{\mathrm{cos}}\cos(n\omega t)$. A matriz
+harmônica realiza a conversão entre essas amplitudes em cada posição $s$ e para cada
+frequência $n\omega$. O coeficiente $C_1 = (EI)_{\mathrm{linha}} + G'(n\omega)\,I_e(s)$
+atua sobre componentes com a mesma forma temporal e representa a rigidez em fase com a
+curvatura. O coeficiente $C_2 = G''(n\omega)\,I_e(s)$ representa a rigidez associada à
+parcela defasada e à dissipação. Assim, uma curvatura que possui apenas uma componente
+senoidal pode gerar, no material viscoelástico, componentes de momento senoidal e
+cossenoidal.
+
+Os termos fora da diagonal expressam essa troca entre seno e cosseno e, portanto, a
+defasagem entre momento e curvatura \cite{Caire2011}. O sinal negativo no primeiro
+termo fora da diagonal decorre da convenção adotada para representar a resposta
+harmônica. Juntos, $C_1$ e $C_2$ correspondem à parte real e à parte imaginária de uma
+rigidez à flexão complexa,
 
 \begin{equation}
   \label{eq:ve-rigidez-complexa}
