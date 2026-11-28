@@ -306,6 +306,8 @@ INPUT C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex\generic\pgf\libraries\pgf
 INPUT C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex\generic\pgf\modules\pgfmodulematrix.code.tex
 INPUT C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex\generic\pgf\frontendlayer\tikz\libraries\tikzlibrarytopaths.code.tex
 INPUT C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex\generic\pgf\frontendlayer\tikz\libraries\tikzlibrarytopaths.code.tex
+INPUT C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex\latex\float\float.sty
+INPUT C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex\latex\float\float.sty
 INPUT C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex\generic\pgf\frontendlayer\tikz\libraries\tikzlibraryshapes.geometric.code.tex
 INPUT C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex\generic\pgf\frontendlayer\tikz\libraries\tikzlibraryshapes.geometric.code.tex
 INPUT C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex\generic\pgf\libraries\shapes\pgflibraryshapes.geometric.code.tex
@@ -319,8 +321,6 @@ INPUT C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex\latex\mathtools\mhsetup.s
 INPUT C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex\latex\mathtools\mhsetup.sty
 INPUT C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex\latex\algorithms\algorithm.sty
 INPUT C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex\latex\algorithms\algorithm.sty
-INPUT C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex\latex\float\float.sty
-INPUT C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex\latex\float\float.sty
 INPUT C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex\latex\algorithmicx\algpseudocode.sty
 INPUT C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex\latex\algorithmicx\algpseudocode.sty
 INPUT C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex\latex\algorithmicx\algorithmicx.sty
