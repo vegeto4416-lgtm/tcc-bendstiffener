@@ -61,30 +61,29 @@
 \contentsline {subsection}{\numberline {3.4.1}Formulação no Domínio do Tempo}{78}{subsection.3.4.1}%
 \contentsline {subsection}{\numberline {3.4.2}Resposta Harmônica e Aplicação do Método da Perturbação}{79}{subsection.3.4.2}%
 \contentsline {subsection}{\numberline {3.4.3}Controles Numéricos da Solução}{81}{subsection.3.4.3}%
-\contentsline {subsection}{\numberline {3.4.4}Verificação Complementar no Domínio do Tempo}{81}{subsection.3.4.4}%
-\contentsline {section}{\numberline {3.5}Reconstrução da Resposta}{82}{section.3.5}%
+\contentsline {subsection}{\numberline {3.4.4}Verificação Complementar no Domínio do Tempo}{82}{subsection.3.4.4}%
+\contentsline {section}{\numberline {3.5}Reconstrução da Resposta}{83}{section.3.5}%
 \contentsline {subsection}{\numberline {3.5.1}Reconstrução dos Campos de Ângulo e Curvatura}{83}{subsection.3.5.1}%
 \contentsline {subsection}{\numberline {3.5.2}Reconstrução da Geometria Deformada}{84}{subsection.3.5.2}%
 \contentsline {subsection}{\numberline {3.5.3}Envelopes, Deformações e Pontos Críticos}{85}{subsection.3.5.3}%
-\contentsline {subsection}{\numberline {3.5.4}Verificações da Reconstrução e Organização dos Resultados}{85}{subsection.3.5.4}%
+\contentsline {subsection}{\numberline {3.5.4}Verificações da Reconstrução e Organização dos Resultados}{86}{subsection.3.5.4}%
 \contentsline {section}{\numberline {3.6}Validação da Solução}{86}{section.3.6}%
 \contentsline {section}{\numberline {3.7}Estudo de Caso}{87}{section.3.7}%
 \contentsline {subsection}{\numberline {3.7.1}Material, ambiente e linha flexível}{87}{subsection.3.7.1}%
-\contentsline {subsection}{\numberline {3.7.2}Enrijecedores Selecionados e Adaptações}{87}{subsection.3.7.2}%
-\contentsline {subsection}{\numberline {3.7.3}Procedimento de Simulação e Comparação}{89}{subsection.3.7.3}%
+\contentsline {subsection}{\numberline {3.7.2}Enrijecedores Selecionados e Adaptações}{88}{subsection.3.7.2}%
+\contentsline {subsection}{\numberline {3.7.3}Procedimento de Simulação e Comparação}{90}{subsection.3.7.3}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
 \contentsline {chapter}{\chapternumberline {4}\MakeTextUppercase []{Resultados e Discussão}}{91}{chapter.4}%
 \contentsline {section}{\numberline {4.1}Validação da Implementação}{91}{section.4.1}%
 \contentsline {subsection}{\numberline {4.1.1}Reprodução do Comportamento de Relaxação}{91}{subsection.4.1.1}%
-\contentsline {subsection}{\numberline {4.1.2}Reprodução da Resposta Estrutural}{94}{subsection.4.1.2}%
-\contentsline {section}{\numberline {4.2}Solução do Estudo de Caso}{96}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}Resultados Obtidos}{96}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}Comparação dos Resultados}{98}{subsection.4.2.2}%
-\contentsline {subsection}{\numberline {4.2.3}Limitações da Solução e Implicações para o Projeto}{100}{subsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.1.2}Verificação da Resposta Estrutural}{96}{subsection.4.1.2}%
+\contentsline {section}{\numberline {4.2}Solução do Estudo de Caso}{99}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Curvatura, Deformação e Atendimento aos Critérios de Projeto}{99}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Comparação dos Resultados}{101}{subsection.4.2.2}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {5}\MakeTextUppercase []{Conclusão}}{102}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Limitações do Trabalho}{103}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Sugestões de Trabalhos Futuros}{104}{section.5.2}%
+\contentsline {chapter}{\chapternumberline {5}\MakeTextUppercase []{Conclusão}}{106}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Limitações do Trabalho}{107}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Sugestões de Trabalhos Futuros}{108}{section.5.2}%
 \vspace {\cftbeforechapterskip }
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
-\contentsline {chapter}{\MakeTextUppercase []{Refer\^encias}}{105}{section*.52}%
+\contentsline {chapter}{\MakeTextUppercase []{Refer\^encias}}{109}{section*.56}%

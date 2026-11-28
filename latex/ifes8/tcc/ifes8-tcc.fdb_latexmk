@@ -1,19 +1,19 @@
 # Fdb version 4
-["bibtex ifes8-tcc"] 1795867844.26007 "ifes8-tcc.aux" "ifes8-tcc.bbl" "ifes8-tcc" 1795867859.68624 0
+["bibtex ifes8-tcc"] 1795893204.50147 "ifes8-tcc.aux" "ifes8-tcc.bbl" "ifes8-tcc" 1795893224.53207 0
   "./referencias.bib" 1795832848 9714 030d8462badbcd5aab07c0676b01271e ""
   "C:/Users/pedro/AppData/Local/Programs/MiKTeX/bibtex/bib/abntex2/abntex2-options.bib" 1543103229 5396 4eb260dac60f150ae608d45252853090 ""
   "C:/Users/pedro/AppData/Local/Programs/MiKTeX/bibtex/bst/abntex2/abntex2-alf.bst" 1543103230 60064 0819ac8568f9a482510a46e3a8a6f605 ""
-  "ifes8-tcc.aux" 1795867852 55796 96e71ef9b1c4d86a9a7a2bd6a6d9578b "xelatex"
+  "ifes8-tcc.aux" 1795893214 57346 e26e2bf08645d31ac30fd7d1ed1cc809 "xelatex"
   (generated)
   "ifes8-tcc.bbl"
   "ifes8-tcc.blg"
   (rewritten before read)
-["xdvipdfmx"] 1795867854.78822 "ifes8-tcc.xdv" "ifes8-tcc.pdf" "ifes8-tcc" 1795867859.70954 0
-  "ifes8-tcc.xdv" 1795867852 2332560 7355295b2354a01229ec7be83e67bb4c "xelatex"
+["xdvipdfmx"] 1795893216.80371 "ifes8-tcc.xdv" "ifes8-tcc.pdf" "ifes8-tcc" 1795893224.55047 0
+  "ifes8-tcc.xdv" 1795893214 2318808 1be26ebd2ab2bc1996e392c5ae20001e "xelatex"
   (generated)
   "ifes8-tcc.pdf"
   (rewritten before read)
-["xelatex"] 1795867844.67038 "ifes8-tcc.tex" "ifes8-tcc.xdv" "ifes8-tcc" 1795867859.68817 0
+["xelatex"] 1795893205.00992 "ifes8-tcc.tex" "ifes8-tcc.xdv" "ifes8-tcc" 1795893224.53278 0
   "C:/Users/pedro/AppData/Local/MiKTeX/miktex/data/le/xetex/xelatex.fmt" 1794666398 27176674 2bd96b6c096ec3126071750b43a77b98 ""
   "C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/tfm/adobe/zapfding/pzdr.tfm" 1136783054 1528 7e12f4c0fcf5a072cebdcfbfc610f54c ""
   "C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/tfm/public/amsfonts/cmextra/cmbsy6.tfm" 1233951848 1124 14ccf5552bc7f77ca02a8a402bea8bfb ""
@@ -213,19 +213,23 @@
   "C:/Users/pedro/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
   "C:/Users/pedro/AppData/Local/Programs/MiKTeX/tex/latex/xpatch/xpatch.sty" 1585221260 8510 7803f78066c4f9d008405191a4b43073 ""
   "configlistings.tex" 1790531836 1830 5494d1df46a936de8c2ed960edc9815e ""
-  "ifes8-tcc.aux" 1795867852 55796 96e71ef9b1c4d86a9a7a2bd6a6d9578b "xelatex"
-  "ifes8-tcc.bbl" 1795867844 7221 ad51d7f6700d5dd90d47c607c64072e0 "bibtex ifes8-tcc"
-  "ifes8-tcc.tex" 1795867808 294118 65824b9616994c5f64b1817c32177805 ""
-  "ifes8-tcc.toc" 1795867852 8756 ed18562c10d21e0b2001fe3328c3cf90 "xelatex"
+  "ifes8-tcc.aux" 1795893214 57346 e26e2bf08645d31ac30fd7d1ed1cc809 "xelatex"
+  "ifes8-tcc.bbl" 1795893204 7221 ad51d7f6700d5dd90d47c607c64072e0 "bibtex ifes8-tcc"
+  "ifes8-tcc.tex" 1795891278 293254 5f49d7cfe5928e597d65740502c89ee6 ""
+  "ifes8-tcc.toc" 1795893214 8675 8fc45ec8deb8a1889114f66994c2fcea "xelatex"
   "ifes8.cls" 1795202409 21475 6a09363d803dce9c3368cd08534da27b ""
   "pics/Bend stiffener, installation expo_windjounal_haracop.jpeg" 1793477605 495835 ffc96349acaf1ce39e0525ccf4c586c6 ""
-  "pics/all-relaxation-fits.png" 1795832236 419621 884d4e738b091baf92dfda73a2c08b6a ""
-  "pics/caire-curvature-surface.png" 1795832241 1164925 43f46c1237633a11210f7a6ffb9c081b ""
+  "pics/all-relaxation-fits.png" 1795891467 241874 08afca03b0f64bd4defe3cfda8c8d0db ""
   "pics/caire2011-elemento-infinitesimal.png" 1794155375 27506 e44f8c4d259857a6830b2ee4a39c06b5 ""
   "pics/comparacao-geometria.png" 1795832235 167147 00682c8d4ae0e60f1cfee2043791ccfe ""
+  "pics/envelopes-material-identificado.png" 1795884808 194308 dcaa61cc36705afc024e3a9f21de66db ""
   "pics/esquemas-modelo.tex" 1795866489 3225 4ac48174bb8c2e56c34f0711cd5bf3f6 ""
-  "pics/fatores-seguranca.png" 1795832235 124515 44a3cce9d0421a12a1356858571bd024 ""
+  "pics/fatores-material-identificado.png" 1795889104 125293 9203c8db8cafb371233b4fee94ae656b ""
   "pics/souza2008-arranjo-tipico.png" 1794084100 82531 a703c5b02fcc5c9e3216dc971eba3f8a ""
+  "pics/superficie-E1-material-identificado.png" 1795893157 1721125 1e9e026a25cc91a09cd0dab54057bfea ""
+  "pics/superficie-E2-material-identificado.png" 1795893159 1775592 ffcbf8eeaed954eb247edfdd5438ff02 ""
+  "pics/superficie-E3-material-identificado.png" 1795893162 1701672 4245efa6676c08e5dd58539bf4bae5fa ""
+  "pics/validacao-material-identificado.png" 1795889098 251008 e6c346a18bb26210038953ac7643e218 ""
   (generated)
   "ifes8-tcc.aux"
   "ifes8-tcc.log"

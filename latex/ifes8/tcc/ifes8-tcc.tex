@@ -252,18 +252,19 @@ Agradecemos também aos colegas e amigos que, de alguma forma, contribuíram par
   A solução estrutural considerou viscoelasticidade linear e equilíbrio
   quase-estático em regime harmônico permanente, mediante expansão perturbativa até
   a terceira ordem, integração espacial por Runge-Kutta de quarta ordem e método
-  do tiro. As simulações estruturais utilizaram parâmetros publicados, mantidos
-  separados daqueles identificados neste trabalho. Os ajustes individuais das curvas
+  do tiro. Os parâmetros identificados neste trabalho foram utilizados nas
+  simulações estruturais, preservando-se o cálculo com o conjunto publicado
+  como verificação separada. Os ajustes individuais das curvas
   apresentaram coeficientes de determinação entre $0{,}9994$ e $0{,}9998$, enquanto
-  a solução estrutural reproduziu o caso linear de referência com pequenas diferenças
+  a implementação reproduziu o caso linear com os parâmetros publicados, com pequenas diferenças
   em relação aos resultados digitalizados. No estudo de caso, compararam-se três
   geometrias, denominadas E1, E2 e E3, para a mesma linha, material e carregamento.
   E1 e E2 atenderam aos limites adotados de deformação do poliuretano e de raio mínimo
   de curvatura da linha, enquanto E3 não atendeu a nenhum deles. E2 reduziu o volume em
   aproximadamente $5\,\%$ em relação a E1, mas sua deformação máxima de
-  $14{,}61\,\%$ ficou próxima do limite de $15\,\%$. A tendência conservadora da
-  aproximação linear, observada na comparação bibliográfica com um modelo não linear,
-  foi delimitada ao caso de referência. Concluiu-se que a ferramenta permite
+  $14{,}15\,\%$ ficou próxima do limite de $15\,\%$. A
+  resposta com o material identificado foi examinada pela comparação estrutural
+  com os resultados bibliográficos. Concluiu-se que a ferramenta permite
   comparar alternativas geométricas e apoiar o dimensionamento preliminar, sem que
   a qualidade dos ajustes ou a concordância bibliográfica substituam a validação
   experimental independente e as verificações numéricas e de serviço necessárias
@@ -285,18 +286,18 @@ Agradecemos também aos colegas e amigos que, de alguma forma, contribuíram par
     component. The structural solution assumed linear viscoelasticity and
     quasi-static equilibrium in steady-state harmonic response, using a perturbation
     expansion up to third order, fourth-order Runge-Kutta spatial integration, and
-    the shooting method. Structural simulations used published parameters,
-    kept separate from those identified in this work. The individual curve fits
+    the shooting method. Structural simulations used the parameters identified
+    in this work, while calculations with the published set were retained
+    as a separate implementation check. The individual curve fits
     yielded coefficients of determination between $0.9994$ and $0.9998$, while the
-    structural solution reproduced the linear reference case with small differences
+    implementation reproduced the linear case with the published parameters and small differences
     relative to the digitized results. The case study compared three geometries,
     designated E1, E2, and E3, for the same riser, material, and loading conditions.
     E1 and E2 met the adopted polyurethane strain and riser minimum bend radius
     limits, whereas E3 met neither criterion. E2 reduced volume by approximately
-    $5\,\%$ relative to E1, but its maximum strain of $14.61\,\%$ approached the
-    adopted limit of $15\,\%$. The conservative tendency of the linear approximation,
-    observed in the published comparison with a nonlinear model, was restricted
-    to the reference case. The tool was found to support comparison of geometric
+    $5\,\%$ relative to E1, but its maximum strain of $14.15\,\%$ approached the
+    adopted limit of $15\,\%$. The linear approximation was assessed by comparing
+    the structural response with published results. The tool was found to support comparison of geometric
     alternatives and preliminary structural design; however, fit quality and
     agreement with published results do not replace independent experimental
     validation or the numerical and service-condition assessments required for
@@ -3293,11 +3294,11 @@ são produzidos com a biblioteca Matplotlib \cite{Hunter2007}.
 Inicialmente, estabelecem-se as premissas e definem-se a geometria do enrijecedor,
 a rigidez flexional da linha e o carregamento. A identificação ajusta as curvas
 de relaxação para obter os tempos e os coeficientes constitutivos. Esses valores
-podem ser utilizados na solução estrutural, mas, para reproduzir o caso de
-referência e comparar as três geometrias, adotam-se os parâmetros publicados por
-\citeonline{Caire2011}. A identificação própria e o uso dos parâmetros publicados
-são, portanto, duas possibilidades de entrada para a análise, e não etapas
-obrigatórias em sequência.
+podem ser utilizados na solução estrutural, mas, para conferir a implementação, preserva-se um cálculo com os parâmetros
+publicados por \citeonline{Caire2011}. Em seguida, os parâmetros identificados
+neste trabalho são utilizados na geometria E1 e nas demais geometrias do
+estudo de caso. Essa separação distingue a verificação da solução das
+equações da avaliação do material identificado.
 
 Com o conjunto de parâmetros definido, calculam-se os módulos de armazenamento
 e de perda. Sua combinação com as propriedades da seção fornece a rigidez
@@ -3350,7 +3351,7 @@ simulações harmônicas.
     \node[processo, text width=5.7cm] (identificacao) at (-3.9,0)
       {Ajustar as curvas de relaxação\\e identificar os parâmetros};
     \node[processo, text width=5.7cm] (referencia) at (3.9,0)
-      {Usar os parâmetros de Caire (2011)\\no caso de referência\\e nas três geometrias};
+      {Usar os parâmetros de Caire (2011)\\na verificação separada\\da implementação};
     \node[etapa, text width=6.4cm] (material) at (0,-2.2)
       {Definir os parâmetros do material\\$G_{01}$, $G_{m1}$ e $\tau_m$};
     \node[processo] (geometria) at (-5,-4.5)
@@ -4171,8 +4172,10 @@ do material. A formulação apresentada nesta seção segue o desenvolvimento de
 \citeonline{Caire2011}, utilizando a função longitudinal $G_1(t)$.
 Seus parâmetros podem ser os publicados por \citeonline{Caire2011} ou os obtidos pela identificação
 descrita na Seção~\ref{sec:caracterizacao-do-material}, sem alterar a estrutura
-das equações. No caso de referência e no estudo comparativo, utiliza-se o conjunto
-publicado, conforme a Subseção~\ref{sec:material-ambiente-linha-flexivel}. Apresenta-se primeiro
+das equações. O conjunto publicado é utilizado na verificação separada
+da implementação, enquanto o conjunto identificado é utilizado nas
+simulações próprias e no estudo comparativo, conforme a
+Subseção~\ref{sec:material-ambiente-linha-flexivel}. Apresenta-se primeiro
 a relação no domínio do tempo, para explicitar a memória do material, e depois
 a formulação harmônica em regime permanente utilizada na solução principal.
 
@@ -4355,6 +4358,15 @@ infinita,
 
 São permitidas até trinta iterações do método de Newton amortecido por tentativa de solução, com
 amortecimento e continuação em carga conforme a Subseção~\ref{subsec:metodo-tiro}.
+Para as simulações com o material identificado, a solução obtida com
+o conjunto publicado fornece uma estimativa inicial das curvaturas.
+Essa estimativa é corrigida pelo método de Newton com os novos
+parâmetros, mantendo o mesmo critério de convergência. Ela não
+substitui a solução do novo problema.
+O contorno angular reconstruído é conferido separadamente, com
+tolerâncias relativa de $10^{-7}$ e absoluta de $10^{-9}\,\mathrm{rad}$.
+Quando necessário para atender a esse controle, a tolerância do
+método do tiro é refinada para $10^{-9}\,\mathrm{rad}$.
 O passo espacial nominal é de 0,01 m, com inclusão das junções do perfil na malha.
 A reconstrução utiliza 361 fases. A tolerância angular controla o atendimento
 ao contorno dos coeficientes, não a precisão dos máximos físicos reconstruídos.
@@ -4636,7 +4648,10 @@ como referência. Os resultados da solução estrutural foram comparados com os
 de \citeonline{Caire2011}, especialmente quanto à distribuição de curvatura e às deformações
 por flexão. Para conferir a implementação da solução, utilizaram-se os
 parâmetros de material publicados por \citeonline{Caire2011}, mantendo essa comparação separada
-da avaliação dos parâmetros identificados na primeira etapa.
+da avaliação dos parâmetros identificados na primeira etapa. Depois,
+a mesma geometria e o mesmo carregamento são simulados com o conjunto
+identificado, permitindo comparar sua repercussão na resposta harmônica.
+Esse resultado de E1 integra a comparação com E2 e E3.
 
 As duas etapas serviram de base para a calibração e a conferência da ferramenta
 antes do estudo de caso. Os ajustes adotados para aproximar a configuração de
@@ -4669,9 +4684,10 @@ um carregamento comum.
 \label{sec:material-ambiente-linha-flexivel}
 
 Nos três casos, utiliza-se o modelo viscoelástico linear com os parâmetros
-publicados por \citeonline{Caire2011}. Esse conjunto é mantido separado
-dos parâmetros obtidos pela identificação própria, conforme a
-Seção~\ref{sec:parametros-material-linear}. A temperatura de referência
+obtidos pela identificação deste trabalho, conforme a
+Seção~\ref{sec:parametros-material-linear}. O conjunto publicado por
+\citeonline{Caire2011} é preservado apenas na comparação de verificação
+da implementação. A temperatura de referência
 permanece em $24\,^{\circ}\mathrm{C}$, sem incluir variações térmicas.
 Assim, as diferenças entre os casos não decorrem de alterações nas
 propriedades constitutivas.
@@ -4875,44 +4891,54 @@ A avaliação da implementação em Python abrange duas verificações complemen
 identificação da resposta de relaxação, com exame da parcela linear do
 material, e a reprodução da solução estrutural linear de \citeonline{Caire2011}. Na
 primeira, utilizam-se os parâmetros identificados a partir dos dados
-digitalizados. Na segunda, empregam-se os parâmetros publicados por \citeonline{Caire2011}.
-Essa separação evita atribuir ao método de solução uma diferença causada
-pela escolha do material. A comparação entre as três geometrias é feita
-somente na Seção~\ref{sec:solucao-do-estudo-de-caso}.
+digitalizados. A verificação estrutural considera inicialmente o
+conjunto publicado por \citeonline{Caire2011}, para conferir a
+implementação com os mesmos dados de material, e depois o conjunto
+identificado neste trabalho, para avaliar sua repercussão na resposta.
+O estudo de caso utiliza os parâmetros próprios nas três geometrias.
 
 \subsection{Reprodução do Comportamento de Relaxação}
 \label{sec:reproducao-relaxacao}
 
-% 20/11/2026 - Evidencias do ajuste completo distinguidas da parcela constitutiva linear.
-As curvas digitalizadas dos ensaios de Caire abrangem seis níveis de
+% 28/11/2026 - Apresentacao e interpretacao dos ajustes distinguidas da resposta linear.
+As curvas digitalizadas dos ensaios de \citeonline{Caire2011} abrangem seis níveis de
 deformação, de $2{,}5$ a $30\,\%$. Cada curva foi representada por uma
 série de Prony, com coeficientes de tensão próprios e quatro tempos de
 relaxação comuns ao conjunto de dados,
 $2{,}3199$, $21{,}3538$, $234{,}2795$ e $3731{,}4008\,\mathrm{s}$.
-Não foram realizados novos ensaios neste trabalho.
-A Figura~\ref{fig:ajustes-relaxacao} reúne os ajustes individuais.
+A Figura~\ref{fig:ajustes-relaxacao} compara as curvas digitalizadas
+dos ensaios com os ajustes obtidos pela série de Prony.
 Os coeficientes de determinação apresentados na
 Tabela~\ref{tab:qualidade-ajustes-relaxacao} variam de $0{,}9994$ a
 $0{,}9998$. Em conjunto com os baixos valores de RMSE e MAE, esse
 resultado indica que as curvas ajustadas acompanham de perto os dados
-digitalizados utilizados na identificação.
+digitalizados utilizados na identificação. A proximidade visual entre
+as curvas de dados e de ajuste também evidencia a reprodução do
+decaimento da tensão nos seis níveis de deformação.
 
-A Tabela~\ref{tab:qualidade-ajustes-relaxacao} permite comparar os erros
-entre os níveis de deformação. O RMSE varia de
+A Tabela~\ref{tab:qualidade-ajustes-relaxacao} quantifica essa concordância.
+O RMSE varia de
 $0{,}0022\,\mathrm{MPa}$ a $0{,}0074\,\mathrm{MPa}$, e o MAE, de
 $0{,}0018\,\mathrm{MPa}$ a $0{,}0061\,\mathrm{MPa}$. Embora os erros
 absolutos sejam maiores nas curvas de maior tensão, os valores de $R^2$
-permanecem elevados em todos os níveis. Esses indicadores se referem
-a ajustes que não impõem proporcionalidade entre tensão e deformação
-nas seis curvas. Para reuni-las na representação PSM, os coeficientes
-individuais foram posteriormente regredidos em funções polinomiais de
-grau quatro.
+permanecem elevados em todos os níveis. Os baixos resíduos e os
+coeficientes de determinação próximos da unidade constituem resultados
+positivos para a regressão, pois mostram que a série de Prony representa
+a evolução temporal presente nos dados.
+
+Esse conjunto de evidências permite considerar adequada a primeira
+etapa da identificação para reproduzir as curvas digitalizadas e
+prosseguir para a representação constitutiva. Cada curva possui seus
+próprios coeficientes de tensão, sem impor proporcionalidade entre as
+seis deformações. Para reunir esses ajustes no Princípio da Superposição
+Modificado, os coeficientes foram relacionados à deformação por funções
+polinomiais de quarta ordem.
 
 % 20/11/2026 - Pagina de ilustracoes antes do comparativo, sem interromper seu paragrafo.
 \begin{figure}[!p]
   \centering
   \includegraphics[width=0.88\textwidth]{pics/all-relaxation-fits.png}
-  \caption{Ajustes individuais da resposta de relaxação nos seis níveis de deformação.}
+  \caption{Comparação das curvas digitalizadas de relaxação com os ajustes da série de Prony.}
   \label{fig:ajustes-relaxacao}
   \fonte{Autoria própria.}
 \end{figure}
@@ -4921,24 +4947,28 @@ grau quatro.
   \caption{Qualidade dos ajustes de relaxação por nível de deformação.}
   \label{tab:qualidade-ajustes-relaxacao}
   \centering
-  \begin{tabular}{ccccc}
+  \begin{tabular}{cccccc}
     \hline
-    Deformação & $\sigma_{0i}$ & RMSE & MAE & $R^2$\\
+    Deformação & $\sigma_{0i}$ & \shortstack{RMSE\\próprio} & MAE & $R^2$
+      & \shortstack{RMSE com parâmetros\\de \citeonline{Caire2011}}\\
     $(\%)$ & $(\mathrm{MPa})$ & $(\mathrm{MPa})$
-      & $(\mathrm{MPa})$ & $-$\\
+      & $(\mathrm{MPa})$ & $-$ & $(\mathrm{MPa})$\\
     \hline
-    2,5 & 1,1925 & 0,0032 & 0,0023 & 0,9994\\
-    5,0 & 2,1794 & 0,0022 & 0,0018 & 0,9998\\
-    7,5 & 2,7232 & 0,0031 & 0,0027 & 0,9998\\
-    10,0 & 3,0071 & 0,0044 & 0,0036 & 0,9997\\
-    20,0 & 3,8518 & 0,0055 & 0,0046 & 0,9998\\
-    30,0 & 4,3486 & 0,0074 & 0,0061 & 0,9998\\
+    2,5 & 1,1925 & 0,0032 & 0,0023 & 0,9994 & 0,0080\\
+    5,0 & 2,1794 & 0,0022 & 0,0018 & 0,9998 & 0,0124\\
+    7,5 & 2,7232 & 0,0031 & 0,0027 & 0,9998 & 0,0192\\
+    10,0 & 3,0071 & 0,0044 & 0,0036 & 0,9997 & 0,0220\\
+    20,0 & 3,8518 & 0,0055 & 0,0046 & 0,9998 & 0,0280\\
+    30,0 & 4,3486 & 0,0074 & 0,0061 & 0,9998 & 0,0332\\
     \hline
   \end{tabular}
-  \fonte{Autoria própria.}
+  \fonte{Autoria própria, com coeficientes de \citeonline{Caire2011}.}
   \smallskip
-  {\small Nota: $\sigma_{0i}$ representa a tensão de longo prazo do ajuste,
-  e não a tensão inicial do ensaio.}
+  {\small Nota: $\sigma_{0i}$, RMSE próprio, MAE e $R^2$ correspondem aos
+  ajustes identificados neste trabalho. A última coluna apresenta o RMSE
+  calculado pela ferramenta com os coeficientes individuais publicados por
+  \citeonline{Caire2011}, sobre os mesmos dados digitalizados.
+  $\sigma_{0i}$ é a tensão de longo prazo, não a tensão inicial do ensaio.}
 \end{table}
 
 \clearpage
@@ -4948,25 +4978,54 @@ com os próprios tempos de relaxação, resultou em RMSE médio de
 $0{,}0280\,\mathrm{MPa}$ entre os seis níveis, enquanto os coeficientes
 publicados por \citeonline{Caire2011} forneceram
 $0{,}0637\,\mathrm{MPa}$ sobre a mesma base digitalizada. Mantendo os
-tempos de Caire e refazendo os dois estágios de ajuste com esses dados,
-obteve-se $0{,}0316\,\mathrm{MPa}$. Esses valores são médias aritméticas
-dos RMSE das seis curvas após a regressão polinomial; por isso, não se
+tempos de \citeonline{Caire2011} e refazendo os dois estágios de ajuste
+com os dados digitalizados, a ferramenta deste trabalho obteve
+$0{,}0316\,\mathrm{MPa}$. Esses valores são médias aritméticas
+dos RMSE das seis curvas após a regressão polinomial e, por isso, não se
 confundem com os erros dos ajustes individuais da
 Tabela~\ref{tab:qualidade-ajustes-relaxacao}.
 
-A menor diferença da representação identificada em relação aos dados
-utilizados no ajuste é esperada e não demonstra superioridade geral em
-relação à referência. A reconstrução das séries individuais publicadas
-por Caire forneceu RMSE entre $0{,}0080$ e
-$0{,}0332\,\mathrm{MPa}$ frente aos dados digitalizados. Tampouco se
-recuperaram exatamente todos os coeficientes constitutivos publicados ao
-refazer a regressão dos coeficientes de tensão tabulados por \citeonline{Caire2011}.
-Digitalização, arredondamento e diferenças no ajuste devem, portanto,
-ser considerados antes de atribuir as discrepâncias ao modelo físico.
+Para cada conjunto de parâmetros, calcula-se primeiro o RMSE de cada
+uma das seis curvas reconstruídas pela representação polinomial.
+A média é obtida somando esses seis erros e dividindo o resultado
+por seis. Os erros dos ajustes próprios da
+Tabela~\ref{tab:qualidade-ajustes-relaxacao} são calculados antes dessa
+regressão, quando cada curva possui seus próprios coeficientes de
+Prony. A representação polinomial relaciona esses coeficientes à
+deformação por uma mesma expressão, de modo que as curvas reconstruídas
+e seus erros não são necessariamente iguais aos dos ajustes individuais.
+
+A representação identificada apresentou menor RMSE sobre a base
+digitalizada utilizada neste trabalho. Esse resultado confirma que
+o ajuste polinomial manteve uma boa reprodução da família de curvas,
+embora acrescente uma restrição em relação aos ajustes individuais,
+ao relacionar seus coeficientes por uma mesma expressão constitutiva.
+A identificação foi, portanto, adequada à reprodução dessa base.
+
+As diferenças em relação aos coeficientes de \citeonline{Caire2011}
+podem decorrer da digitalização e dos procedimentos de ponderação e
+otimização. \citeonline{Caire2011} determina os tempos a partir de uma curva média
+das tensões divididas pelos respectivos níveis de deformação e,
+depois, ajusta as séries individuais. Neste trabalho, os tempos são
+buscados conjuntamente nas seis curvas, com pesos que equilibram
+suas amplitudes e quantidades de pontos. Os procedimentos, portanto,
+não minimizam exatamente a mesma grandeza e podem produzir parâmetros
+diferentes para curvas semelhantes. A busca não linear também pode
+ser influenciada pelas estimativas iniciais e pelos critérios de parada.
+
+A reconstrução das séries individuais de \citeonline{Caire2011},
+calculada neste trabalho sobre os dados digitalizados, apresentou
+RMSE entre $0{,}0080$ e $0{,}0332\,\mathrm{MPa}$.
+Esses valores podem ser conferidos, por nível de deformação, na última
+coluna da Tabela~\ref{tab:qualidade-ajustes-relaxacao}.
+Essa comparação avalia a concordância com a base disponível e não
+estabelece superioridade geral de um conjunto de parâmetros sobre o outro.
 
 Para examinar especificamente a parcela linear, a
-Tabela~\ref{tab:comparacao-material-linear} compara grandezas calculadas
-somente com $G_1(t)$, sem os termos de potências superiores da deformação.
+Tabela~\ref{tab:comparacao-material-linear} compara os módulos calculados
+pela ferramenta deste trabalho com a função $G_1(t)$ identificada e
+com a função $G_1(t)$ publicada por \citeonline{Caire2011}, sem os
+termos de potências superiores da deformação.
 Nos dois conjuntos, os quatro tempos e as quatro contribuições
 exponenciais são positivos, assim como o módulo de longo prazo.
 Consequentemente, a relaxação é decrescente, tende a um módulo positivo
@@ -4979,7 +5038,7 @@ modelo linear discutidas no referencial teórico.
   \label{tab:comparacao-material-linear}
   \begin{tabular}{lrrr}
     \hline
-    Grandeza & Caire & Identificação própria & Diferença relativa\\
+    Grandeza & \citeonline{Caire2011} & \shortstack{Identificação\\própria} & \shortstack{Diferença\\relativa}\\
     & $(\mathrm{MPa})$ & $(\mathrm{MPa})$ & $(\%)$\\
     \hline
     Módulo inicial $G_1(0)$ & 78,51 & 84,38 & $+7{,}49$\\
@@ -4991,501 +5050,436 @@ modelo linear discutidas no referencial teórico.
   \fonte{Autoria própria, com parâmetros de \citeonline{Caire2011}.}
   \smallskip
   {\small Nota: $\omega=2\pi(0{,}04)\,\mathrm{rad/s}$.
-  Diferença relativa calculada em relação ao conjunto de Caire.}
+  Diferença relativa calculada em relação ao conjunto de \citeonline{Caire2011}.}
 \end{table}
 
-O conjunto identificado apresenta módulo de armazenamento aproximadamente
-$7{,}81\,\%$ maior e módulo de perda aproximadamente $10{,}87\,\%$ menor
-nessa frequência. Assim, sua utilização na estrutura alteraria tanto a
-rigidez quanto a dissipação, mesmo que a formulação numérica fosse a mesma.
-Por essa razão, a reprodução estrutural e o estudo entre geometrias
-mantêm o conjunto publicado, e não o conjunto identificado neste trabalho.
+Na Tabela~\ref{tab:comparacao-material-linear}, o módulo instantâneo
+identificado neste trabalho é $84{,}38\,\mathrm{MPa}$, frente a
+$78{,}51\,\mathrm{MPa}$ no conjunto de \citeonline{Caire2011}, uma
+diferença de $7{,}49\,\%$. O módulo de longo prazo é
+$60{,}88\,\mathrm{MPa}$, frente a $57{,}93\,\mathrm{MPa}$, uma
+diferença de $5{,}09\,\%$. Assim, o conjunto identificado prevê maior
+rigidez longitudinal tanto no início quanto após a relaxação,
+conforme as duas primeiras linhas da tabela.
+
+Na frequência adotada, o módulo de armazenamento identificado neste
+trabalho é $7{,}81\,\%$ maior que o calculado com os parâmetros de
+\citeonline{Caire2011}, enquanto o módulo de perda é $10{,}87\,\%$ menor.
+O primeiro participa da rigidez em fase com a curvatura, e o segundo
+da parcela defasada associada à dissipação. Assim, as diferenças de
+identificação alcançam as duas contribuições da resposta harmônica,
+cujo efeito estrutural depende também da rigidez da linha e da geometria.
+O conjunto identificado é utilizado na análise estrutural deste
+trabalho. O cálculo com os parâmetros de \citeonline{Caire2011} é preservado como
+verificação separada, permitindo distinguir as diferenças da
+implementação daquelas decorrentes da caracterização do material.
 
 Para quantificar a consequência dessa restrição, a
-Tabela~\ref{tab:erro-parcela-linear} apresenta o erro obtido ao calcular
+Tabela~\ref{tab:erro-parcela-linear} apresenta o erro calculado pela
+ferramenta deste trabalho ao reconstruir
 as mesmas curvas exclusivamente por
 $\sigma=G_1(t)\varepsilon$, sem refazer o ajuste para cada nível.
-O erro aumenta com a deformação e já é apreciável na menor deformação
-disponível. Isso não caracteriza uma falha da integração estrutural:
-mostra a diferença entre identificar a representação constitutiva completa
-e conservar apenas seu termo linear.
+Os valores de RMSE aumentam com a deformação nos dois conjuntos,
+como mostram as colunas da tabela. A coluna de diferença relativa
+compara o RMSE calculado com o termo linear identificado neste
+trabalho ao RMSE calculado com o termo linear publicado por
+\citeonline{Caire2011}, tomando o segundo valor como referência.
+Ela não representa o erro percentual da tensão calculada.
 
 \begin{table}[!htbp]
   \centering
   \caption{RMSE das curvas calculadas exclusivamente com a parcela linear.}
   \label{tab:erro-parcela-linear}
-  \begin{tabular}{crr}
+  \begin{tabular}{crrr}
     \hline
-    Deformação & $G_1$ de Caire & $G_1$ identificado\\
-    $(\%)$ & $(\mathrm{MPa})$ & $(\mathrm{MPa})$\\
+    Deformação & \shortstack{$G_1$ de\\\citeonline{Caire2011}}
+      & \shortstack{$G_1$ identificado\\neste trabalho} & Diferença relativa\\
+    $(\%)$ & $(\mathrm{MPa})$ & $(\mathrm{MPa})$ & $(\%)$\\
     \hline
-    2,5 & 0,2466 & 0,3537\\
-    5,0 & 0,8416 & 1,0591\\
-    7,5 & 1,8715 & 2,1974\\
-    10,0 & 3,1719 & 3,6061\\
-    20,0 & 8,7202 & 9,5885\\
-    30,0 & 14,6588 & 15,9602\\
+    2,5 & 0,2466 & 0,3537 & $+43{,}42$\\
+    5,0 & 0,8416 & 1,0591 & $+25{,}84$\\
+    7,5 & 1,8715 & 2,1974 & $+17{,}42$\\
+    10,0 & 3,1719 & 3,6061 & $+13{,}69$\\
+    20,0 & 8,7202 & 9,5885 & $+9{,}96$\\
+    30,0 & 14,6588 & 15,9602 & $+8{,}88$\\
     \hline
   \end{tabular}
   \fonte{Autoria própria, com parâmetros de \citeonline{Caire2011}.}
+  \smallskip
+  {\small Nota: diferença relativa entre os RMSE, calculada com
+  os valores não arredondados.}
 \end{table}
 
-Os resultados verificam a identificação das curvas e a consistência
-física da parcela linear adotada, mas não sustentam sua validade
-experimental em toda a faixa analisada.
-Os elevados valores de $R^2$ da
-Tabela~\ref{tab:qualidade-ajustes-relaxacao} pertencem aos ajustes com
-coeficientes próprios de cada curva, e os RMSE médios anteriores, à
-representação PSM completa. Para estabelecer uma faixa experimental de
-validade da lei truncada em $G_1$, seriam necessários dados adicionais
-em pequenas deformações e um critério de erro admissível. Os dados
-disponíveis começam em $2{,}5\,\%$ e não caracterizam diretamente esse
-limite. O modelo linear é, portanto, mantido como aproximação de referência,
-cuja repercussão no projeto é discutida na
-Subseção~\ref{sec:limitacoes-projeto-resultados}.
+Para a deformação de $2{,}5\,\%$, o RMSE calculado com o termo linear
+identificado neste trabalho é $43{,}42\,\%$ maior que o calculado
+com o termo de \citeonline{Caire2011}. Nas deformações de
+$5{,}0\,\%$ e $7{,}5\,\%$, as diferenças são $25{,}84\,\%$ e
+$17{,}42\,\%$, respectivamente. Em $10{,}0\,\%$, a diferença é
+$13{,}69\,\%$, diminuindo para $9{,}96\,\%$ em $20{,}0\,\%$ e
+$8{,}88\,\%$ em $30{,}0\,\%$. A diferença percentual entre os
+conjuntos diminui, enquanto o erro absoluto de ambos cresce.
 
-\subsection{Reprodução da Resposta Estrutural}
+As Tabelas~\ref{tab:comparacao-material-linear} e
+\ref{tab:erro-parcela-linear} permitem distinguir a qualidade da identificação
+completa do comportamento de sua parcela linear. Os ajustes individuais
+e a representação polinomial reproduzem adequadamente a base
+digitalizada, mas a retirada dos termos não lineares modifica a
+tensão prevista, sobretudo nas maiores deformações. Os módulos
+identificados neste trabalho também diferem dos de
+\citeonline{Caire2011} em suas parcelas de
+armazenamento e de perda. A verificação da resposta estrutural deve
+examinar o efeito dessas diferenças, sem atribuir ao termo linear
+isolado os indicadores de qualidade da representação completa.
+
+Os resultados sustentam a adequação da identificação para reproduzir
+as curvas digitalizadas e a consistência física do termo linear,
+com amplitudes positivas e relaxação decrescente. A etapa estrutural utiliza os parâmetros
+próprios para verificar o impacto dessas diferenças na resposta
+harmônica. Essa continuidade avalia a integração entre caracterização
+e solução estrutural, distinguindo a qualidade do ajuste da
+representação completa do recorte constitutivo linear adotado.
+
+
+\subsection{Verificação da Resposta Estrutural}
 \label{sec:reproducao-solucao-estrutural}
 
-% 20/11/2026 - Abertura direta da verificacao de ordens para o caso de referencia.
-Para a configuração de referência de Caire, denominada E1 no estudo de
-caso, reconstruiu-se a resposta mantendo a mesma geometria, o material e
-o carregamento, com termos de primeira, segunda e terceira
-ordens, conforme a Tabela~\ref{tab:ordem-perturbativa}.
-As curvaturas máximas na raiz do
-enrijecedor foram $0{,}3654$, $0{,}3768$ e
-$0{,}3761\,\mathrm{m^{-1}}$, respectivamente. A diferença entre as
-segunda e terceira ordens foi de aproximadamente $0{,}18\,\%$, mostrando
-que a inclusão da terceira ordem alterou pouco a curvatura máxima em
-relação à solução de segunda ordem. A proximidade desses dois resultados
-indica baixa sensibilidade a essa parcela adicional, para a configuração
-e as condições analisadas; não constitui uma estimativa do erro absoluto
-da solução.
+% 28/11/2026 - Verificacao separada da implementacao e do material identificado.
+A verificação utiliza a geometria e o carregamento de \citeonline{Caire2011}.
+Primeiro, o cálculo realizado pela ferramenta deste trabalho com os
+parâmetros de \citeonline{Caire2011} confere a implementação
+das equações de governo. Depois, a mesma ferramenta resolve o conjunto
+com os parâmetros identificados neste trabalho, sem alterar a geometria,
+o carregamento ou a tolerância do método do tiro.
 
-\begin{table}[htb]
-  \caption{Sensibilidade da curvatura máxima à ordem da expansão perturbativa.}
-  \label{tab:ordem-perturbativa}
+As respostas de primeira, segunda e terceira ordens são reconstruções
+cumulativas da expansão perturbativa. A primeira retém a configuração de
+referência e as correções de primeira ordem, a segunda acrescenta as de
+segunda ordem e a terceira reúne os termos das três ordens. As ordens
+se referem à expansão geométrica em função das amplitudes do carregamento,
+não à ordem do material, que permanece viscoelástico linear.
+
+\begin{table}[!htbp]
   \centering
+  \caption{Extremos de curvatura no engaste com o material identificado e diferentes ordens perturbativas.}
+  \label{tab:ordem-perturbativa}
   \begin{tabular}{ccc}
     \hline
-    Ordem & $\kappa_{\mathrm{raiz,max}}$ &
-      $\kappa_{\mathrm{raiz,min}}$\\
+    Ordem acumulada & $\kappa_{\mathrm{raiz,max}}$ & $\kappa_{\mathrm{raiz,min}}$\\
     & $(\mathrm{m^{-1}})$ & $(\mathrm{m^{-1}})$\\
     \hline
-    1 & 0,3654 & 0,1341\\
-    2 & 0,3768 & 0,1454\\
-    3 & 0,3761 & 0,1461\\
+    1 & 0,3529 & 0,1319\\
+    2 & 0,3642 & 0,1431\\
+    3 & 0,3635 & 0,1437\\
     \hline
   \end{tabular}
   \fonte{Autoria própria.}
 \end{table}
 
-A pequena alteração entre as ordens segue a tendência apresentada por
-Caire, mas essa concordância qualitativa não substitui a comparação das
-respostas. Para realizá-la, recuperaram-se 31 pontos de cada uma das duas
-distribuições de curvatura da solução no domínio da frequência
-publicada pelo autor. Os pontos foram digitalizados a
-partir dos marcadores vetoriais do PDF, em posições nominais de
-$0$ a $3\,\mathrm{m}$, espaçadas de $0{,}1\,\mathrm{m}$.
+A diferença entre os máximos de segunda e terceira ordens foi de
+$0{,}18\,\%$. A pequena alteração indica baixa sensibilidade
+à inclusão da última parcela perturbativa nas condições examinadas.
+Esse resultado caracteriza a truncagem avaliada, enquanto a comparação
+espacial permite conferir a resposta em relação à literatura.
 
-O comparativo da Figura~\ref{fig:validacao-curvatura-caire} mantém a
-definição empregada naquela referência: as duas distribuições
-correspondem aos instantes de curvatura máxima e mínima no engaste.
-Na solução deste trabalho, esses instantes são
-$t_+=5{,}8333\,\mathrm{s}$ e $t_-=18{,}5417\,\mathrm{s}$, dentro de um
-ciclo de $25\,\mathrm{s}$. Não se trata necessariamente dos máximos e
-mínimos locais em todas as seções; esses extremos podem ocorrer em
-outros instantes, como considerado nos envelopes usados no estudo de caso.
+A Figura~\ref{fig:validacao-curvatura-caire} apresenta a curvatura ao longo
+da coordenada de arco para dois instantes do ciclo. Cada curva é uma
+distribuição espacial completa, avaliada no instante em que a curvatura
+no engaste atinge seu máximo ou seu mínimo. Com o material identificado,
+esses instantes foram $t_+=5{,}8333\,\mathrm{s}$ e
+$t_-=18{,}4722\,\mathrm{s}$, dentro de um ciclo de $25\,\mathrm{s}$.
+Os marcadores representam os pontos digitalizados da solução de
+\citeonline{Caire2011}. A figura também mantém o cálculo da ferramenta
+com o material publicado, distinguindo a reprodução das equações da
+mudança introduzida pela identificação própria.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
-  % Pontos de Caire: figura 4.14, pagina fisica 138 do PDF.
-  % Eixos vetoriais (pt): x=[174.27771,436.64777], y=[335.21924,123.70816].
-  % Conversao: s=3*(x-xmin)/(xmax-xmin); kappa=0.4*(y0-y)/(y0-y1).
-  \begin{tikzpicture}[x=4cm,y=15cm,font=\small]
-    \foreach \y/\texto in {0/0{,}0,0.1/0{,}1,0.2/0{,}2,0.3/0{,}3,0.4/0{,}4}{
-      \draw[gray!25] (0,\y)--(3,\y);
-      \node[left] at (0,\y) {$\texto$};
-    }
-    \draw[->] (0,0)--(3.12,0);
-    \draw[->] (0,0)--(0,0.42);
-    \foreach \x/\texto in {0/0{,}0,0.5/0{,}5,1/1{,}0,1.5/1{,}5,2/2{,}0,2.5/2{,}5,3/3{,}0}{
-      \draw (\x,0)--(\x,-0.004);
-      \node[below] at (\x,-0.004) {$\texto$};
-    }
-    \node[below] at (1.5,-0.035) {Coordenada de arco $s$ (m)};
-    \node[rotate=90] at (-0.25,0.21) {Curvatura $\kappa$ ($\mathrm{m^{-1}}$)};
-    \draw[thick] plot coordinates {
-      (0,.37613)(.1,.32941)(.2,.28652)(.3,.28354)(.4,.27917)
-      (.5,.27326)(.6,.26571)(.7,.25639)(.8,.24521)(.9,.23212)
-      (1,.21712)(1.1,.20027)(1.2,.18171)(1.3,.16172)(1.4,.14073)
-      (1.5,.11933)(1.6,.09836)(1.7,.07897)(1.8,.05104)(1.9,.03297)
-      (2,.02127)(2.1,.01370)(2.2,.00881)(2.3,.00564)(2.4,.00359)
-      (2.5,.00228)(2.6,.00144)(2.7,.00091)(2.8,.00059)(2.9,.00042)(3,.00037)};
-    \draw[thick,dashed] plot coordinates {
-      (0,.14607)(.1,.13092)(.2,.11675)(.3,.11848)(.4,.11993)
-      (.5,.12105)(.6,.12178)(.7,.12206)(.8,.12182)(.9,.12099)
-      (1,.11952)(1.1,.11733)(1.2,.11439)(1.3,.11070)(1.4,.10631)
-      (1.5,.10137)(1.6,.09616)(1.7,.09126)(1.8,.06976)(1.9,.05330)
-      (2,.04072)(2.1,.03111)(2.2,.02379)(2.3,.01824)(2.4,.01405)
-      (2.5,.01091)(2.6,.00862)(2.7,.00698)(2.8,.00589)(2.9,.00527)(3,.00507)};
-    \foreach \s/\ka/\kb in {
-      0/.37532/.14588,.1/.32871/.13064,.2/.28596/.11654,
-      .3/.28323/.11836,.4/.27913/.11995,.5/.27367/.12109,
-      .6/.26640/.12200,.7/.25730/.12245,.8/.24616/.12222,
-      .9/.23320/.12154,1/.21819/.12018,1.1/.20136/.11791,
-      1.2/.18271/.11495,1.3/.16247/.11131,1.4/.14133/.10676,
-      1.5/.11950/.10153,1.6/.09835/.09608,1.7/.07857/.09084,
-      1.8/.05082/.06947,1.9/.03286/.05309,2/.02126/.04059,
-      2.1/.01376/.03081,2.2/.00875/.02353,2.3/.00557/.01808,
-      2.4/.00375/.01398,2.5/.00239/.01080,2.6/.00170/.00852,
-      2.7/.00102/.00693,2.8/.00080/.00580,2.9/.00080/.00511,3/.00080/.00489}{
-      \draw[blue!65!black,fill=white] (\s,\ka) circle[radius=1.5pt];
-      \draw[blue!65!black,fill=white] (\s,\kb) circle[radius=1.5pt];
-    }
-    \draw[thick] (1.5,.385)--(1.7,.385);
-    \node[right] at (1.73,.385) {TCC: $t_+$};
-    \draw[thick,dashed] (1.5,.36)--(1.7,.36);
-    \node[right] at (1.73,.36) {TCC: $t_-$};
-    \draw[blue!65!black,fill=white] (1.6,.335) circle[radius=1.5pt];
-    \node[right] at (1.73,.335) {Caire: pontos digitalizados};
-  \end{tikzpicture}
-  \caption{Comparação da solução linear com Caire nos instantes de
-  curvatura extrema no engaste.}
+  \includegraphics[width=0.90\textwidth]{pics/validacao-material-identificado.png}
+  \caption{Comparação da resposta estrutural com os pontos digitalizados de \citeonline{Caire2011}.}
   \label{fig:validacao-curvatura-caire}
   \fonte{Autoria própria, com dados de \citeonline{Caire2011}.}
 \end{figure}
 
-Para a distribuição associada a $t_+$, o RMSE espacial em relação aos
-pontos digitalizados foi aproximadamente
-$5{,}7\times10^{-4}\,\mathrm{m^{-1}}$, com diferença absoluta máxima de
-$1{,}1\times10^{-3}\,\mathrm{m^{-1}}$. Para a distribuição de $t_-$,
-obtiveram-se, respectivamente, $3{,}2\times10^{-4}$ e
-$6{,}6\times10^{-4}\,\mathrm{m^{-1}}$. No engaste, os valores
-digitalizados são aproximadamente $0{,}3753$ e
-$0{,}1459\,\mathrm{m^{-1}}$, próximos dos valores de terceira ordem
-da Tabela~\ref{tab:ordem-perturbativa}. As diferenças permanecem pequenas
-também ao longo do domínio, e não apenas na seção utilizada para a
-calibração.
+\begin{table}[H]
+  \centering
+  \caption{Curvaturas no engaste e RMSE espacial da ferramenta em relação aos pontos digitalizados.}
+  \label{tab:comparacao-estrutural-materiais}
+  \begin{tabular}{lrrrr}
+    \hline
+    Material utilizado & $\kappa_{\mathrm{raiz,max}}$ & $\kappa_{\mathrm{raiz,min}}$
+      & RMSE em $t_+$ & RMSE em $t_-$\\
+    & $(\mathrm{m^{-1}})$ & $(\mathrm{m^{-1}})$ & $(\mathrm{m^{-1}})$ & $(\mathrm{m^{-1}})$\\
+    \hline
+    \citeonline{Caire2011} & 0,3761 & 0,1461 & 0,000572 & 0,000318\\
+    Identificação própria & 0,3635 & 0,1437 & 0,004482 & 0,001209\\
+    \hline
+  \end{tabular}
+  \fonte{Autoria própria, com dados de \citeonline{Caire2011}.}
+  \smallskip
+  {\small Nota: ambas as soluções foram calculadas pela ferramenta deste trabalho,
+  utilizando os diferentes conjuntos de parâmetros materiais. Em cada conjunto,
+  $t_+$ e $t_-$ correspondem aos seus próprios instantes de extremo no engaste.}
+\end{table}
 
-Essa concordância sustenta a reprodução do caso linear de referência
-pela implementação das equações de governo e pela reconstrução harmônica.
-Entretanto, os indicadores comparam a solução com uma representação
-gráfica, não com os arquivos numéricos originais de Caire. Além disso,
-o diâmetro interno de $0{,}34\,\mathrm{m}$ foi calibrado com resultados
-da mesma referência. Portanto, trata-se de uma verificação de reprodução
-com calibração geométrica, e não de uma validação independente.
-Uma comparação própria entre as soluções no tempo e na frequência,
-acompanhada de refinamento numérico, permitiria verificar a solução sem
-depender apenas dessa concordância com a tese.
+O cálculo desta ferramenta com os parâmetros de \citeonline{Caire2011}
+apresentou baixos resíduos espaciais, verificando a reprodução da
+formulação. Com o material identificado neste trabalho, os RMSE foram $0{,}004482\,\mathrm{m^{-1}}$ e
+$0{,}001209\,\mathrm{m^{-1}}$, e as diferenças absolutas máximas foram
+$0{,}011825\,\mathrm{m^{-1}}$ e $0{,}002419\,\mathrm{m^{-1}}$,
+respectivamente. No engaste, as curvaturas calculadas foram
+$0{,}3635\,\mathrm{m^{-1}}$ e $0{,}1437\,\mathrm{m^{-1}}$,
+com diferenças relativas em módulo de $3{,}15\,\%$ e
+$1{,}48\,\%$ em relação aos pontos digitalizados de \citeonline{Caire2011}.
 
-% 20/11/2026 - Secao secundaria em continuidade, sem quebra de pagina forcada.
+As diferenças de identificação não são transmitidas à curvatura na mesma
+proporção. No regime harmônico permanente, a memória do material é
+representada pelos módulos de armazenamento e de perda nas frequências
+retidas, conforme a Subseção~\ref{sec:governo-linear-frequencia}.
+Esses módulos atuam junto à inércia variável do enrijecedor e à rigidez
+da linha, e a curvatura resulta do equilíbrio do conjunto. Assim, a
+diferença de um parâmetro isolado de Prony não equivale à diferença da
+resposta estrutural. A tabela quantifica o efeito real dos dois conjuntos.
+
+A verificação com o conjunto de \citeonline{Caire2011} confere a solução numérica,
+enquanto o cálculo com os parâmetros próprios demonstra a integração
+entre identificação e análise estrutural. As diferenças observadas
+são mantidas na avaliação das geometrias. A validação apresentada é
+numérica e bibliográfica.
+
+
 \section{Solução do Estudo de Caso}
 \label{sec:solucao-do-estudo-de-caso}
 
 % 20/11/2026 - Aplicacao de projeto separada da verificacao do caso de Caire.
-Com a reprodução do caso linear de referência examinada, o procedimento é aplicado às três
-geometrias do estudo de caso, mantendo-se as condições de carregamento,
-material e linha flexível. Além de verificar os limites de deformação do
-poliuretano e de raio mínimo, comparam-se as margens obtidas e o volume de
-cada enrijecedor.
+A verificação estrutural de E1 estabelece a base para a aplicação da
+ferramenta ao estudo de caso. Sua resposta com o material identificado
+é mantida na comparação, e as geometrias E2 e E3 são calculadas
+com o mesmo conjunto de parâmetros, carregamento e linha flexível.
+Verificando os limites de deformação do poliuretano e de menor raio
+de curvatura, a análise compara as margens das três geometrias
+e o volume de material empregado.
 
-\subsection{Resultados Obtidos}
+
+\subsection{Curvatura, Deformação e Atendimento aos Critérios de Projeto}
 \label{sec:resultados-obtidos}
 
-Para comparar os casos em uma mesma base, os resultados foram calculados
-com carregamento, frequência e modelo constitutivo comuns, reconstruindo
-361 fases por ciclo. Os máximos da
-Tabela~\ref{tab:resultados-dimensionamento} são estimativas nos pontos da
-malha espacial e temporal; por isso, suas magnitudes e posições dependem
-das resoluções adotadas e da aproximação perturbativa.
+% 28/11/2026 - Resultados das tres geometrias com os parametros identificados.
+As três geometrias foram calculadas com os parâmetros identificados
+neste trabalho, mantendo o carregamento, a linha e a frequência comuns.
+A resposta foi reconstruída em 361 fases por ciclo. Os valores da
+Tabela~\ref{tab:resultados-dimensionamento} são os extremos obtidos
+nas simulações, procurados na malha espacial e nas fases reconstruídas.
+A tabela apresenta a curvatura máxima, o menor raio de curvatura,
+a deformação máxima, a posição dos máximos e o fator de segurança global.
 
-% 20/11/2026 - Superficie ja gerada na simulacao para visualizar a resposta espaco-temporal.
-A Figura~\ref{fig:superficie-curvatura-e1} apresenta a superfície de
-curvatura da simulação de E1 ao longo de um ciclo de $25\,\mathrm{s}$.
-Os eixos horizontais representam a posição no conjunto e o tempo,
-enquanto a altura e a escala de cores indicam a curvatura. Essa
-visualização reúne a oscilação periódica e a variação espacial da
-resposta, evidenciando os maiores valores próximos ao engaste e sua
-redução em direção à extremidade oposta do domínio. Trata-se de uma
-representação de $\kappa(s,t)$, não da forma deformada do conjunto;
-a comparação quantitativa entre as geometrias é feita pelos máximos
-e envelopes apresentados a seguir.
+\begin{table}[!htbp]
+  \centering
+  \caption{Resultados das simulações com o material identificado para as três geometrias.}
+  \label{tab:resultados-dimensionamento}
+  \begin{tabular}{crrrcrc}
+    \hline
+    Caso & $\kappa_{\max}$ & Raio mínimo & $\varepsilon_{\max}$
+      & \shortstack{$s$ dos\\máximos} & $\mathrm{FS}_{\mathrm{global}}$ & Critérios\\
+    & $(\mathrm{m^{-1}})$ & $(\mathrm{m})$ & $(\%)$ & $(\mathrm{m})$ & $-$ & $-$\\
+    \hline
+    E1 & 0,3635 & 2,7511 & 12,72 & 0,00 & 1,1790 & Atende\\
+    E2 & 0,4287 & 2,3328 & 14,15 & 0,00 & 1,0604 & Atende\\
+    E3 & 0,6194 & 1,6144 & 17,81 & 0,00 & 0,8072 & Não atende\\
+    \hline
+  \end{tabular}
+  \fonte{Autoria própria.}
+\end{table}
+
+Nos três casos, os máximos de curvatura e deformação ocorreram no engaste,
+em $s=0$, conforme as posições da tabela.
+As Figuras~\ref{fig:superficie-curvatura-e1},
+\ref{fig:superficie-curvatura-e2} e \ref{fig:superficie-curvatura-e3}
+apresentam as superfícies de curvatura de E1, E2 e E3 durante um
+ciclo de $25\,\mathrm{s}$.
+Os eixos indicam a posição, o tempo e a curvatura, com a mesma escala
+de cores para comparar as amplitudes. A escala vertical é ajustada
+à faixa de curvatura de cada caso para evidenciar a forma da superfície.
+A linha preta acompanha a
+curvatura no engaste e o ponto vermelho marca seu máximo.
+As superfícies mostram a variação
+espacial e temporal e a concentração dos maiores valores na conexão.
+Elas representam o campo de curvatura, não a forma deformada da linha.
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.95\textwidth]{pics/caire-curvature-surface.png}
-  \caption{Superfície de curvatura do conjunto linha flexível-enrijecedor
-  para E1 ao longo de um ciclo.}
+  \includegraphics[width=0.95\textwidth]{pics/superficie-E1-material-identificado.png}
+  \caption{Superfície de curvatura de E1 com o material identificado.}
   \label{fig:superficie-curvatura-e1}
   \fonte{Autoria própria.}
 \end{figure}
 
-\begin{table}[htb]
-  \caption{Síntese dos resultados da comparação entre as três geometrias.}
-  \label{tab:resultados-dimensionamento}
+\begin{figure}[!htbp]
   \centering
-  \begin{tabular}{cccccccc}
-    \hline
-    Caso & $D_b$ & $L_e$ & Volume &
-      $\kappa_{\mathrm{max}}$ & $\varepsilon_{\mathrm{max}}$ &
-      $\mathrm{FS}_{global}$ & Critérios\\
-    & $(\mathrm{m})$ & $(\mathrm{m})$ & $(\mathrm{m^3})$
-      & $(\mathrm{m^{-1}})$ & $(\%)$ & $-$ & $-$\\
-    \hline
-    E1 & 0,700 & 1,700 & 0,2539 & 0,3761 & 13,16 & 1,1394 & Atende\\
-    E2 & 0,660 & 1,900 & 0,2411 & 0,4426 & 14,61 & 1,0269 & Atende\\
-    E3 & 0,575 & 2,350 & 0,2204 & 0,6364 & 18,30 & 0,7857 & Não atende\\
-    \hline
-  \end{tabular}
+  \includegraphics[width=0.95\textwidth]{pics/superficie-E2-material-identificado.png}
+  \caption{Superfície de curvatura de E2 com o material identificado.}
+  \label{fig:superficie-curvatura-e2}
   \fonte{Autoria própria.}
-\end{table}
+\end{figure}
 
-Nos três casos, os maiores valores de curvatura e de deformação do
-poliuretano ocorreram no engaste, em $s=0$. Essa localização é comum
-aos resultados calculados, não uma condição imposta à busca dos máximos.
-Na geometria E1, o fator global foi governado pela deformação do
-poliuretano: $\mathrm{FS}_{\varepsilon}=1{,}1394$, enquanto
-$\mathrm{FS}_{\mathrm{MBR}}=1{,}3293$. A deformação máxima ficou
-$1{,}84$ ponto percentual abaixo do limite de $15\,\%$, e o raio mínimo
-de $2{,}6586\,\mathrm{m}$ superou o MBR em $0{,}6586\,\mathrm{m}$.
-Assim, os dois critérios foram atendidos, com maior proximidade do limite
-de deformação. O ponto crítico foi atingido em
-$t=5{,}8333\,\mathrm{s}$ do ciclo reconstruído; a coordenada $s=0$ não
-significa que esse máximo ocorra no instante inicial.
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{pics/superficie-E3-material-identificado.png}
+  \caption{Superfície de curvatura de E3 com o material identificado.}
+  \label{fig:superficie-curvatura-e3}
+  \fonte{Autoria própria.}
+\end{figure}
 
-Em E2, a deformação máxima de $14{,}61\,\%$ ficou apenas
-$0{,}39$ ponto percentual abaixo do limite, resultando em
-$\mathrm{FS}_{\mathrm{global}}=1{,}0269$. Esse valor indica atendimento
-ao critério no caso calculado, mas uma margem menor que a de E1. O raio
-mínimo de $2{,}2592\,\mathrm{m}$ também permaneceu acima do MBR de
-$2{,}00\,\mathrm{m}$; portanto, como em E1, foi a deformação que
-governou a avaliação.
+Em E1, o fator de segurança global foi governado pela deformação do
+poliuretano. O fator associado à deformação foi $1{,}1790$,
+enquanto o associado ao menor raio foi $1{,}3755$.
+A deformação máxima de $12{,}72\,\%$ ficou
+$2{,}28$ pontos percentuais abaixo do limite de $15\,\%$.
+O menor raio calculado, de $2{,}7511\,\mathrm{m}$,
+superou o valor admissível de $2{,}00\,\mathrm{m}$.
+E1 atendeu aos dois critérios, com a maior margem global entre os casos.
 
-A geometria E3 apresentou deformação máxima de $18{,}30\,\%$, superior ao
-limite adotado, e raio mínimo de $1{,}5714\,\mathrm{m}$, inferior ao
-MBR. Esse raio corresponde a uma curvatura de aproximadamente
-$0{,}6364\,\mathrm{m^{-1}}$, acima do limite de
-$0{,}50\,\mathrm{m^{-1}}$. Os fatores associados à deformação e ao MBR
-foram, respectivamente, $0{,}8198$ e $0{,}7857$; o segundo foi o menor
-e, portanto, governou o não atendimento. Logo, E3 não atende a nenhum dos dois
-critérios, apesar de apresentar o menor volume e o maior comprimento
-entre as configurações avaliadas.
+Em E2, a deformação máxima foi $14{,}15\,\%$,
+com margem de $0{,}85$ pontos percentuais para o limite.
+O fator de segurança global foi $1{,}0604$ e o menor raio
+foi $2{,}3328\,\mathrm{m}$. A geometria também atendeu
+aos critérios, mas apresentou margem inferior à de E1.
+
+E3 apresentou deformação máxima de $17{,}81\,\%$,
+superior ao limite, e menor raio de
+$1{,}6144\,\mathrm{m}$, inferior ao admissível.
+Os fatores associados à deformação e ao menor raio foram
+$0{,}8423$ e $0{,}8072$, respectivamente.
+O critério de curvatura foi governante, resultando em fator global
+inferior à unidade. E3 não atendeu aos dois critérios adotados.
+
+
 
 \subsection{Comparação dos Resultados}
 \label{sec:comparacao-resultados}
 
-% 20/11/2026 - Interpretacao espacial dos resultados entre geometrias adaptadas.
-A Figura~\ref{fig:comparacao-envelopes-estudo} compara os máximos
-absolutos locais de curvatura ao longo de um ciclo, para as três
-geometrias. Diferentemente da
-Figura~\ref{fig:validacao-curvatura-caire}, cada seção é representada
-pelo seu próprio máximo, independentemente do instante em que ele ocorre.
-O maior comprimento de E3 reduz a curvatura em parte do trecho afastado
-do engaste, mas não compensa sua concentração na raiz. Portanto, uma
-curva mais baixa em parte do domínio não caracteriza, por si só, melhor
-atendimento ao critério de projeto.
+% 28/11/2026 - Interpretacao conjunta da geometria, rigidez e curvatura.
+A Figura~\ref{fig:comparacao-envelopes-estudo} apresenta os máximos
+absolutos locais de curvatura ao longo do comprimento, durante um ciclo,
+para as três geometrias. Cada seção é representada pelo maior módulo
+atingido em qualquer fase. A Figura~\ref{fig:comparacao-geometria}
+mostra os perfis que determinam a distribuição da rigidez.
 
 \begin{figure}[!htbp]
   \centering
-  \begin{tikzpicture}[x=4cm,y=8cm,font=\small]
-    \foreach \y/\texto in {0/0{,}0,0.1/0{,}1,0.2/0{,}2,0.3/0{,}3,0.4/0{,}4,0.5/0{,}5,0.6/0{,}6}{
-      \draw[gray!25] (0,\y)--(3,\y);
-      \node[left] at (0,\y) {$\texto$};
-    }
-    \draw[->] (0,0)--(3.12,0);
-    \draw[->] (0,0)--(0,0.68);
-    \foreach \x/\texto in {0/0{,}0,0.5/0{,}5,1/1{,}0,1.5/1{,}5,2/2{,}0,2.5/2{,}5,3/3{,}0}{
-      \draw (\x,0)--(\x,-0.008);
-      \node[below] at (\x,-0.008) {$\texto$};
-    }
-    \node[below] at (1.5,-0.065) {Coordenada de arco $s$ (m)};
-    \node[rotate=90] at (-0.25,0.34) {Curvatura máxima absoluta ($\mathrm{m^{-1}}$)};
-    \draw[thick,blue!70!black] plot coordinates {
-      (0,.37613)(.1,.32941)(.2,.28654)(.3,.28358)(.4,.27924)
-      (.5,.27339)(.6,.26592)(.7,.25672)(.8,.24570)(.9,.23284)
-      (1,.21815)(1.1,.20174)(1.2,.18385)(1.3,.16496)(1.4,.14595)
-      (1.5,.12823)(1.6,.11319)(1.7,.10174)(1.8,.07499)(1.9,.05615)
-      (2,.04240)(2.1,.03216)(2.2,.02448)(2.3,.01869)(2.4,.01436)
-      (2.5,.01113)(2.6,.00877)(2.7,.00710)(2.8,.00599)(2.9,.00535)(3,.00515)};
-    \draw[thick,dashed,orange!85!black] plot coordinates {
-      (0,.44263)(.1,.38416)(.2,.33136)(.3,.31777)(.4,.30304)
-      (.5,.28723)(.6,.27042)(.7,.25271)(.8,.23423)(.9,.21514)
-      (1,.19564)(1.1,.17600)(1.2,.15653)(1.3,.13766)(1.4,.12000)
-      (1.5,.10416)(1.6,.09051)(1.7,.07905)(1.8,.06961)(1.9,.06200)
-      (2,.04671)(2.1,.03540)(2.2,.02692)(2.3,.02056)(2.4,.01579)
-      (2.5,.01225)(2.6,.00966)(2.7,.00782)(2.8,.00659)(2.9,.00590)(3,.00567)};
-    \draw[thick,dashdotted,green!45!black] plot coordinates {
-      (0,.63639)(.1,.53828)(.2,.45391)(.3,.38132)(.4,.31875)
-      (.425,.30447)(.5,.28168)(.6,.25255)(.7,.22500)(.8,.19910)(.9,.17497)
-      (1,.15269)(1.1,.13234)(1.2,.11407)(1.3,.09801)(1.4,.08422)
-      (1.5,.07256)(1.6,.06272)(1.7,.05439)(1.8,.04724)(1.9,.04103)
-      (2,.03557)(2.1,.03073)(2.2,.02648)(2.3,.02282)(2.35,.02123)(2.4,.01862)
-      (2.5,.01444)(2.6,.01139)(2.7,.00923)(2.8,.00779)(2.9,.00696)(3,.00670)};
-    \draw[thick,densely dotted] (0,.5)--(3,.5);
-    \draw[thick,blue!70!black] (1.15,.625)--(1.35,.625);
-    \node[right] at (1.39,.625) {E1};
-    \draw[thick,dashed,orange!85!black] (1.75,.625)--(1.95,.625);
-    \node[right] at (1.99,.625) {E2};
-    \draw[thick,dashdotted,green!45!black] (2.35,.625)--(2.55,.625);
-    \node[right] at (2.59,.625) {E3};
-    \node[above,fill=white,inner sep=2pt] at (2,.5) {Limite: $1/\mathrm{MBR}$};
-  \end{tikzpicture}
-  \caption{Envelopes de curvatura das três geometrias sob as condições comuns.}
+  \includegraphics[width=0.86\textwidth]{pics/envelopes-material-identificado.png}
+  \caption{Envelopes de curvatura das três geometrias com o material identificado.}
   \label{fig:comparacao-envelopes-estudo}
   \fonte{Autoria própria.}
 \end{figure}
 
-O aumento do comprimento total não produziu uma redução proporcional da
-curvatura crítica nas geometrias avaliadas. E1, com volume de
-$0{,}2539\,\mathrm{m^3}$, apresentou curvatura de
-$0{,}3761\,\mathrm{m^{-1}}$. E2 apresentou volume ligeiramente menor,
-$0{,}2411\,\mathrm{m^3}$, porém curvatura maior,
-$0{,}4426\,\mathrm{m^{-1}}$. E3 apresentou o menor volume,
-$0{,}2204\,\mathrm{m^3}$, mas a maior curvatura,
-$0{,}6364\,\mathrm{m^{-1}}$. O menor volume não correspondeu à menor solicitação crítica.
-A distribuição longitudinal da rigidez, associada ao perfil apresentado
-na Figura~\ref{fig:comparacao-geometria}, é mais informativa para
-interpretar essa diferença do que o volume isoladamente. Contudo,
-as geometrias também diferem
-nos comprimentos cilíndrico e cônico e no comprimento de linha após o
-enrijecedor; assim, os resultados não isolam o efeito de uma única
-dimensão.
-
-\begin{figure}[htb]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=0.86\textwidth]{pics/comparacao-geometria.png}
-  \caption{Comparação das geometrias dos enrijecedores E1, E2 e E3.}
+  \caption{Perfis geométricos dos enrijecedores E1, E2 e E3.}
   \label{fig:comparacao-geometria}
   \fonte{Autoria própria.}
 \end{figure}
 
-\begin{figure}[htb]
+A comparação evidencia o papel da distribuição de rigidez.
+E3 possui o menor diâmetro de base e a menor inércia nessa seção,
+oferecendo menor contribuição à rigidez próxima ao engaste.
+Sua maior curvatura nessa região ultrapassou o limite adotado.
+Em contrapartida, o trecho cônico mais longo conserva uma seção
+maior em parte do domínio afastado da base. Em torno de
+$s=1{,}5\,\mathrm{m}$, E3 apresenta menor curvatura que E1 e E2,
+enquanto E1, cujo cone termina antes, já possui uma contribuição
+menor de poliuretano à rigidez nessa região.
+
+\begin{table}[!htbp]
   \centering
-  \includegraphics[width=0.86\textwidth]{pics/fatores-seguranca.png}
-  \caption{Fatores de segurança associados à deformação e ao menor raio de curvatura para E1, E2 e E3.}
+  \caption{Grandezas de rigidez na base e comparação local em $s=1{,}5\,\mathrm{m}$.}
+  \label{tab:rigidez-comparacao-geometrias}
+  \begin{tabular}{crrrr}
+    \hline
+    Caso & $I_e(0)$ & $C_1(0,\omega)$ & $D_e(1{,}5)$ & $\kappa_{\mathrm{abs}}(1{,}5)$\\
+    & $(\mathrm{m^4})$ & $(\mathrm{kN\,m^2})$ & $(\mathrm{m})$ & $(\mathrm{m^{-1}})$\\
+    \hline
+    E1 & 0,011130 & 927,22 & 0,3880 & 0,1328\\
+    E2 & 0,008658 & 732,41 & 0,4153 & 0,1076\\
+    E3 & 0,004710 & 421,22 & 0,4438 & 0,0747\\
+    \hline
+  \end{tabular}
+  \fonte{Autoria própria.}
+\end{table}
+
+Na base, a Tabela~\ref{tab:rigidez-comparacao-geometrias} mostra que
+E1 possui a maior inércia e o maior coeficiente de armazenamento
+flexional, de $927{,}22\,\mathrm{kN\,m^2}$. Em E2 e E3, esse
+coeficiente é $732{,}41$ e $421{,}22\,\mathrm{kN\,m^2}$,
+respectivamente. Como o material e a rigidez da linha são os mesmos,
+essa diferença decorre da seção do enrijecedor. A ordenação é coerente
+com as menores curvaturas no engaste de E1 e E2 em comparação com E3.
+
+Em $s=1{,}5\,\mathrm{m}$, a comparação se inverte. E3 conserva o
+maior diâmetro externo nessa posição e apresenta a menor curvatura
+máxima local, de $0{,}0747\,\mathrm{m^{-1}}$, frente a
+$0{,}1076\,\mathrm{m^{-1}}$ em E2 e $0{,}1328\,\mathrm{m^{-1}}$
+em E1. Seu cone mais longo mantém a contribuição do poliuretano à
+rigidez por um trecho maior, enquanto a seção de E1 já se aproxima
+da ponta. Isso ajuda a entender por que E3 suaviza melhor a curvatura
+nessa região, embora ultrapasse o limite no engaste. O desempenho
+global depende, portanto, de controlar o ponto mais solicitado,
+e não apenas de reduzir a curvatura em parte do comprimento.
+
+O volume não é um parâmetro de entrada das equações de governo.
+A geometria determina tanto a inércia quanto o volume, mas o primeiro
+participa da rigidez e o segundo quantifica o consumo de poliuretano.
+Após comparar a resposta estrutural, a
+Tabela~\ref{tab:volumes-estudo} permite avaliar essa diferença de consumo.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Volumes de poliuretano e diferenças em relação a E1.}
+  \label{tab:volumes-estudo}
+  \begin{tabular}{crr}
+    \hline
+    Caso & Volume $(\mathrm{m^3})$ & Diferença relativa $(\%)$\\
+    \hline
+    E1 & 0,2539 & 0,00\\
+    E2 & 0,2411 & -5,04\\
+    E3 & 0,2204 & -13,19\\
+    \hline
+  \end{tabular}
+  \fonte{Autoria própria.}
+\end{table}
+
+Entre as geometrias que atendem aos critérios, E2 utiliza
+$5{,}04\,\%$ menos poliuretano que E1. Essa redução indica melhor
+aproveitamento de material para a aplicação comparada, pois E2
+preserva o atendimento aos limites com menor consumo de polímero.
+Em contrapartida, seu fator de segurança global de $1{,}0604$ é
+inferior ao de E1, de $1{,}1790$. O ganho de aproveitamento deve,
+portanto, ser ponderado com a menor margem em relação aos limites.
+
+E3 reduz o volume em $13{,}19\,\%$ em relação a E1, mas não atende
+aos critérios. Seu menor consumo não representa uma alternativa
+adequada para essa aplicação. E1 emprega mais material para obter
+maior margem, enquanto E2 oferece a possibilidade de economia
+mantendo o atendimento. A comparação distingue, assim, a simples
+redução de volume do aproveitamento de material que preserva a
+função estrutural do enrijecedor.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth]{pics/fatores-material-identificado.png}
+  \caption{Fatores de segurança associados à deformação e ao menor raio de curvatura.}
   \label{fig:fatores-seguranca}
   \fonte{Autoria própria.}
 \end{figure}
 
-Os fatores reunidos na Figura~\ref{fig:fatores-seguranca} evidenciam que
-o critério governante não é o mesmo nos três casos.
-Entre as geometrias que atendem aos critérios, E1 apresentou maior margem global
-($1{,}1394$), em oposição à E2 ($1{,}0269$). E1 também apresentou menor
-curvatura absoluta e menor deformação máxima que E2. Todavia, E2 possui
-volume aproximadamente $5\,\%$ menor, valor obtido pela relação
-$0{,}2411/0{,}2539-1$. Portanto, a escolha entre E1 e E2 dependeria da
-priorização da margem em relação aos critérios adotados ou da economia
-de material. A diferença de volume, por si só, não permite concluir que
-E2 seja uma solução mais eficiente, pois sua margem de deformação é
-reduzida e os dois casos não foram objeto de otimização.
+A Figura~\ref{fig:fatores-seguranca} apresenta as margens relativas aos
+dois critérios. E1 e E2 são governados pela deformação do poliuretano,
+enquanto E3 é governado pelo menor raio de curvatura.
+E1 apresentou menor curvatura absoluta e menor deformação máxima que
+E2, o que se refletiu no fator de segurança.
+A seleção preliminar entre E1 e E2 deve ponderar a maior margem de
+E1 e a redução de material de E2, sob as condições comuns analisadas.
 
-\subsection{Limitações da Solução e Implicações para o Projeto}
-\label{sec:limitacoes-projeto-resultados}
-
-% 20/11/2026 - Conservadorismo sustentado pela comparacao estrutural nao linear de Caire.
-O atendimento aos limites no modelo linear precisa ser interpretado à
-luz da resposta não linear do poliuretano. A comparação estrutural de
-\citeonline{Caire2011} é especialmente útil porque mantém o termo
-$G_1$ no modelo linear e acrescenta os efeitos constitutivos não lineares
-no modelo mais completo. Para a geometria e as condições examinadas
-por \citeonline{Caire2011}, os resultados indicam curvaturas máximas menores no modelo
-viscoelástico não linear. A
-Tabela~\ref{tab:caire-linear-naolinear} reúne as diferenças publicadas
-para a frequência adotada neste trabalho, sem apresentá-las como novas
-simulações.
-
-\begin{table}[!htbp]
-  \centering
-  \caption{Diferenças de curvatura máxima entre os modelos de Caire a $0{,}04\,\mathrm{Hz}$.}
-  \label{tab:caire-linear-naolinear}
-  \begin{tabular}{ccc}
-    \hline
-    $\epsilon_F$ & $\alpha_\phi$ & Diferença linear $\rightarrow$ não linear\\
-    $(\%)$ & $(\%)$ & $(\%)$\\
-    \hline
-    10 & 10 & 6,76\\
-    45 & 27 & 9,92\\
-    50 & 50 & 11,80\\
-    \hline
-  \end{tabular}
-  \fonte{Adaptado de \citeonline{Caire2011}.}
-  \smallskip
-  {\small Nota: $\gamma=15{,}47^\circ$.
-  Na comparação publicada, a curvatura máxima não linear é menor.}
-\end{table}
-
-Para as amplitudes relativas de $45\,\%$ na força e $27\,\%$ no ângulo,
-comuns ao estudo de caso, a diferença indicada por \citeonline{Caire2011}
-é $9{,}92\,\%$. Nesse caso de
-referência, a solução linear é mais conservadora quanto ao máximo de
-curvatura: prevê um raio mínimo menor. Como o maior diâmetro do perfil
-é $D_b$, vale $|\varepsilon_{\mathrm{ext}}|\leq\kappa_{\max}D_b/2$.
-Essa cota é atingida no engaste da solução linear de E1; assim, para
-o mesmo perfil, uma curvatura máxima não linear menor também implica
-um máximo de deformação inferior ao linear.
-Essa evidência diz respeito ao modelo
-viscoelástico linear com o conjunto publicado, e não a qualquer escolha
-de módulo elástico nem a qualquer linearização do material.
-
-O conservadorismo observado caracteriza o caso de referência.
-A alteração do perfil modifica a distribuição de deformações e pode
-mudar a relevância dos termos não lineares. Por isso, a diferença de
-$9{,}92\,\%$ não é aplicada como fator de correção a E2 e E3.
-O resultado de E3 expressa seu não atendimento no modelo linear
-adotado, enquanto sua avaliação com uma lei não linear exige resolver
-essa geometria sob as mesmas condições de contorno.
-
-Também é necessário separar a limitação constitutiva da aproximação
-numérica. A diferença de $0{,}18\,\%$ entre as ordens
-perturbativas de E1 caracteriza a sensibilidade à truncagem examinada.
-O erro de malha, a amostragem de fase e o efeito do contorno são
-avaliados por controles distintos. Na própria comparação de Caire entre
-a solução no tempo por elementos finitos e a solução na frequência,
-a diferença de curvatura máxima para essas amplitudes foi
-$2{,}48\,\%$. Esse valor pertence à verificação realizada pelo autor;
-não é uma estimativa de erro da presente implementação, nem deve ser
-somado à diferença entre modelos constitutivos.
-
-Em termos de decisão de projeto, a margem de E2 merece maior cautela:
-um aumento de aproximadamente $2{,}7\,\%$ em sua deformação máxima já
-seria suficiente para atingir o limite adotado. Em E1, esse aumento
-seria de aproximadamente $13{,}9\,\%$. Esses valores decorrem da margem expressa por
-$\mathrm{FS}_{\varepsilon}-1$.
-A comparação evidencia por que o menor consumo de material de E2 não
-deve ser escolhido sem verificar a sensibilidade a parâmetros e
-resoluções numéricas, mesmo diante da tendência conservadora observada
-para a lei linear no caso de referência.
-
-% A implementar: refinamentos espacial, de fase e de dominio para E1, E2 e E3;
-% comparacao propria tempo x frequencia e analise nao linear de cada geometria.
-O domínio comum de $3{,}00\,\mathrm{m}$ deixa somente $0{,}650\,\mathrm{m}$
-de linha após E3, em contraste com $1{,}300\,\mathrm{m}$ em E1.
-A influência dessa proximidade do contorno ainda precisa ser quantificada
-variando o comprimento de linha livre sem alterar o enrijecedor.
-Do mesmo modo, são necessários refinamentos espacial e de fase e a
-comparação própria entre os domínios do tempo e da frequência.
-Esses controles permitem distinguir as incertezas numéricas da
-tendência conservadora associada à simplificação constitutiva
-no caso de referência.
-
-% A implementar: propagacao da identificacao propria ate a resposta estrutural;
-% dados independentes em pequenas deformacoes para avaliar a validade de G1.
-Outra distinção importante é que o estudo estrutural utiliza os
-parâmetros publicados, e não fecha a sequência de simulação com os
-parâmetros da identificação própria. A comparação estrutural entre esses
-dois conjuntos permitiria avaliar a repercussão das diferenças da
-Tabela~\ref{tab:comparacao-material-linear}.
-
-Os fatores calculados permitem comparar o atendimento aos limites
-comuns de curvatura e deformação. E1 apresenta a maior margem entre
-as configurações avaliadas, E2 reduz o volume com menor margem e E3
-ultrapassa ambos os limites no modelo adotado. Essa comparação fornece
-uma base para selecionar configurações para análises posteriores,
-considerando as condições de serviço e os critérios de projeto
-aplicáveis.
-
-% ----------------------------------------------------------------------
 
 \chapter{Conclusão}
 \label{sec:conclusao}
@@ -5531,7 +5525,7 @@ destacam-se os seguintes resultados:
   proposto.
 
   \item \textbf{Avaliação e comparação da resposta estrutural.} A
-  reprodução do caso linear de Caire apresentou diferenças pequenas
+  reprodução do caso linear de \citeonline{Caire2011}, com os parâmetros publicados, apresentou diferenças pequenas
   em relação aos pontos digitalizados da solução publicada. Na
   distribuição correspondente à máxima curvatura no engaste, a maior
   diferença absoluta foi aproximadamente
@@ -5539,14 +5533,15 @@ destacam-se os seguintes resultados:
   perturbativas também mostrou baixa sensibilidade da curvatura máxima
   de E1 à passagem da segunda para a terceira ordem. Essas evidências
   sustentam a reprodução numérica do caso bibliográfico com a
-  geometria de referência calibrada.
+  geometria de referência calibrada. A análise com os parâmetros próprios
+  permitiu quantificar a repercussão da identificação na resposta estrutural.
 
   \item \textbf{Realização do estudo de caso.} Foram comparadas três
   geometrias adaptadas à mesma linha, ao mesmo material e ao mesmo
   carregamento. No modelo adotado, E1 e E2 atenderam aos limites de
   deformação e de raio mínimo, enquanto E3 ultrapassou ambos. E1
-  apresentou a maior margem global; E2 reduziu o volume em cerca de
-  $5\,\%$ em relação a E1, mas sua deformação máxima de $14{,}61\,\%$
+  apresentou a maior margem global. E2 reduziu o volume em cerca de
+  $5\,\%$ em relação a E1, mas sua deformação máxima de $14{,}15\,\%$
   ficou próxima do limite de $15\,\%$. Assim, o estudo tornou explícita
   a diferença entre reduzir o consumo de material e preservar margem
   em relação aos critérios de projeto.
@@ -5555,10 +5550,7 @@ destacam-se os seguintes resultados:
   mostrou que o maior comprimento de um enrijecedor não garante menor
   solicitação crítica e que o volume, isoladamente, não caracteriza
   seu desempenho. Também foram discutidos os limites constitutivos,
-  numéricos e operacionais da metodologia. A tendência conservadora
-  do modelo linear observada na comparação bibliográfica foi
-  delimitada ao caso de referência, sem transformá-la em garantia
-  para outras geometrias ou em fator de correção dos resultados.
+  numéricos e operacionais da metodologia.
 \end{enumerate}
 
 Em relação ao objetivo geral, foi possível aplicar a metodologia,
@@ -5566,9 +5558,9 @@ conferir a reprodução do caso linear de referência e utilizar critérios
 de curvatura e deformação para comparar alternativas geométricas. Esse
 resultado constitui uma base de análise e seleção preliminar, não um
 procedimento de certificação final. A integração entre a identificação
-própria e a avaliação estrutural permanece parcial, pois as simulações
-estruturais utilizaram os parâmetros publicados, mantidos separados
-daqueles identificados neste trabalho.
+própria e a avaliação estrutural foi realizada utilizando os parâmetros
+identificados nas simulações de E1, E2 e E3, mantendo o conjunto
+publicado apenas como comparação para conferir a implementação.
 
 \section{Limitações do Trabalho}
 \label{sec:limitacoes-trabalho}
@@ -5585,8 +5577,9 @@ permanece a ser estabelecida, sobretudo para deformações inferiores
 A avaliação numérica apresentou a comparação entre ordens perturbativas.
 Os refinamentos espacial e de fase e a sensibilidade ao comprimento do
 domínio ainda precisam ser quantificados, com atenção à proximidade
-do contorno em E3 e à menor margem de E2. A identificação própria
-também permanece separada do conjunto publicado utilizado nas simulações.
+do contorno em E3 e às margens calculadas para cada geometria.
+Os indicadores da identificação completa não substituem uma avaliação
+experimental independente da faixa de validade da parcela linear.
 
 Os fatores calculados comparam os limites adotados de deformação e de
 menor raio de curvatura. Para uma aplicação em serviço, essa base deve

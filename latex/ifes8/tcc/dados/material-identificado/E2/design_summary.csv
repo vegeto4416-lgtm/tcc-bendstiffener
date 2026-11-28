@@ -1,0 +1,14 @@
+quantity;value
+volume_m3;0.24110676418750468
+stiffener_length_m;1.9
+maximum_curvature_1_per_m;0.42866328336720566
+maximum_curvature_s_m;0.0
+maximum_curvature_time_s;5.763888888888888
+minimum_bending_radius_m;2.332833342162805
+mbr_utilization;0.8573265667344113
+mbr_approved;True
+maximum_strain;0.14145888351117789
+maximum_strain_s_m;0.0
+maximum_strain_time_s;5.763888888888888
+strain_limit;0.15
+strain_approved;True

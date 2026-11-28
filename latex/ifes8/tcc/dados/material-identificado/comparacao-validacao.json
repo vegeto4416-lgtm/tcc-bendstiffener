@@ -1,0 +1,133 @@
+{
+  "summary": [
+    {
+      "case": "E1",
+      "maximum_curvature": 0.36349462242619285,
+      "maximum_curvature_s": 0.0,
+      "maximum_curvature_t": 5.833333333333333,
+      "minimum_radius": 2.7510723358859286,
+      "maximum_strain_percent": 12.722311784916748,
+      "maximum_strain_s": 0.0,
+      "fs_strain": 1.1790310010939695,
+      "fs_radius": 1.3755361679429643,
+      "fs_global": 1.1790310010939695,
+      "volume": 0.25390351826312707,
+      "meets_limits": true
+    },
+    {
+      "case": "E2",
+      "maximum_curvature": 0.42866328336720566,
+      "maximum_curvature_s": 0.0,
+      "maximum_curvature_t": 5.763888888888888,
+      "minimum_radius": 2.332833342162805,
+      "maximum_strain_percent": 14.145888351117788,
+      "maximum_strain_s": 0.0,
+      "fs_strain": 1.060378791892184,
+      "fs_radius": 1.1664166710814026,
+      "fs_global": 1.060378791892184,
+      "volume": 0.24110676418750468,
+      "meets_limits": true
+    },
+    {
+      "case": "E3",
+      "maximum_curvature": 0.6194103357541094,
+      "maximum_curvature_s": 0.0,
+      "maximum_curvature_t": 5.763888888888888,
+      "minimum_radius": 1.6144386721970607,
+      "maximum_strain_percent": 17.808047152930644,
+      "maximum_strain_s": 0.0,
+      "fs_strain": 0.8423158289723796,
+      "fs_radius": 0.8072193360985304,
+      "fs_global": 0.8072193360985304,
+      "volume": 0.2204056320957563,
+      "meets_limits": false
+    }
+  ],
+  "comparison_with_digitized_reference": {
+    "published_material": [
+      {
+        "time": 5.833333333333333,
+        "root_curvature": 0.3761348492341881,
+        "rmse": 0.0005715062355569686,
+        "maximum_absolute_error": 0.0010942678207670198,
+        "root_difference_percent": 0.21710786373978497
+      },
+      {
+        "time": 18.541666666666664,
+        "root_curvature": 0.14607413349245613,
+        "rmse": 0.00031789152504001184,
+        "maximum_absolute_error": 0.0006643955521208056,
+        "root_difference_percent": 0.13307752430498088
+      }
+    ],
+    "identified_material": [
+      {
+        "time": 5.833333333333333,
+        "root_curvature": 0.36349462242619285,
+        "rmse": 0.0044817182736571655,
+        "maximum_absolute_error": 0.011825377573807139,
+        "root_difference_percent": -3.150745383621212
+      },
+      {
+        "time": 18.47222222222222,
+        "root_curvature": 0.1437145081737716,
+        "rmse": 0.0012087995843039381,
+        "maximum_absolute_error": 0.002419291878326915,
+        "root_difference_percent": -1.4844336620704723
+      }
+    ]
+  },
+  "perturbation_orders": {
+    "E1": [
+      {
+        "order": "1",
+        "root_curvature_max": "0.35294410522612046",
+        "root_curvature_min": "0.13188568853437307"
+      },
+      {
+        "order": "2",
+        "root_curvature_max": "0.3641601359155427",
+        "root_curvature_min": "0.14305928461213438"
+      },
+      {
+        "order": "3",
+        "root_curvature_max": "0.36349462242619285",
+        "root_curvature_min": "0.1437145081737716"
+      }
+    ],
+    "E2": [
+      {
+        "order": "1",
+        "root_curvature_max": "0.41692823750083247",
+        "root_curvature_min": "0.15822108461185336"
+      },
+      {
+        "order": "2",
+        "root_curvature_max": "0.4294041807744532",
+        "root_curvature_min": "0.17065990077335008"
+      },
+      {
+        "order": "3",
+        "root_curvature_max": "0.42866328336720566",
+        "root_curvature_min": "0.17138453214521226"
+      }
+    ],
+    "E3": [
+      {
+        "order": "1",
+        "root_curvature_max": "0.6044408523696656",
+        "root_curvature_min": "0.23568937466285025"
+      },
+      {
+        "order": "2",
+        "root_curvature_max": "0.620346654647937",
+        "root_curvature_min": "0.25153792320901447"
+      },
+      {
+        "order": "3",
+        "root_curvature_max": "0.6194103357541094",
+        "root_curvature_min": "0.2524546264623155"
+      }
+    ]
+  }
+}

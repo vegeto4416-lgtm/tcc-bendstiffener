@@ -1,0 +1,17 @@
+{
+  "material_source": "identified",
+  "model": "linear",
+  "initial_guess": "previous published-material solution, used only as Newton initial guess",
+  "residual_infinity_norm_rad": 3.364306011240711e-11,
+  "residual_tolerance_rad": 1e-06,
+  "spatial_step_m": 0.01,
+  "phase_points": 361,
+  "frequency_Hz": 0.04,
+  "force_mean_N": 660000.0,
+  "angle_mean_rad": 0.3141592653589793,
+  "force_relative_amplitude": 0.45,
+  "angle_relative_amplitude": 0.27,
+  "load_phase_difference_rad": 0.2700024352835228,
+  "reconstruction_validated": true,
+  "maximum_terminal_angle_error_rad": 7.723988115770908e-12
+}
