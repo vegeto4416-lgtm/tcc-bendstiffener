@@ -1310,11 +1310,27 @@ conforme ilustrado na Figura~\ref{fig:modelo-maxwell}. Sua equação constitutiv
 \end{figure}
 
 Em um ensaio de relaxação, com $\dot{\varepsilon} = 0$, a tensão decai
-exponencialmente, $\sigma(t) = \sigma_0\,e^{-t/\tau_R}$, com tempo de relaxação
-$\tau_R = \mu/E$, e a função de relaxação resulta em $G(t) = E\,e^{-t/\tau_R}$.
-Em um ensaio de fluência, com $\dot{\sigma} = 0$, obtém-se
-$\varepsilon(t) = \sigma_0\left(1/E + t/\mu\right)$ e, portanto,
-$J(t) = \left(1 + t/\tau_R\right)/E$. A deformação cresce
+exponencialmente. A tensão, o tempo de relaxação e a função de relaxação são dados por
+
+\begin{equation}
+  \begin{aligned}
+    \sigma(t) &= \sigma_0\,e^{-t/\tau_R},\\
+    \tau_R &= \frac{\mu}{E},\\
+    G(t) &= E\,e^{-t/\tau_R}.
+  \end{aligned}
+\end{equation}
+
+Em um ensaio de fluência, com $\dot{\sigma} = 0$, obtêm-se a deformação e a função de
+fluência:
+
+\begin{equation}
+  \begin{aligned}
+    \varepsilon(t) &= \sigma_0\left(\frac{1}{E} + \frac{t}{\mu}\right),\\
+    J(t) &= \frac{1 + t/\tau_R}{E}.
+  \end{aligned}
+\end{equation}
+
+A deformação cresce
 linearmente, sem limite, como em um fluido, razão pela qual o modelo não representa o
 comportamento de um sólido que apresenta fluência limitada.
 

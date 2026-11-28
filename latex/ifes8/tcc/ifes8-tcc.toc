@@ -23,26 +23,26 @@
 \contentsline {subsection}{\numberline {2.2.2}Modelos Mecânicos}{26}{subsection.2.2.2}%
 \contentsline {subsection}{\numberline {2.2.3}Equação Constitutiva na Forma Integral}{29}{subsection.2.2.3}%
 \contentsline {subsection}{\numberline {2.2.4}Resposta em Regime Harmônico}{30}{subsection.2.2.4}%
-\contentsline {subsection}{\numberline {2.2.5}Limites de Aplicação da Teoria Linear}{31}{subsection.2.2.5}%
+\contentsline {subsection}{\numberline {2.2.5}Limites de Aplicação da Teoria Linear}{32}{subsection.2.2.5}%
 \contentsline {subsection}{\numberline {2.2.6}Princípio da Superposição Modificado}{33}{subsection.2.2.6}%
-\contentsline {subsection}{\numberline {2.2.7}Rigidez}{33}{subsection.2.2.7}%
+\contentsline {subsection}{\numberline {2.2.7}Rigidez}{34}{subsection.2.2.7}%
 \contentsline {section}{\numberline {2.3}Equações Diferenciais}{35}{section.2.3}%
-\contentsline {subsection}{\numberline {2.3.1}Terminologia e Classificação}{35}{subsection.2.3.1}%
-\contentsline {subsection}{\numberline {2.3.2}Problemas de Valor Inicial e de Valor de Contorno}{36}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.1}Terminologia e Classificação}{36}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Problemas de Valor Inicial e de Valor de Contorno}{37}{subsection.2.3.2}%
 \contentsline {subsection}{\numberline {2.3.3}Equações Lineares de Primeira Ordem}{38}{subsection.2.3.3}%
-\contentsline {subsection}{\numberline {2.3.4}Sistemas de Equações Lineares de Primeira Ordem}{38}{subsection.2.3.4}%
+\contentsline {subsection}{\numberline {2.3.4}Sistemas de Equações Lineares de Primeira Ordem}{39}{subsection.2.3.4}%
 \contentsline {subsection}{\numberline {2.3.5}Aplicação ao Sistema Linha Flexível-Enrijecedor}{41}{subsection.2.3.5}%
-\contentsline {section}{\numberline {2.4}Métodos Numéricos}{42}{section.2.4}%
+\contentsline {section}{\numberline {2.4}Métodos Numéricos}{43}{section.2.4}%
 \contentsline {subsection}{\numberline {2.4.1}Representação viscoelástica por série de Prony}{43}{subsection.2.4.1}%
-\contentsline {subsection}{\numberline {2.4.2}Ajuste de curvas por mínimos quadrados}{44}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.2}Ajuste de curvas por mínimos quadrados}{45}{subsection.2.4.2}%
 \contentsline {subsection}{\numberline {2.4.3}Expansão perturbativa em harmônicos}{46}{subsection.2.4.3}%
 \contentsline {subsection}{\numberline {2.4.4}Sistema de Equações no Domínio da Frequência}{48}{subsection.2.4.4}%
-\contentsline {subsection}{\numberline {2.4.5}Método do tiro}{51}{subsection.2.4.5}%
-\contentsline {subsection}{\numberline {2.4.6}Integração das equações diferenciais pelo método de Runge-Kutta de quarta ordem}{53}{subsection.2.4.6}%
-\contentsline {subsection}{\numberline {2.4.7}Interpolação linear e integração pela regra dos trapézios}{54}{subsection.2.4.7}%
+\contentsline {subsection}{\numberline {2.4.5}Método do tiro}{52}{subsection.2.4.5}%
+\contentsline {subsection}{\numberline {2.4.6}Integração das equações diferenciais pelo método de Runge-Kutta de quarta ordem}{54}{subsection.2.4.6}%
+\contentsline {subsection}{\numberline {2.4.7}Interpolação linear e integração pela regra dos trapézios}{55}{subsection.2.4.7}%
 \contentsline {subsection}{\numberline {2.4.8}Convergência e fontes de erro da solução}{55}{subsection.2.4.8}%
 \contentsline {subsection}{\numberline {2.4.9}Localização de raízes pelo método de Newton e pelo método de Illinois}{56}{subsection.2.4.9}%
-\contentsline {subsection}{\numberline {2.4.10}Integração no domínio do tempo e variáveis internas viscoelásticas}{57}{subsection.2.4.10}%
+\contentsline {subsection}{\numberline {2.4.10}Integração no domínio do tempo e variáveis internas viscoelásticas}{58}{subsection.2.4.10}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
 \contentsline {chapter}{\chapternumberline {3}\MakeTextUppercase []{Metodologia}}{60}{chapter.3}%
 \contentsline {section}{\numberline {3.1}Premissas Adotadas}{64}{section.3.1}%
