@@ -1962,16 +1962,19 @@ rigidez à flexão complexa,
 
 em que $G^{*} = G' + i\,G''$ é o módulo complexo da Equação~(\ref{eq:modulo-complexo}).
 Como o duto contribui apenas com rigidez elástica, a razão $C_2/C_1$ é menor que
-$G''/G'$: o fator de perda da seção composta é menor que o do poliuretano isolado. Os
+$G''/G'$, ou seja, o fator de perda da seção composta é menor que o do poliuretano isolado. Os
 termos de frequência nula, associados aos valores médios, utilizam o módulo relaxado, e o
 coeficiente correspondente é $C_0(s) = (EI)_{\mathrm{linha}} + G_{\infty}\,I_e(s)$.
 A dependência de $C_1$ e $C_2$ em relação a
 $\omega$ vem dos módulos $G'$ e $G''$, e a dependência de todos em relação a $s$ vem de
 $I_e(s)$. Resultam, assim, os coeficientes variáveis do sistema de equações
-diferenciais discutido na Seção~\ref{sec:equacoes-diferenciais}. A montagem da matriz
+diferenciais discutido na Seção~\ref{sec:equacoes-diferenciais}. 
+
+\begin{comment}
+A montagem da matriz
 global de rigidez e a distinção entre acoplamento de fase e acoplamento geométrico são
 apresentadas na Subseção~\ref{sec:governo-linear-frequencia}.
-
+\end{comment}
 % ---------------------------------------------------------------------
 
 % 16/11/2026 - Chamadas de Zill unificadas no volume 2 da edicao ja cadastrada.
@@ -1987,6 +1990,7 @@ selecionam a resposta compatível com a fixação e com o carregamento.
 As subseções seguintes apresentam essa estrutura matemática e sua aplicação
 ao enrijecedor, preparando a solução numérica da Seção~\ref{sec:metodos-numericos}.
  
+\begin{comment}
 \subsection{Terminologia e Classificação}
 \label{sub:edo-classificacao}
  
@@ -2025,7 +2029,7 @@ e cada coeficiente depende apenas da variável independente. Uma equação que n
 Equação~(\ref{eq:viga-q}), é um exemplo de EDO linear de quarta ordem: para $EI$
 constante, tem-se $a_4 = EI$, os demais coeficientes nulos e $g(x) = q(x)$.
  
-Uma solução de uma EDO em um intervalo $I$ é uma função com pelo menos $n$ derivadas
+Uma solução de uma EDO em um intervalo $\delta$ é uma função com pelo menos $n$ derivadas
 que, substituída na equação, a reduz a uma identidade em todo o intervalo.
 Em geral, uma equação diferencial admite infinitas soluções:
 a resolução de uma equação de ordem $n$ conduz a uma família a $n$ parâmetros, e a
@@ -2036,7 +2040,8 @@ família, ela é denominada solução geral, designação que, na prática, é a
 algumas de primeira ordem, são em geral difíceis ou impossíveis de resolver em termos
 de funções elementares, o que justifica o recurso a métodos
 numéricos quando a equação do problema é não linear.
- 
+\end{comment}
+
 \subsection{Problemas de Valor Inicial e de Valor de Contorno}
 \label{sub:pvi-pvc}
  
@@ -2056,7 +2061,7 @@ plano $xy$ que contém o ponto $(x_0, y_0)$ em seu interior, então existe um in
 centrado em $x_0$ no qual o PVI (\ref{eq:pvi-1}) possui uma única solução
 \cite{Zill2001v2}. Essas condições são suficientes, mas não necessárias, e a
 existência da solução não implica que ela possa ser escrita em termos de funções
-elementares; nesses casos, aproximações podem ser obtidas por métodos numéricos.
+elementares. Nesses casos, aproximações podem ser obtidas por métodos numéricos.
  
 Para uma EDO linear de ordem $n$, o PVI consiste em resolver a
 Equação~(\ref{eq:edo-linear-n}) sujeita a $n$ condições prescritas em um mesmo ponto
@@ -2068,8 +2073,8 @@ $x_0$:
 \end{equation}
 
 em que $y_0, y_1, \ldots, y_{n-1}$ são constantes. Se os
-coeficientes $a_i(x)$ e a função $g(x)$ são contínuos em um intervalo $I$ e
-$a_n(x) \neq 0$ em $I$, existe uma única solução do PVI em $I$.
+coeficientes $a_i(x)$ e a função $g(x)$ são contínuos em um intervalo $\delta$ e
+$a_n(x) \neq 0$ em $\delta$, existe uma única solução do PVI em $\delta$.
 Tanto a continuidade quanto a condição $a_n(x) \neq 0$ são
 importantes: se $a_n(x)$ se anula em algum ponto do intervalo, a solução do PVI pode
 não ser única ou nem mesmo existir.
@@ -2115,7 +2120,7 @@ ordem \cite{Zill2001v2}, que, dividida pelo coeficiente $a_1(x)$, assume a forma
   \frac{dy}{dx} + P(x)\,y = f(x),
 \end{equation}
 
-cuja solução é procurada em um intervalo $I$ no qual $P(x)$ e $f(x)$ são contínuas.
+cuja solução é procurada em um intervalo $\delta$ no qual $P(x)$ e $f(x)$ são contínuas.
 Equações desse tipo admitem sempre um fator de integração,
 
 \begin{equation}
@@ -2155,8 +2160,8 @@ e para o método do tiro, conforme a apresentação de sistemas de
 % 16/11/2026 - Atribuicoes consolidadas para sistemas lineares e sua solucao.
 Uma equação de ordem superior pode ser reescrita como um sistema de equações de primeira
 ordem, adotando-se como novas variáveis a função e suas derivadas até a ordem $n - 1$
-\cite{Zill2001v2}. A deflexão da viga é um exemplo direto: as
-Equações~(\ref{eq:viga-q}) a (\ref{eq:viga-theta}) já definem as variáveis $y$,
+\cite{Zill2001v2}. A deflexão da viga é um exemplo direto e as
+Equações~(\ref{eq:viga-q}) a (\ref{eq:viga-theta}) definem as variáveis $y$,
 $\phi = y'$, $M/EI = y''$ e $V/EI = y'''$ e, para $EI$ constante,
 
 \begin{equation}
@@ -2197,9 +2202,9 @@ homogêneos. O sistema é homogêneo quando $\mathbf{F} = \mathbf{0}$:
 
 O PVI consiste em resolver a Equação~(\ref{eq:sistema-nh}) sujeita a
 $\mathbf{X}(x_0) = \mathbf{X}_0$; se os elementos de $\mathbf{A}(x)$ e $\mathbf{F}(x)$
-são contínuos em um intervalo $I$ que contém $x_0$, existe uma única solução do PVI em
-$I$. A Tabela~\ref{tab:existencia-unicidade} reúne os três
-resultados de existência e unicidade apresentados nesta seção. Todos se referem a
+são contínuos em um intervalo $\delta$ que contém $x_0$, existe uma única solução do PVI em
+$\delta$. A Tabela~\ref{tab:existencia-unicidade} reúne as três
+condições de existência e unicidade apresentados nesta seção. Todos se referem a
 problemas de valor inicial: para um PVC, como o do enrijecedor, eles não garantem, por
 si sós, a existência ou a unicidade da solução.
  
@@ -2226,16 +2231,16 @@ si sós, a existência ou a unicidade da solução.
       \midrule
       \raggedright \textbf{Linear (ordem $n$)}\par\smallskip
         Equações~(\ref{eq:edo-linear-n}) e (\ref{eq:pvi-n})
-        & \raggedright Coeficientes $a_i(x)$ e termo $g(x)$ contínuos em $I$,
+        & \raggedright Coeficientes $a_i(x)$ e termo $g(x)$ contínuos em $\delta$,
           com $a_n(x)\neq0$ em todo o intervalo.
-        & \raggedright Solução única em todo o intervalo $I$.
+        & \raggedright Solução única em todo o intervalo $\delta$.
           \tabularnewline[1.2em]
       \midrule
       \raggedright \textbf{Sistema linear}\par\smallskip
         Equação~(\ref{eq:sistema-nh})
         & \raggedright Elementos de $\mathbf A(x)$ e $\mathbf F(x)$
-          contínuos em um intervalo $I$ que contém $x_0$.
-        & \raggedright Solução única em todo o intervalo $I$.
+          contínuos em um intervalo $\delta$ que contém $x_0$.
+        & \raggedright Solução única em todo o intervalo $\delta$.
           \tabularnewline[0.6em]
       \bottomrule
     \end{tabular}
@@ -2244,13 +2249,13 @@ si sós, a existência ou a unicidade da solução.
   \smallskip
   \fonte{Adaptado de \citeonline{Zill2001v2}.}
   \nota{Todos os casos são problemas de valor inicial. A primeira garantia
-    é local; as duas seguintes abrangem o intervalo $I$ das hipóteses.}
+    é local; as duas seguintes abrangem o intervalo $\delta$ das hipóteses.}
 \end{table}
  
 Para o sistema homogêneo, vale o princípio da superposição: toda combinação linear de
 vetores solução é também solução. Um conjunto de $n$ vetores
 solução linearmente independentes é denominado conjunto fundamental, e sempre existe um
-em um intervalo em que $\mathbf{A}(x)$ é contínua; a solução geral é a combinação linear
+em um intervalo em que $\mathbf{A}(x)$ é contínua. A solução geral é a combinação linear
 $\mathbf{X}_c = c_1\mathbf{X}_1 + c_2\mathbf{X}_2 + \cdots + c_n\mathbf{X}_n$, em que os
 $c_i$ são constantes arbitrárias. A solução geral do sistema
 não homogêneo é $\mathbf{X} = \mathbf{X}_c + \mathbf{X}_p$, sendo $\mathbf{X}_p$ qualquer
