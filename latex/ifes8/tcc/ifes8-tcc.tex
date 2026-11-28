@@ -1,4 +1,4 @@
-%%%
+﻿%%%
 % Compile com latexmk -xelatex -synctex=1 ifes8-tcc.tex para usar Arial.
 \documentclass[arial,centeredequations,english,brazilian,oneside,section=TITLE]{ifes8}
 
@@ -820,15 +820,15 @@ cortante $V(x)$ e o momento fletor $M(x)$ relacionam-se com $q(x)$ por:
 
 \begin{equation}
   \label{eq:q-V-M}
-  q(x) = \frac{\mathrm{d}V}{\mathrm{d}x} = \frac{\mathrm{d}^2 M}{\mathrm{d}x^2}.
+  q(x) = \frac{dV}{dx} = \frac{d^2 M}{dx^2}
 \end{equation}
 
 Integrando-se o carregamento distribuído uma vez, obtém-se a força cortante e, uma
 segunda vez, o momento fletor:
 
 \begin{align}
-  V(x) &= \int q(x)\,\mathrm{d}x + c_V, \label{eq:V-integral}\\
-  M(x) &= \int V(x)\,\mathrm{d}x + c_M, \label{eq:M-integral}
+  V(x) &= \int q(x)\,dx + c_V, \label{eq:V-integral}\\
+  M(x) &= \int V(x)\,dx + c_M, \label{eq:M-integral}
 \end{align}
 
 em que $c_V$ e $c_M$ são constantes de integração, determinadas pelas condições de
@@ -1043,7 +1043,7 @@ relação à linha neutra, da porção da seção situada além de $y_1$:
 
 \begin{equation}
   \label{eq:Q}
-  Q = \int_{y_1}^{c} y\,\mathrm{d}A.
+  Q = \int_{y_1}^{c} y\,dA
 \end{equation}
 
 Como $Q$ se anula na fibra externa e é máximo na linha neutra, a tensão de
@@ -1105,7 +1105,7 @@ elástica relaciona o momento à deflexão por \cite{Norton2013}:
 
 \begin{equation}
   \label{eq:viga-EI}
-  \frac{\mathrm{d}^2 y}{\mathrm{d}x^2} = \frac{M(x)}{E I},
+  \frac{d^2 y}{dx^2} = \frac{M(x)}{E I},
 \end{equation}
 
 em que $y(x)$ é a deflexão, $E$ é o módulo de elasticidade do material e $I$ é o
@@ -1118,10 +1118,10 @@ Para $EI$ constante, derivando-se a Equação~(\ref{eq:viga-EI}) duas vezes e
 integrando-se duas vezes, obtém-se o conjunto:
 
 \begin{align}
-  \frac{q}{E I} &= \frac{\mathrm{d}^4 y}{\mathrm{d}x^4}, \label{eq:viga-q}\\
-  \frac{V}{E I} &= \frac{\mathrm{d}^3 y}{\mathrm{d}x^3}, \label{eq:viga-V}\\
-  \frac{M}{E I} &= \frac{\mathrm{d}^2 y}{\mathrm{d}x^2}, \label{eq:viga-M}\\
-  \phi        &= \frac{\mathrm{d}y}{\mathrm{d}x}, \label{eq:viga-theta}\\
+  \frac{q}{E I} &= \frac{d^4 y}{dx^4}, \label{eq:viga-q}\\
+  \frac{V}{E I} &= \frac{d^3 y}{dx^3}, \label{eq:viga-V}\\
+  \frac{M}{E I} &= \frac{d^2 y}{dx^2}, \label{eq:viga-M}\\
+  \phi        &= \frac{dy}{dx}, \label{eq:viga-theta}\\
   y             &= f(x), \label{eq:viga-y}
 \end{align}
 
@@ -1273,7 +1273,7 @@ Denotando por $\mathcal{E}[\,\cdot\,]$ a deformação resultante de um históric
   \mathcal{E}\left[C\,\sigma(t)\right] &= C\,\mathcal{E}\left[\sigma(t)\right],
     \label{eq:ve-superposicao}\\
   \mathcal{E}\left[\sigma_1(t) + \sigma_2(t - t_1)\right]
-  &= \mathcal{E}\left[\sigma_1(t)\right] + \mathcal{E}\left[\sigma_2(t - t_1)\right].
+  &= \mathcal{E}\left[\sigma_1(t)\right] + \mathcal{E}\left[\sigma_2(t - t_1)\right]
 \end{align}
 
 \subsection{Modelos Mecânicos}
@@ -1298,7 +1298,7 @@ conforme ilustrado na Figura~\ref{fig:modelo-maxwell}. Sua equação constitutiv
 
 \begin{equation}
   \label{eq:ve-maxwell}
-  \dot{\varepsilon} = \frac{\dot{\sigma}}{E} + \frac{\sigma}{\mu}.
+  \dot{\varepsilon} = \frac{\dot{\sigma}}{E} + \frac{\sigma}{\mu}
 \end{equation}
 
 Nela, $\dot{\varepsilon}$ e $\dot{\sigma}$ representam, respectivamente, a taxa de deformação
@@ -1335,7 +1335,7 @@ exponencialmente. A tensão, o tempo de relaxação e a função de relaxação,
 \begin{align}
   \sigma(t) &= \sigma_0\,e^{-t/\tau_R},\\
   \tau_R &= \frac{\mu}{E},\\
-  G(t) &= E\,e^{-t/\tau_R}.
+  G(t) &= E\,e^{-t/\tau_R}
 \end{align}
 
 Em um ensaio de fluência, com $\dot{\sigma} = 0$, obtêm-se, respectivamente, a deformação e a função de
@@ -1343,7 +1343,7 @@ fluência:
 
 \begin{align}
   \varepsilon(t) &= \sigma_0\left(\frac{1}{E} + \frac{t}{\mu}\right),\\
-  J(t) &= \frac{1 + t/\tau_R}{E}.
+  J(t) &= \frac{1 + t/\tau_R}{E}
 \end{align}
 
 A deformação cresce
@@ -1356,7 +1356,7 @@ conforme ilustrado na Figura~\ref{fig:modelo-kelvin-voigt}. Sua equação consti
 
 \begin{equation}
   \label{eq:ve-kelvin}
-  \sigma = E\,\varepsilon + \mu\,\dot{\varepsilon}.
+  \sigma = E\,\varepsilon + \mu\,\dot{\varepsilon}
 \end{equation}
 
 % 27/11/2026 - Esquema autoral do arranjo em paralelo do modelo de Kelvin-Voigt.
@@ -1385,13 +1385,20 @@ conforme ilustrado na Figura~\ref{fig:modelo-kelvin-voigt}. Sua equação consti
   \fonte{Autoria própria.}
 \end{figure}
 
-Sob tensão constante $\sigma_0$, a integração da Equação~(\ref{eq:ve-kelvin}) fornece
-$\varepsilon(t) = \left(\sigma_0/E\right)\left(1 - e^{-t/\tau_C}\right)$, em que
-$\tau_C = \mu/E$ é o tempo de retardo, de modo que
-$J(t) = \left(1 - e^{-t/\tau_C}\right)/E$. Sob deformação
-constante, porém, a equação se reduz a $\sigma = E\,\varepsilon$, isto é, a tensão
-permanece constante e o material responde como um sólido elástico, o que torna o modelo
-inadequado para descrever a redução gradual da tensão observada nos ensaios de relaxação.
+Em um ensaio de fluência, com tensão constante $\sigma_0$, a integração da
+Equação~(\ref{eq:ve-kelvin}) fornece a deformação, o tempo de retardo e a função de
+fluência, respectivamente:
+
+\begin{align}
+  \varepsilon(t) &= \frac{\sigma_0}{E}\left(1 - e^{-t/\tau_C}\right),\\
+  \tau_C &= \frac{\mu}{E},\\
+  J(t) &= \frac{1 - e^{-t/\tau_C}}{E}
+\end{align}
+
+Sob deformação constante, porém, a equação se reduz à lei de Hooke $\sigma = E\,\varepsilon$,
+isto é, a tensão permanece constante e o material responde como um sólido elástico,
+o que torna o modelo inadequado para descrever a redução gradual da tensão observada nos
+ensaios de relaxação.
 
 O modelo do sólido linear padrão é formado por um elemento de Maxwell, com mola $E_m$ e
 amortecedor $\mu$, associado em paralelo a uma mola $E_a$ (Figura~
@@ -1432,12 +1439,27 @@ amortecedor $\mu$, associado em paralelo a uma mola $E_a$ (Figura~
   \fonte{Autoria própria.}
 \end{figure}
 
-e sua resposta de relaxação é $G(t) = E_a + E_m\,e^{-t/\tau_R}$, com
-$\tau_R = \mu/E_m$. Para fluência, a função
-$J(t)$ parte de $J(0) = 1/(E_a + E_m)$ e tende a $J(\infty) = 1/E_a$ com tempo de retardo
-$\tau_C = \mu\,(E_a + E_m)/(E_a E_m)$. Diferentemente dos dois modelos anteriores,
-essa associação combina relaxação até uma tensão não nula e fluência limitada.
-A Tabela~\ref{tab:modelos-mecanicos} reúne as
+Em um ensaio de relaxação, com $\dot{\varepsilon}=0$, a tensão decai até um valor não nulo.
+A função $G(t)$ representa o módulo longitudinal de relaxação do material. A função de
+relaxação e o tempo de relaxação são dados por
+
+\begin{align}
+  G(t) &= E_a + E_m\,e^{-t/\tau_R},\\
+  \tau_R &= \frac{\mu}{E_m}
+\end{align}
+
+Em um ensaio de fluência, com $\dot{\sigma}=0$, a deformação cresce até um valor limitado.
+A função de fluência, seus limites e o tempo de retardo são dados por
+
+\begin{align}
+  J(t) &= J_{\infty} - (J_{\infty}-J_0)e^{-t/\tau_C},\\
+  J(0) &= J_0 = \frac{1}{E_a+E_m},\\
+  J(\infty) &= J_{\infty} = \frac{1}{E_a},\\
+  \tau_C &= \frac{\mu(E_a+E_m)}{E_aE_m}
+\end{align}
+
+Diferentemente dos dois modelos anteriores, essa associação combina relaxação até uma
+tensão não nula e fluência limitada. A Tabela~\ref{tab:modelos-mecanicos} reúne as
 equações dos três modelos. A relaxação do sólido linear padrão, com um único termo
 exponencial somado a um valor de longo prazo, é o caso mais simples da série de Prony
 apresentada na Subseção~\ref{subsec:serie-prony}.
@@ -1461,7 +1483,7 @@ apresentada na Subseção~\ref{subsec:serie-prony}.
             &=\frac{\dot{\sigma}}{E}+\frac{\sigma}{\mu},
               \qquad \tau_R=\frac{\mu}{E},\\[1ex]
           G(t)&=E\,e^{-t/\tau_R},\\[1ex]
-          J(t)&=\frac{1}{E}\left(1+\frac{t}{\tau_R}\right).
+          J(t)&=\frac{1}{E}\left(1+\frac{t}{\tau_R}\right)
         \end{aligned}\) \\[1.5ex]
       \midrule
       \raggedright \textbf{Kelvin-Voigt}
@@ -1470,7 +1492,7 @@ apresentada na Subseção~\ref{subsec:serie-prony}.
             \qquad \tau_C=\frac{\mu}{E},\\[1ex]
           \text{Relaxação: }&\sigma=E\,\varepsilon
             \text{ para }t>0\text{, sem decaimento gradual},\\[1ex]
-          J(t)&=\frac{1}{E}\left(1-e^{-t/\tau_C}\right).
+          J(t)&=\frac{1}{E}\left(1-e^{-t/\tau_C}\right)
         \end{aligned}\) \\[1.5ex]
       \midrule
       \raggedright \textbf{Sólido linear padrão}
@@ -1481,7 +1503,7 @@ apresentada na Subseção~\ref{subsec:serie-prony}.
           G(t)&=E_a+E_m\,e^{-t/\tau_R},\\[1ex]
           J(t)&=J_{\infty}-(J_{\infty}-J_0)e^{-t/\tau_C},\\[1ex]
           \tau_R&=\frac{\mu}{E_m},\qquad
-            \tau_C=\frac{\mu(E_a+E_m)}{E_a E_m}.
+            \tau_C=\frac{\mu(E_a+E_m)}{E_a E_m}
         \end{aligned}\) \\[1ex]
       \bottomrule
     \end{tabular}
@@ -1565,10 +1587,10 @@ transforma em uma integral e obtém-se, para uma história de deformação $\var
 
 \begin{align}
   \sigma(t) &= \varepsilon(0)\,G(t)
-  + \int_0^t G(t - \tau)\,\frac{\partial \varepsilon(\tau)}{\partial \tau}\,\mathrm{d}\tau
+  + \int_0^t G(t - \tau)\,\frac{\partial \varepsilon(\tau)}{\partial \tau}\,d\tau
   \nonumber\\
   &= G(0)\,\varepsilon(t)
-  + \int_0^t \frac{\partial G(t - \tau)}{\partial (t - \tau)}\,\varepsilon(\tau)\,\mathrm{d}\tau,
+  + \int_0^t \frac{\partial G(t - \tau)}{\partial (t - \tau)}\,\varepsilon(\tau)\,d\tau,
   \label{eq:ve-relaxacao-integral}
 \end{align}
 
@@ -1581,7 +1603,7 @@ deformação em função da função de fluência:
 \begin{equation}
   \label{eq:ve-fluencia-integral}
   \varepsilon(t) = \sigma(0)\,J(t)
-  + \int_0^t J(t - \tau)\,\frac{\partial \sigma(\tau)}{\partial \tau}\,\mathrm{d}\tau.
+  + \int_0^t J(t - \tau)\,\frac{\partial \sigma(\tau)}{\partial \tau}\,d\tau
 \end{equation}
 
 O ensaio costuma fornecer apenas uma das duas funções, de relaxação ou de fluência, e, se
@@ -1590,7 +1612,7 @@ tensão degrau na equação de relaxação, obtém-se a relação
 
 \begin{equation}
   \label{eq:ve-relacao-G-J}
-  1 = J(0)\,G(t) + \int_0^t G(t - \tau)\,\frac{\partial J(\tau)}{\partial \tau}\,\mathrm{d}\tau,
+  1 = J(0)\,G(t) + \int_0^t G(t - \tau)\,\frac{\partial J(\tau)}{\partial \tau}\,d\tau,
 \end{equation}
 
 que pode ser resolvida numericamente para a função desconhecida, e da qual decorrem
@@ -1641,29 +1663,34 @@ e considerando $t \to \infty$, de modo que a parcela transitória desapareça, o
   \nonumber\\
   &= \varepsilon_0\,G_{\infty}
   + \Delta\varepsilon\left[G'(\omega)^2 + G''(\omega)^2\right]^{1/2}
-  \sin\left(\omega t + \delta(\omega)\right),
+  \sin\left(\omega t + \delta(\omega)\right)
   \label{eq:ve-tensao-harmonica}
 \end{align}
 
-com $\tan\delta(\omega) = G''(\omega)/G'(\omega)$. Os módulos $G'(\omega)$ e $G''(\omega)$ são
-definidos, nesse regime, por
+%Informação sobre a tangente, que não apresenta-se como relevante para o texto.
+%com $\tan\delta(\omega) = G''(\omega)/G'(\omega)$. 
+Os módulos $G'(\omega)$ e $G''(\omega)$ são definidos, nesse regime, por
 
 \begin{align}
   G'(\omega) &= G(0) + \int_0^{\infty} \cos(\omega\tau)\,
-  \frac{\partial \Delta G(\tau)}{\partial \tau}\,\mathrm{d}\tau,
+  \frac{\partial \Delta G(\tau)}{\partial \tau}\,d\tau,
   \label{eq:ve-G-linhas}\\
   G''(\omega) &= -\int_0^{\infty} \sin(\omega\tau)\,
-  \frac{\partial \Delta G(\tau)}{\partial \tau}\,\mathrm{d}\tau,
+  \frac{\partial \Delta G(\tau)}{\partial \tau}\,d\tau,
 \end{align}
 
 e são denominados módulo de armazenamento e módulo de perda, respectivamente. Para a série
 de Prony, essas integrais conduzem às expressões das Equações~(\ref{eq:modulo-armazenamento})
 e (\ref{eq:modulo-perda}). A resposta de tensão a uma deformação senoidal oscila na mesma
 frequência $\omega$, com uma diferença de fase $\delta(\omega)$ em relação à deformação.
-Para um histórico cossenoidal,
-$\varepsilon(t) = \varepsilon_0 + \Delta\varepsilon\cos\omega t$, tem-se
-$\sigma(t) = \varepsilon_0\,G_{\infty} + \Delta\varepsilon\left[G'(\omega)\cos\omega t
-- G''(\omega)\sin\omega t\right]$.
+Para um histórico cossenoidal, deformação e tensão são dadas por
+
+\begin{align}
+  \varepsilon(t) &= \varepsilon_0 + \Delta\varepsilon\cos\omega t,\\
+  \sigma(t) &= \varepsilon_0\,G_{\infty}
+    + \Delta\varepsilon\left[G'(\omega)\cos\omega t
+    - G''(\omega)\sin\omega t\right]
+\end{align}
 
 O módulo de armazenamento está associado à parcela da resposta em fase com a deformação,
 isto é, ao armazenamento e à recuperação de energia elástica, e o módulo de perda, à
@@ -1672,7 +1699,7 @@ de volume durante um ciclo de deformação é
 
 \begin{equation}
   \label{eq:ve-trabalho-ciclo}
-  W_T = \int_0^{2\pi/\omega} \sigma(t)\,\dot{\varepsilon}(t)\,\mathrm{d}t
+  W_T = \int_0^{2\pi/\omega} \sigma(t)\,\dot{\varepsilon}(t)\,dt
   = \pi\,(\Delta\varepsilon)^2\,G''(\omega),
 \end{equation}
 
@@ -1705,7 +1732,7 @@ Assim, admitir uma deformação de até 15\% não demonstra que o poliuretano se
 até esse valor. Da mesma forma, extrair apenas a parcela linear de um ajuste não linear
 é uma aproximação do modelo, e não uma comprovação experimental de linearidade.
 A utilização dessa parcela no presente trabalho e as limitações correspondentes são
-delimitadas na Subseção~\ref{sec:parametros-material-linear}.
+apresentadas na Subseção~\ref{sec:parametros-material-linear}.
 
 % 17/11/2026 - Ilustracao conceitual, sem atribuir um limite numerico ao poliuretano.
 A Figura~\ref{fig:linearidade-material} ilustra essa distinção por duas formas de
@@ -1789,10 +1816,22 @@ $G_k(t)$ para cada potência $\varepsilon^k$:
 
 \begin{equation}
   \label{eq:ve-psm}
-  \sigma(t) = \sum_{k=1}^{4} G_k(t)\,\varepsilon(0)^k
-  + \int_0^t \Big[G_1(t-\tau) + 2G_2(t-\tau)\,\varepsilon(\tau)
-  + 3G_3(t-\tau)\,\varepsilon(\tau)^2 + 4G_4(t-\tau)\,\varepsilon(\tau)^3\Big]
-  \frac{\partial \varepsilon(\tau)}{\partial \tau}\,\mathrm{d}\tau.
+  \begin{aligned}
+    \sigma(t)
+    &= \sum_{k=1}^{4} G_k(t)\,\varepsilon(0)^k
+    + \int_0^t
+    \left[
+      G_1(t-\tau)
+      + 2G_2(t-\tau)\,\varepsilon(\tau)
+      + 3G_3(t-\tau)\,\varepsilon(\tau)^2
+    \right.
+    \\
+    &\qquad
+    \left.
+      {}+ 4G_4(t-\tau)\,\varepsilon(\tau)^3
+    \right]
+    \frac{\partial \varepsilon(\tau)}{\partial \tau}\,d\tau
+  \end{aligned}
 \end{equation}
 
 Quando $G_2 = G_3 = G_4 = 0$, a Equação~(\ref{eq:ve-psm}) se reduz à primeira forma da
@@ -1816,17 +1855,18 @@ o poliuretano do enrijecedor, essa rigidez deixa de ser constante e passa a depe
 tempo ou da frequência. Considera-se, como hipótese simplificadora, que a resposta
 viscoelástica é simétrica em tração e compressão; nesse caso, o eixo neutro passa pelo
 centroide da área da seção para qualquer instante, premissa
-adotada na Seção~\ref{sec:premissas-adotadas}. Sendo $\eta$ a distância ao eixo
+adotada na Seção~\ref{sec:premissas-adotadas}. Seja $\eta$ a distância ao eixo
 neutro, a deformação é proporcional à curvatura, $\varepsilon(\eta, s, t) = \eta\,\kappa(s,t)$,
 e o equilíbrio de momentos na seção, somando-se as contribuições do duto flexível
 (índice $PIPE$) e do enrijecedor (índice $BS$), é
 
 \begin{equation}
   \label{eq:ve-M-tensoes}
-  M(s,t) = \int_{A_{PIPE}} \sigma_{PIPE}\,\eta\,\mathrm{d}A
-  + \int_{A_{BS}} \sigma_{BS}\,\eta\,\mathrm{d}A.
+  M(s,t) = \int_{A_{PIPE}} \sigma_{PIPE}\,\eta\,dA
+  + \int_{A_{BS}} \sigma_{BS}\,\eta\,dA
 \end{equation}
 
+Nessa expressão, $s$ representa a posição ao longo do eixo da linha e $t$, o tempo.
 Adotando-se para o enrijecedor a equação constitutiva integral
 (\ref{eq:ve-relaxacao-integral}) e rigidez à flexão $(EI)_{\mathrm{linha}}$ constante ao longo do
 comprimento para o duto, obtém-se a relação entre momento fletor e curvatura
@@ -1835,11 +1875,11 @@ comprimento para o duto, obtém-se a relação entre momento fletor e curvatura
 \begin{equation}
   \label{eq:ve-M-k}
   M(s,t) = \left[(EI)_{\mathrm{linha}} + I_e(s)\,G(0)\right]\kappa(s,t)
-  + I_e(s)\int_0^t \frac{\partial G(t - \tau)}{\partial (t - \tau)}\,\kappa(s,\tau)\,\mathrm{d}\tau,
+  + I_e(s)\int_0^t \frac{\partial G(t - \tau)}{\partial (t - \tau)}\,\kappa(s,\tau)\,d\tau,
 \end{equation}
 
-em que $I_e(s) = \int_{A_{BS}} \eta^2\,\mathrm{d}A$ é o segundo momento de área do
-enrijecedor e $s$ é a coordenada ao longo do eixo. Em $t = 0$ a integral se anula e a
+em que $I_e(s) = \int_{A_{BS}} \eta^2\,dA$ é o segundo momento de área do
+enrijecedor. Em $t = 0$ a integral se anula e a
 relação é a do caso linear elástico, com $G(0)$ no papel do módulo de elasticidade do
 enrijecedor. Para uma curvatura imposta e mantida constante, a integral
 resulta em $\left[G(t) - G(0)\right]k$, e a Equação~(\ref{eq:ve-M-k}) se reduz a
@@ -1866,12 +1906,23 @@ formulação harmônica é desenvolvida a seguir.
 
 % 28/11/2026 - Interpretacao fisica ligada ao sistema harmonico no referencial.
 No regime harmônico, a curvatura é escrita como uma soma de componentes constantes e
-senoidais e cossenoidais de frequências $\omega$, $2\omega$ e $3\omega$, conforme a
-expansão em perturbação da Subseção~\ref{subsec:expansao-perturbativa}. Para uma componente de
-frequência $n\omega$, com curvatura $\kappa(s,t) = \kappa_{\mathrm{sen}}\sin n\omega t + \kappa_{\mathrm{cos}}\cos n\omega t$, a
-aplicação das respostas às histórias senoidal e cossenoidal da
-Subseção~\ref{sub:regime-harmonico} ao material do enrijecedor fornece as componentes do
-momento
+senoidais e cossenoidais nas frequências $\omega$, $2\omega$ e $3\omega$, conforme a
+expansão em perturbação da Subseção~\ref{subsec:expansao-perturbativa}. Para representar
+uma dessas componentes de forma compacta, considera-se $n$ igual a $1$, $2$ ou $3$ e uma
+frequência $n\omega$. A curvatura nessa frequência pode ser decomposta em suas parcelas
+senoidal e cossenoidal:
+
+\begin{equation}
+  \kappa(s,t)
+  = \kappa_{\mathrm{sen}}\sin(n\omega t)
+  + \kappa_{\mathrm{cos}}\cos(n\omega t),
+\end{equation}
+
+em que $\kappa_{\mathrm{sen}}$ e $\kappa_{\mathrm{cos}}$ são as amplitudes das componentes
+da curvatura na posição $s$. A aplicação das respostas às histórias senoidal e cossenoidal,
+apresentadas na Subseção~\ref{sub:regime-harmonico}, ao material do enrijecedor relaciona
+essas duas amplitudes às componentes correspondentes do momento fletor por meio da matriz
+harmônica
 
 \begin{equation}
   \label{eq:ve-rigidez-bloco}
@@ -1884,12 +1935,25 @@ momento
   \begin{bmatrix} \kappa_{\mathrm{sen}} \\ \kappa_{\mathrm{cos}} \end{bmatrix},
 \end{equation}
 
-em que os termos fora da diagonal representam a defasagem entre momento e curvatura
-\cite{Caire2011}. O
-coeficiente $C_1 = (EI)_{\mathrm{linha}} + G'(n\omega)\,I_e(s)$ é a rigidez em fase com a
-curvatura, e o coeficiente $C_2 = G''(n\omega)\,I_e(s)$ é a rigidez defasada, associada à
-dissipação. Os dois são, respectivamente, a parte real e a parte imaginária de uma rigidez
-à flexão complexa,
+O vetor à direita contém as amplitudes senoidal e cossenoidal da curvatura, enquanto o
+vetor à esquerda contém as componentes correspondentes do momento fletor. Nesse vetor,
+$M_{\mathrm{sen}}$ é a amplitude da parcela do momento fletor que varia com
+$\sin(n\omega t)$, e $M_{\mathrm{cos}}$ é a amplitude da parcela que varia com
+$\cos(n\omega t)$, de modo que
+$M(s,t)=M_{\mathrm{sen}}\sin(n\omega t)+M_{\mathrm{cos}}\cos(n\omega t)$. A matriz
+harmônica realiza a conversão entre essas amplitudes em cada posição $s$ e para cada
+frequência $n\omega$. O coeficiente $C_1 = (EI)_{\mathrm{linha}} + G'(n\omega)\,I_e(s)$
+atua sobre componentes com a mesma forma temporal e representa a rigidez em fase com a
+curvatura. O coeficiente $C_2 = G''(n\omega)\,I_e(s)$ representa a rigidez associada à
+parcela defasada e à dissipação. Assim, uma curvatura que possui apenas uma componente
+senoidal pode gerar, no material viscoelástico, componentes de momento senoidal e
+cossenoidal.
+
+Os termos fora da diagonal expressam essa troca entre seno e cosseno e, portanto, a
+defasagem entre momento e curvatura \cite{Caire2011}. O sinal negativo no primeiro
+termo fora da diagonal decorre da convenção adotada para representar a resposta
+harmônica. Juntos, $C_1$ e $C_2$ correspondem à parte real e à parte imaginária de uma
+rigidez à flexão complexa,
 
 \begin{equation}
   \label{eq:ve-rigidez-complexa}
@@ -1982,7 +2046,7 @@ condição especificada em um ponto $x_0$,
 
 \begin{equation}
   \label{eq:pvi-1}
-  \frac{\mathrm{d}y}{\mathrm{d}x} = f(x, y), \qquad y(x_0) = y_0,
+  \frac{dy}{dx} = f(x, y), \qquad y(x_0) = y_0,
 \end{equation}
 
 é denominado problema de valor inicial (PVI). A questão
@@ -2048,7 +2112,7 @@ ordem \cite{Zill2001v2}, que, dividida pelo coeficiente $a_1(x)$, assume a forma
 
 \begin{equation}
   \label{eq:linear-1}
-  \frac{\mathrm{d}y}{\mathrm{d}x} + P(x)\,y = f(x),
+  \frac{dy}{dx} + P(x)\,y = f(x),
 \end{equation}
 
 cuja solução é procurada em um intervalo $I$ no qual $P(x)$ e $f(x)$ são contínuas.
@@ -2056,7 +2120,7 @@ Equações desse tipo admitem sempre um fator de integração,
 
 \begin{equation}
   \label{eq:fator-integracao}
-  \mu(x) = e^{\int P(x)\,\mathrm{d}x},
+  \mu(x) = e^{\int P(x)\,dx},
 \end{equation}
 
 que, ao multiplicar a Equação~(\ref{eq:linear-1}), transforma o primeiro membro na
@@ -2064,8 +2128,8 @@ derivada do produto $\mu(x)\,y$. Integrando-se ambos os membros, obtém-se
 
 \begin{equation}
   \label{eq:solucao-linear-1}
-  y(x) = e^{-\int P(x)\,\mathrm{d}x} \int e^{\int P(x)\,\mathrm{d}x}\, f(x)\,\mathrm{d}x
-  \;+\; c\,e^{-\int P(x)\,\mathrm{d}x},
+  y(x) = e^{-\int P(x)\,dx} \int e^{\int P(x)\,dx}\, f(x)\,dx
+  \;+\; c\,e^{-\int P(x)\,dx},
 \end{equation}
 
 em que $c$ é uma constante arbitrária. Como $P(x)$ e $f(x)$ são contínuas, essa família
@@ -2097,7 +2161,7 @@ $\phi = y'$, $M/EI = y''$ e $V/EI = y'''$ e, para $EI$ constante,
 
 \begin{equation}
   \label{eq:viga-sistema}
-  \frac{\mathrm{d}}{\mathrm{d}x}
+  \frac{d}{dx}
   \begin{bmatrix} y \\ \phi \\ M/EI \\ V/EI \end{bmatrix}
   =
   \begin{bmatrix}
@@ -2108,7 +2172,7 @@ $\phi = y'$, $M/EI = y''$ e $V/EI = y'''$ e, para $EI$ constante,
   \end{bmatrix}
   \begin{bmatrix} y \\ \phi \\ M/EI \\ V/EI \end{bmatrix}
   +
-  \begin{bmatrix} 0 \\ 0 \\ 0 \\ q/EI \end{bmatrix}.
+  \begin{bmatrix} 0 \\ 0 \\ 0 \\ q/EI \end{bmatrix}
 \end{equation}
 
 Essa redução é o que permite aplicar a problemas de ordem superior os algoritmos
@@ -2119,7 +2183,7 @@ forma matricial, aqui adaptada à variável independente $x$:
 
 \begin{equation}
   \label{eq:sistema-nh}
-  \frac{\mathrm{d}\mathbf{X}}{\mathrm{d}x} = \mathbf{A}(x)\,\mathbf{X} + \mathbf{F}(x),
+  \frac{d\mathbf{X}}{dx} = \mathbf{A}(x)\,\mathbf{X} + \mathbf{F}(x),
 \end{equation}
 
 em que $\mathbf{X}$ é a matriz coluna das funções incógnitas, $\mathbf{A}(x)$ é a matriz
@@ -2128,7 +2192,7 @@ homogêneos. O sistema é homogêneo quando $\mathbf{F} = \mathbf{0}$:
 
 \begin{equation}
   \label{eq:sistema-h}
-  \frac{\mathrm{d}\mathbf{X}}{\mathrm{d}x} = \mathbf{A}(x)\,\mathbf{X}.
+  \frac{d\mathbf{X}}{dx} = \mathbf{A}(x)\,\mathbf{X}
 \end{equation}
 
 O PVI consiste em resolver a Equação~(\ref{eq:sistema-nh}) sujeita a
@@ -2197,19 +2261,19 @@ fundamental $\boldsymbol{\Phi}(x)$, que satisfaz
 
 \begin{equation}
   \label{eq:matriz-fundamental}
-  \frac{\mathrm{d}\boldsymbol{\Phi}}{\mathrm{d}x} = \mathbf{A}(x)\,\boldsymbol{\Phi},
+  \frac{d\boldsymbol{\Phi}}{dx} = \mathbf{A}(x)\,\boldsymbol{\Phi},
   \qquad \mathbf{X}_c = \boldsymbol{\Phi}(x)\,\mathbf{C},
 \end{equation}
 
 em que $\mathbf{C}$ é a matriz coluna das constantes. Substituindo-se $\mathbf{C}$ por
 uma matriz coluna de funções $\mathbf{U}(x)$, o método de variação dos parâmetros fornece
 a solução particular $\mathbf{X}_p = \boldsymbol{\Phi}\int \boldsymbol{\Phi}^{-1}
-\mathbf{F}\,\mathrm{d}x$ e, portanto, a solução geral
+\mathbf{F}\,dx$ e, portanto, a solução geral
 
 \begin{equation}
   \label{eq:var-parametros}
   \mathbf{X}(x) = \boldsymbol{\Phi}(x)\,\mathbf{C}
-  + \boldsymbol{\Phi}(x) \int \boldsymbol{\Phi}^{-1}(x)\,\mathbf{F}(x)\,\mathrm{d}x.
+  + \boldsymbol{\Phi}(x) \int \boldsymbol{\Phi}^{-1}(x)\,\mathbf{F}(x)\,dx
 \end{equation}
 
 % 17/11/2026 - Sintese: a forma matricial organiza a solucao, mas nao elimina sua dificuldade.
@@ -2236,9 +2300,9 @@ deformado e o ângulo de inclinação $\phi(s)$ da tangente em relação ao eixo
 relacionam com a curvatura $\kappa(s)$ por
 
 \begin{align}
-  \frac{\mathrm{d}x}{\mathrm{d}s} &= \cos\phi(s), \label{eq:geo-x}\\
-  \frac{\mathrm{d}y}{\mathrm{d}s} &= \sin\phi(s), \label{eq:geo-y}\\
-  \frac{\mathrm{d}\phi}{\mathrm{d}s} &= \kappa(s), \label{eq:geo-phi}
+  \frac{dx}{ds} &= \cos\phi(s), \label{eq:geo-x}\\
+  \frac{dy}{ds} &= \sin\phi(s), \label{eq:geo-y}\\
+  \frac{d\phi}{ds} &= \kappa(s), \label{eq:geo-phi}
 \end{align}
 
 em que, nesta subseção, $x$ e $y$ designam as coordenadas do eixo deformado
@@ -2250,7 +2314,7 @@ subseções anteriores.
   \centering
   \caption{Esquema do sistema linha flexível-enrijecedor sob a força de topo $F$: o eixo
     deformado é descrito pelo comprimento de arco $s$, pelo ângulo de inclinação $\phi(s)$
-    e pela curvatura $\kappa = \mathrm{d}\phi/\mathrm{d}s$.}
+    e pela curvatura $\kappa = d\phi/ds$.}
   \label{fig:esquema-enrijecedor}
   \begin{tikzpicture}[x=1cm,y=1cm,line cap=round,>=stealth]
     % engaste em s = 0
@@ -2284,7 +2348,7 @@ subseções anteriores.
 \end{figure}
  
 Pelo equilíbrio, o momento fletor $M(s)$ e a força cortante $V(s)$ se relacionam por
-$\mathrm{d}M/\mathrm{d}s = V$ e, pela teoria de Euler-Bernoulli
+$dM/ds = V$ e, pela teoria de Euler-Bernoulli
 com material linear elástico, $M = EI(s)\,k$, em que a rigidez à flexão do conjunto é a
 soma das parcelas da linha e do enrijecedor, $EI(s) = EI_{\mathrm{linha}} +
 EI_e(s)$. Para a força de topo atuando na direção da tangente
@@ -2294,8 +2358,8 @@ relação a $s$ conduz a
 
 \begin{equation}
   \label{eq:dk-ds-estatica}
-  \frac{\mathrm{d}\kappa}{\mathrm{d}s}
-  = -\frac{1}{EI(s)}\left[\frac{\mathrm{d}EI(s)}{\mathrm{d}s}\,\kappa(s)
+  \frac{d\kappa}{ds}
+  = -\frac{1}{EI(s)}\left[\frac{dEI(s)}{ds}\,\kappa(s)
   + F\sin\!\big(\phi_L - \phi(s)\big)\right],
 \end{equation}
 
@@ -2303,7 +2367,7 @@ sujeita às condições de contorno
 
 \begin{equation}
   \label{eq:cc-estatica}
-  x(0) = y(0) = \phi(0) = 0, \qquad \phi(L) = \phi_L.
+  x(0) = y(0) = \phi(0) = 0, \qquad \phi(L) = \phi_L
 \end{equation}
 
 As Equações~(\ref{eq:geo-x}) a (\ref{eq:geo-phi}) e (\ref{eq:dk-ds-estatica}) formam um
@@ -2313,10 +2377,10 @@ A não linearidade provém dos termos $\cos\phi$, $\sin\phi$ e
 $\sin(\phi_L - \phi)$, razão pela qual o princípio da superposição e a solução geral
 das subseções anteriores não se aplicam ao sistema completo. A
 Equação~(\ref{eq:dk-ds-estatica}), porém, é linear em $\kappa$ e tem a forma da
-Equação~(\ref{eq:linear-1}), com $P(s) = EI'(s)/EI(s)$. Como $\int P\,\mathrm{d}s =
+Equação~(\ref{eq:linear-1}), com $P(s) = EI'(s)/EI(s)$. Como $\int P\,ds =
 \ln EI(s)$, o fator de integração da Equação~(\ref{eq:fator-integracao}) é o próprio
-$EI(s)$, e a equação equivale a $\mathrm{d}(EI\,k)/\mathrm{d}s = V$, ou seja, a
-$\mathrm{d}M/\mathrm{d}s = V$, relação de equilíbrio da qual se partiu. Como $V$ depende
+$EI(s)$, e a equação equivale a $d(EI\,k)/ds = V$, ou seja, a
+$dM/ds = V$, relação de equilíbrio da qual se partiu. Como $V$ depende
 de $\phi$, que por sua vez depende de $\kappa$ pela Equação~(\ref{eq:geo-phi}), essa
 integração não fornece a solução em forma fechada.
  
@@ -2421,7 +2485,7 @@ Subseção~\ref{sub:regime-harmonico} fornece
   \sum_{m=1}^{N}
   G_m
   \frac{\omega\tau_m}
-  {1+(\omega\tau_m)^2}.
+  {1+(\omega\tau_m)^2}
   \label{eq:modulo-perda}
 \end{equation}
 
@@ -2503,7 +2567,7 @@ não negativas, esse procedimento define
 
 \begin{equation}
   S_{\mathrm{red}}(\boldsymbol\tau)
-    =\min_{\mathbf c\geq\mathbf0}S(\mathbf c,\boldsymbol\tau).
+    =\min_{\mathbf c\geq\mathbf0}S(\mathbf c,\boldsymbol\tau)
   \label{eq:ajuste-separavel-prony}
 \end{equation}
 
@@ -2618,7 +2682,7 @@ temporal para o ângulo, a curvatura, o momento e o cortante,
   \begin{bmatrix}\phi(s,t)\\ \kappa(s,t)\\ M(s,t)\\ V(s,t)\end{bmatrix}
   \approx\sum_{i=0}^{29}
   \begin{bmatrix}\phi_i(s)\\ \kappa_i(s)\\ M_i(s)\\ V_i(s)\end{bmatrix}
-  b_i(t;\epsilon_F,\alpha_\phi).
+  b_i(t;\epsilon_F,\alpha_\phi)
   \label{eq:base-perturbativa-sistema}
 \end{equation}
 
@@ -2672,7 +2736,7 @@ Os coeficientes de rigidez do conjunto são
     \label{eq:rigidez-constante-linear}\\
   C_1(s,n\omega)&=(EI)_{\mathrm{linha}}+G'(n\omega)I_e(s),
     \label{eq:rigidez-armazenamento-linear}\\
-  C_2(s,n\omega)&=G''(n\omega)I_e(s),\qquad n=1,2,3.
+  C_2(s,n\omega)&=G''(n\omega)I_e(s),\qquad n=1,2,3
     \label{eq:rigidez-perda-linear}
 \end{align}
 
@@ -2690,7 +2754,7 @@ $n\omega$, a relação momento-curvatura é
     C_1(s,n\omega)&-C_2(s,n\omega)\\
     C_2(s,n\omega)& C_1(s,n\omega)
   \end{bmatrix}}_{\mathbf H_n(s)}
-  \begin{bmatrix}\kappa_{\mathrm{sen}}\\ \kappa_{\mathrm{cos}}\end{bmatrix}.
+  \begin{bmatrix}\kappa_{\mathrm{sen}}\\ \kappa_{\mathrm{cos}}\end{bmatrix}
   \label{eq:bloco-rigidez-harmonico}
 \end{equation}
 
@@ -2704,7 +2768,7 @@ vetores coluna, indicados por $\boldsymbol M$, $\boldsymbol\kappa$ e
 $\boldsymbol V$, respectivamente, escreve-se
 
 \begin{equation}
-  \boldsymbol M(s)=\mathbf K(s)\boldsymbol\kappa(s).
+  \boldsymbol M(s)=\mathbf K(s)\boldsymbol\kappa(s)
   \label{eq:momento-curvatura-vetorial-linear}
 \end{equation}
 
@@ -2720,7 +2784,7 @@ na implementação,
   \mathbf K_0&=[C_0],\qquad
   \mathbf K_1=\mathbf H_1,\qquad
   \mathbf K_2=\operatorname{diag}(C_0,\mathbf H_2),\qquad
-  \mathbf K_3=\operatorname{diag}(\mathbf H_1,\mathbf H_3).
+  \mathbf K_3=\operatorname{diag}(\mathbf H_1,\mathbf H_3)
     \label{eq:blocos-por-ordem-linear}
 \end{align}
 
@@ -2742,38 +2806,38 @@ de equilíbrio e dos produtos da expansão perturbativa. Assim, há acoplamento
 constitutivo dentro de cada par harmônico e acoplamento geométrico entre
 equações. Se $G''=0$, desaparece o primeiro, mas o segundo pode permanecer.
 
-Aplicando $\mathrm{d}\boldsymbol M/\mathrm{d}s=\boldsymbol V$ à relação
+Aplicando $d\boldsymbol M/ds=\boldsymbol V$ à relação
 vetorial e isolando a derivada da curvatura, obtém-se
 
 \begin{equation}
-  \frac{\mathrm{d}\boldsymbol\kappa}{\mathrm{d}s}
-  =-\mathbf K^{-1}\frac{\mathrm{d}\mathbf K}{\mathrm{d}s}
-    \boldsymbol\kappa+\mathbf K^{-1}\boldsymbol V.
+  \frac{d\boldsymbol\kappa}{ds}
+  =-\mathbf K^{-1}\frac{d\mathbf K}{ds}
+    \boldsymbol\kappa+\mathbf K^{-1}\boldsymbol V
   \label{eq:governo-linear-vetorial}
 \end{equation}
 
 O primeiro termo considera a mudança da rigidez ao longo do conjunto, enquanto o segundo
 introduz o cortante. No trecho sem poliuretano, $I_e=0$ e
-$\mathrm{d}\mathbf K/\mathrm{d}s=0$, restando apenas a rigidez da linha.
+$d\mathbf K/ds=0$, restando apenas a rigidez da linha.
 
 Para uma componente constante, essa equação se reduz a
 
 \begin{equation}
-  \frac{\mathrm{d}\kappa_i}{\mathrm{d}s}
-  =-\frac{1}{C_0}\frac{\mathrm{d}C_0}{\mathrm{d}s}\kappa_i
-    +\frac{V_i}{C_0},\qquad i\in\{0,5,8,11\}.
+  \frac{d\kappa_i}{ds}
+  =-\frac{1}{C_0}\frac{dC_0}{ds}\kappa_i
+    +\frac{V_i}{C_0},\qquad i\in\{0,5,8,11\}
   \label{eq:governo-linear-componente-constante}
 \end{equation}
 
 Para cada par harmônico, utiliza-se o bloco $\mathbf H_n$,
 
 \begin{equation}
-  \frac{\mathrm{d}}{\mathrm{d}s}
+  \frac{d}{ds}
   \begin{bmatrix}\kappa_{\mathrm{sen}}\\ \kappa_{\mathrm{cos}}\end{bmatrix}
-  =-\mathbf H_n^{-1}\frac{\mathrm{d}\mathbf H_n}{\mathrm{d}s}
+  =-\mathbf H_n^{-1}\frac{d\mathbf H_n}{ds}
     \begin{bmatrix}\kappa_{\mathrm{sen}}\\ \kappa_{\mathrm{cos}}\end{bmatrix}
     +\mathbf H_n^{-1}
-    \begin{bmatrix}V_{\mathrm{sen}}\\ V_{\mathrm{cos}}\end{bmatrix}.
+    \begin{bmatrix}V_{\mathrm{sen}}\\ V_{\mathrm{cos}}\end{bmatrix}
   \label{eq:governo-linear-par-harmonico}
 \end{equation}
 
@@ -2783,8 +2847,8 @@ sem repetir separadamente a mesma estrutura para cada ordem.
 A relação geométrica completa o sistema,
 
 \begin{equation}
-  \frac{\mathrm{d}\phi_i(s)}{\mathrm{d}s}=\kappa_i(s),
-  \qquad i=0,\ldots,29.
+  \frac{d\phi_i(s)}{ds}=\kappa_i(s),
+  \qquad i=0,\ldots,29
   \label{eq:governo-linear-coeficientes-angulo}
 \end{equation}
 
@@ -2793,7 +2857,7 @@ O vetor de estado utilizado na integração é
 
 \begin{equation}
   \boldsymbol z(s)=
-    [\kappa_0,\ldots,\kappa_{29},\phi_0,\ldots,\phi_{29}]^{\mathsf T}.
+    [\kappa_0,\ldots,\kappa_{29},\phi_0,\ldots,\phi_{29}]^{\mathsf T}
   \label{eq:estado-sistema-linear}
 \end{equation}
 
@@ -2808,7 +2872,7 @@ de valor médio $\phi_{0L}$, amplitude relativa $\alpha_\phi$ e defasagem
 $\gamma$ em relação à força, a condição terminal é
 
 \begin{equation*}
-  \phi_L(t)=\phi_{0L}\left[1+\alpha_\phi\sin(\omega t+\gamma)\right].
+  \phi_L(t)=\phi_{0L}\left[1+\alpha_\phi\sin(\omega t+\gamma)\right]
 \end{equation*}
 
 As condições de engaste exigem $\phi_i(0)=0$ para todos os coeficientes.
@@ -2820,7 +2884,7 @@ componentes de seno e cosseno fornece a condição angular prescrita,
     \phi_0(L)=\phi_{0L},\\
     \phi_3(L)=\phi_{0L}\cos\gamma,\\
     \phi_4(L)=\phi_{0L}\sin\gamma,\\
-    \phi_i(L)=0,\quad i\in\{1,2,5,\ldots,29\}.
+    \phi_i(L)=0,\quad i\in\{1,2,5,\ldots,29\}
   \end{cases}
   \label{eq:contorno-coeficientes-lineares}
 \end{equation}
@@ -2841,7 +2905,7 @@ $\mathbf y(s)$, as equações de equilíbrio, a geometria e a rigidez definem um
 sistema de primeira ordem,
 
 \begin{equation}
-  \frac{\mathrm{d}\mathbf y}{\mathrm{d}s}=\mathbf f(s,\mathbf y).
+  \frac{d\mathbf y}{ds}=\mathbf f(s,\mathbf y)
   \label{eq:sistema-edo}
 \end{equation}
 
@@ -2904,7 +2968,7 @@ Jacobiana do vetor de resíduos, definida por
 
 \begin{equation}
   J_{ij} =
-  \frac{\partial R_i}{\partial p_j}.
+  \frac{\partial R_i}{\partial p_j}
   \label{eq:jacobiana}
 \end{equation}
 
@@ -2998,7 +3062,7 @@ intermediários são definidos por
                 y_n+\frac{h}{2}k_1\right), \\
   k_3 &= f\left(s_n+\frac{h}{2},
                 y_n+\frac{h}{2}k_2\right), \\
-  k_4 &= f(s_n+h,y_n+hk_3).
+  k_4 &= f(s_n+h,y_n+hk_3)
 \end{align}
 
 Para sistemas de equações diferenciais, o mesmo procedimento é
@@ -3033,7 +3097,7 @@ são ligados por uma reta, cuja expressão no intervalo $[s_j,s_{j+1}]$ é
 \begin{equation}
   f(s)\approx f_j+
     \frac{s-s_j}{s_{j+1}-s_j}(f_{j+1}-f_j),
-  \qquad s_j\leq s\leq s_{j+1}.
+  \qquad s_j\leq s\leq s_{j+1}
   \label{eq:interpolacao-linear}
 \end{equation}
 
@@ -3048,9 +3112,9 @@ a área em cada intervalo é a de um trapézio. Somando as áreas, obtém-se
 a regra dos trapézios composta,
 
 \begin{equation}
-  \int_{s_0}^{s_N}f(s)\,\mathrm{d}s
+  \int_{s_0}^{s_N}f(s)\,ds
     \approx\sum_{j=0}^{N-1}
-      \frac{s_{j+1}-s_j}{2}(f_j+f_{j+1}).
+      \frac{s_{j+1}-s_j}{2}(f_j+f_{j+1})
   \label{eq:trapezios-composta}
 \end{equation}
 
@@ -3100,7 +3164,7 @@ lineares. Esse procedimento consiste em encontrar o valor de uma
 variável $x$ que satisfaça
 
 \begin{equation}
-  f(x)=0.
+  f(x)=0
   \label{eq:equacao-raiz}
 \end{equation}
 
@@ -3130,7 +3194,7 @@ imposto como condição de contorno.
 A solução consiste em encontrar $M_0$ tal que
 
 \begin{equation}
-  F(M_0)=0.
+  F(M_0)=0
   \label{eq:condicao-momento}
 \end{equation}
 
@@ -3139,7 +3203,7 @@ $[M_a,M_b]$ que contenha uma raiz, buscando-se valores para os
 quais a função residual apresente sinais opostos:
 
 \begin{equation}
-  F(M_a)F(M_b)<0.
+  F(M_a)F(M_b)<0
   \label{eq:intervalo-raiz}
 \end{equation}
 
@@ -3152,7 +3216,7 @@ entre os extremos do intervalo:
   M_r =
   M_b -
   \frac{F(M_b)(M_a-M_b)}
-  {F(M_a)-F(M_b)}.
+  {F(M_a)-F(M_b)}
   \label{eq:falsa-posicao}
 \end{equation}
 
@@ -3191,8 +3255,8 @@ de memória da Equação~\eqref{eq:ve-M-k}. Define-se, para cada termo,
 
 \begin{equation}
   q_m(s,t)=\frac{1}{\tau_m}\int_0^t
-    \exp\left(-\frac{t-\tau}{\tau_m}\right)\kappa(s,\tau)\,\mathrm{d}\tau,
-  \qquad q_m(s,0)=0.
+    \exp\left(-\frac{t-\tau}{\tau_m}\right)\kappa(s,\tau)\,d\tau,
+  \qquad q_m(s,0)=0
   \label{eq:definicao-variavel-interna}
 \end{equation}
 
@@ -3204,7 +3268,7 @@ momento-curvatura,
   \frac{\partial q_m}{\partial t}&=\frac{\kappa-q_m}{\tau_m},
     \label{eq:evolucao-variavel-interna}\\
   M(s,t)&=\left[(EI)_{\mathrm{linha}}+I_e(s)G(0)\right]\kappa(s,t)
-    -I_e(s)\sum_{m=1}^{N}G_m q_m(s,t).
+    -I_e(s)\sum_{m=1}^{N}G_m q_m(s,t)
     \label{eq:momento-variaveis-internas}
 \end{align}
 
@@ -3229,7 +3293,7 @@ Para $\Delta t>0$, os pesos são
 \begin{align}
   a_m&=\exp(-\Delta t/\tau_m),\\
   w_{0,m}&=\frac{\tau_m}{\Delta t}(1-a_m)-a_m,\qquad
-  w_{1,m}=1-\frac{\tau_m}{\Delta t}(1-a_m).
+  w_{1,m}=1-\frac{\tau_m}{\Delta t}(1-a_m)
   \label{eq:pesos-memoria-prony}
 \end{align}
 
@@ -3415,7 +3479,7 @@ O menor raio de curvatura admissível para a linha, denominado \emph{Minimum Ben
 
 \begin{equation}
 \label{eq:mbr}
-\kappa_\text{adm} = \frac{1}{\text{MBR}}.
+\kappa_\text{adm} = \frac{1}{\text{MBR}}
 \end{equation}
 
 O critério é atendido quando o maior valor absoluto da curvatura calculada ao longo do
@@ -3730,7 +3794,7 @@ aos coeficientes do material por
 \begin{equation}
   \label{eq:regressao-coeficientes-material}
   \sigma_{mi}\approx\sum_{k=1}^{4}G_{mk}\varepsilon_i^k,
-  \qquad m=0,1,2,3,4.
+  \qquad m=0,1,2,3,4
 \end{equation}
 
 % 17/11/2026 - Diferenca entre a regressao polinomial e a linearidade do material.
@@ -3760,7 +3824,7 @@ a parcela linear, associada a $G_1(t)$,
 \begin{equation}
   \label{eq:relaxacao-material-linear}
   G_1(t)=G_{01}
-  +\sum_{m=1}^{4}G_{m1}\exp\left(-\frac{t}{\tau_m}\right).
+  +\sum_{m=1}^{4}G_{m1}\exp\left(-\frac{t}{\tau_m}\right)
 \end{equation}
 
 Na rotina de solução, $G_{01}$ é utilizado como módulo de longo prazo, $G_{m1}$ como
@@ -3896,7 +3960,7 @@ O diâmetro externo do perfil é escrito como
     D_b-\displaystyle\frac{D_b-D_i}{L_{\mathrm{con}}}
     \left(s-L_{\mathrm{cil}}\right),
       & L_{\mathrm{cil}}<s<L_e,\\[1ex]
-    D_i, & L_e\leq s\leq L.
+    D_i, & L_e\leq s\leq L
   \end{cases}
 \end{equation}
 
@@ -3908,7 +3972,7 @@ Para cada posição, a área de poliuretano e o momento de inércia da seção a
 \begin{align}
   A_e(s)&=\frac{\pi}{4}\left[D_e(s)^2-D_i^2\right],
     \label{eq:area-enrijecedor-metodologia}\\
-  I_e(s)&=\frac{\pi}{64}\left[D_e(s)^4-D_i^4\right].
+  I_e(s)&=\frac{\pi}{64}\left[D_e(s)^4-D_i^4\right]
     \label{eq:inercia-enrijecedor-metodologia}
 \end{align}
 
@@ -3922,8 +3986,8 @@ e calcula a derivada de $I_e(s)$ em cada trecho por
 
 \begin{equation}
   \label{eq:derivada-inercia-metodologia}
-  \frac{\mathrm{d}I_e}{\mathrm{d}s}
-  =\frac{\pi}{16}D_e(s)^3\frac{\mathrm{d}D_e}{\mathrm{d}s}.
+  \frac{dI_e}{ds}
+  =\frac{\pi}{16}D_e(s)^3\frac{dD_e}{ds}
 \end{equation}
 
 Nas junções, a inclinação do perfil muda. Essas posições são identificadas para que a
@@ -3951,7 +4015,7 @@ O carregamento é definido pela força e pelo ângulo prescritos na extremidade 
   F(t)&=F_0\left[1+\epsilon_F\sin(\omega t)\right],
     \label{eq:forca-harmonica-metodologia}\\
   \phi_L(t)&=\phi_{0L}
-    \left[1+\alpha_\phi\sin(\omega t+\gamma)\right].
+    \left[1+\alpha_\phi\sin(\omega t+\gamma)\right]
     \label{eq:angulo-harmonico-metodologia}
 \end{align}
 
@@ -3979,8 +4043,8 @@ diferenciais que serão discutidos a seguir.
 
 A forma deformada do conjunto pode ser descrita a partir de pequenos trechos de seu
 eixo. A Figura~\ref{fig:elemento-infinitesimal-caire}, extraída de
-\citeonline{Caire2011}, apresenta um elemento de comprimento $\mathrm{d}s$,
-suas projeções $\mathrm{d}x$ e $\mathrm{d}y$ e os esforços internos atuantes nas
+\citeonline{Caire2011}, apresenta um elemento de comprimento $ds$,
+suas projeções $dx$ e $dy$ e os esforços internos atuantes nas
 seções. O eixo $X$ aponta para baixo, a partir do engaste, e o eixo $Y$ para a
 esquerda, conforme a convenção da figura. O ângulo $\phi(s,t)$ é medido entre a
 tangente à linha e o eixo $X$.
@@ -4000,7 +4064,7 @@ Dividindo essas projeções pelo comprimento do elemento, obtêm-se
 \begin{align}
   \frac{\partial x(s,t)}{\partial s}&=\cos\phi(s,t),
     \label{eq:geometria-x-metodologia}\\
-  \frac{\partial y(s,t)}{\partial s}&=\sin\phi(s,t).
+  \frac{\partial y(s,t)}{\partial s}&=\sin\phi(s,t)
     \label{eq:geometria-y-metodologia}
 \end{align}
 
@@ -4063,7 +4127,7 @@ acompanha a direção definida pelo ângulo de contorno. O ângulo relativo entr
 força e uma seção genérica é
 
 \begin{equation}
-  \theta(s,t)=\theta_F(t)-\phi(s,t).
+  \theta(s,t)=\theta_F(t)-\phi(s,t)
   \label{eq:angulo-relativo-equilibrio}
 \end{equation}
 
@@ -4074,7 +4138,7 @@ de tração $T$ e cortante $V$. Com a convenção de sinais adotada por
 \begin{align}
   T(s,t)&=F(t)\cos\theta(s,t),
     \label{eq:tracao-equilibrio}\\
-  V(s,t)&=-F(t)\sin\theta(s,t).
+  V(s,t)&=-F(t)\sin\theta(s,t)
     \label{eq:cortante-equilibrio}
 \end{align}
 
@@ -4091,7 +4155,7 @@ equilíbrio das forças e do momento são
     \label{eq:equilibrio-diferencial-tracao}\\
   \frac{\partial V}{\partial s}&=\kappa T,
     \label{eq:equilibrio-diferencial-cortante}\\
-  \frac{\partial M}{\partial s}&=V.
+  \frac{\partial M}{\partial s}&=V
     \label{eq:equilibrio-diferencial-momento}
 \end{align}
 
@@ -4106,7 +4170,7 @@ a extremidade do domínio,
   \begin{aligned}
     M(s,t)=M(L,t)+F(t)\bigl\{&
       \sin\theta_F(t)\,[x(L,t)-x(s,t)]\\
-      &-\cos\theta_F(t)\,[y(L,t)-y(s,t)]\bigr\}.
+      &-\cos\theta_F(t)\,[y(L,t)-y(s,t)]\bigr\}
   \end{aligned}
   \label{eq:momento-braco-forca}
 \end{equation}
@@ -4135,8 +4199,8 @@ O momento total é a soma das contribuições da linha e do enrijecedor,
 
 \begin{equation}
   M(s,t)=M_{\mathrm{linha}}(s,t)+M_e(s,t)
-  =\int_{A_{\mathrm{linha}}}\sigma_{\mathrm{linha}}\eta\,\mathrm{d}A
-   +\int_{A_e}\sigma_e\eta\,\mathrm{d}A.
+  =\int_{A_{\mathrm{linha}}}\sigma_{\mathrm{linha}}\eta\,dA
+   +\int_{A_e}\sigma_e\eta\,dA
   \label{eq:momento-soma-componentes}
 \end{equation}
 
@@ -4153,7 +4217,7 @@ prescreve-se o ângulo fornecido pelo carregamento. As condições geométricas 
 
 \begin{equation}
   x(0,t)=0,\qquad y(0,t)=0,\qquad
-  \phi(0,t)=0,\qquad \phi(L,t)=\phi_L(t).
+  \phi(0,t)=0,\qquad \phi(L,t)=\phi_L(t)
   \label{eq:contorno-geometrico-metodologia}
 \end{equation}
 
@@ -4188,12 +4252,12 @@ escrita em função do histórico de deformação,
 \begin{equation}
   \sigma_e(\eta,s,t)=G_1(0)\varepsilon(\eta,s,t)
   +\int_0^t \dot G_1(t-\tau)\,
-    \varepsilon(\eta,s,\tau)\,\mathrm{d}\tau.
+    \varepsilon(\eta,s,\tau)\,d\tau
   \label{eq:constitutiva-linear-historico}
 \end{equation}
 
 O ponto em $\dot G_1$ indica a derivada em relação ao tempo de relaxação,
-$\dot G_1(u)=\mathrm{d}G_1(u)/\mathrm{d}u$, e $\tau$ representa um instante
+$\dot G_1(u)=dG_1(u)/du$, e $\tau$ representa um instante
 anterior. A primeira parcela contém o módulo instantâneo $G_1(0)$, enquanto a integral
 considera a mudança dessa contribuição com o tempo. Para um ensaio ideal de
 relaxação, a deformação aplicada permanece constante e essa expressão se reduz
@@ -4207,7 +4271,7 @@ constitutiva e integrando as tensões na seção, obtém-se
   \begin{aligned}
     M(s,t)={}&\bigl[(EI)_{\mathrm{linha}}+I_e(s)G_1(0)\bigr]\kappa(s,t)\\
       &+I_e(s)\int_0^t
-        \dot G_1(t-\tau)\kappa(s,\tau)\,\mathrm{d}\tau.
+        \dot G_1(t-\tau)\kappa(s,\tau)\,d\tau
   \end{aligned}
   \label{eq:momento-curvatura-linear-tempo}
 \end{equation}
@@ -4226,11 +4290,11 @@ relação de equilíbrio com o esforço cortante, chega-se à equação de gover
     =-\frac{1}{(EI)_{\mathrm{linha}}+G_1(0)I_e(s)}
     \Biggl\{&F(t)\sin\theta(s,t)\\
       &+I_e(s)\int_0^t \dot G_1(t-\tau)
-        \frac{\partial\kappa(s,\tau)}{\partial s}\,\mathrm{d}\tau\\
-      &+\frac{\mathrm{d}I_e(s)}{\mathrm{d}s}
+        \frac{\partial\kappa(s,\tau)}{\partial s}\,d\tau\\
+      &+\frac{dI_e(s)}{ds}
         \left[G_1(0)\kappa(s,t)
-        +\int_0^t\dot G_1(t-\tau)\kappa(s,\tau)\,\mathrm{d}\tau\right]
-    \Biggr\}.
+        +\int_0^t\dot G_1(t-\tau)\kappa(s,\tau)\,d\tau\right]
+    \Biggr\}
   \end{aligned}
   \label{eq:governo-curvatura-linear-tempo}
 \end{equation}
@@ -4266,7 +4330,7 @@ linearidade geométrica. Para tratar essa relação, define-se
 \begin{align}
   \theta_0(s)&=\phi_{0L}-\phi_0(s),
     \label{eq:angulo-relativo-referencia}\\
-  \Delta\theta(s,t)&=\Delta\phi_L(t)-\Delta\phi(s,t).
+  \Delta\theta(s,t)&=\Delta\phi_L(t)-\Delta\phi(s,t)
     \label{eq:perturbacao-angulo-relativo}
 \end{align}
 
@@ -4277,7 +4341,7 @@ a variação $\Delta\theta$ é expandida até a terceira ordem,
   \begin{aligned}
     \sin(\theta_0+\Delta\theta)\approx{}&
       \sin\theta_0\left[1-\frac{(\Delta\theta)^2}{2}\right]\\
-      &+\cos\theta_0\left[\Delta\theta-\frac{(\Delta\theta)^3}{6}\right].
+      &+\cos\theta_0\left[\Delta\theta-\frac{(\Delta\theta)^3}{6}\right]
   \end{aligned}
   \label{eq:taylor-angulo-relativo}
 \end{equation}
@@ -4317,7 +4381,7 @@ base, seus coeficientes são escritos como
 
 \begin{equation}
   V_i(s)=F_0\left[A_i(s)\sin\theta_0(s)+B_i(s)\cos\theta_0(s)\right],
-  \qquad 0\leq i\leq29.
+  \qquad 0\leq i\leq29
   \label{eq:cortante-coeficientes-perturbativos}
 \end{equation}
 
@@ -4352,7 +4416,7 @@ infinita,
 \begin{equation}
   \|\mathbf R\|_{\infty}=\max_{0\leq i\leq29}
     |\phi_i(L)-\phi_{i,\mathrm{prescrito}}(L)|
-    \leq10^{-6}\,\mathrm{rad}.
+    \leq10^{-6}\,\mathrm{rad}
   \label{eq:tolerancia-angular-tiro}
 \end{equation}
 
@@ -4477,7 +4541,7 @@ Para uma posição $s_j$ e uma fase $\psi_\ell$, os campos são obtidos por
     \sum_{i=0}^{29}\phi_i(s_j)b_i(\psi_\ell;\epsilon_F,\alpha_\phi),
     \label{eq:reconstrucao-angulo-linear}\\
   \kappa(s_j,\psi_\ell)&\approx
-    \sum_{i=0}^{29}\kappa_i(s_j)b_i(\psi_\ell;\epsilon_F,\alpha_\phi).
+    \sum_{i=0}^{29}\kappa_i(s_j)b_i(\psi_\ell;\epsilon_F,\alpha_\phi)
     \label{eq:reconstrucao-curvatura-linear}
 \end{align}
 
@@ -4497,7 +4561,7 @@ A reconstrução é realizada pelos produtos
 \begin{equation}
   \boldsymbol\phi_{\mathrm{rec}}=\mathbf B\boldsymbol{\mathcal P}^{\mathsf T},
   \qquad
-  \boldsymbol\kappa_{\mathrm{rec}}=\mathbf B\boldsymbol{\mathcal C}^{\mathsf T}.
+  \boldsymbol\kappa_{\mathrm{rec}}=\mathbf B\boldsymbol{\mathcal C}^{\mathsf T}
   \label{eq:reconstrucao-matricial-linear}
 \end{equation}
 
@@ -4520,9 +4584,9 @@ das Equações~\eqref{eq:geometria-x-metodologia} e
 \eqref{eq:geometria-y-metodologia}. Com a origem no engaste, obtêm-se:
 
 \begin{align}
-  x(s,\psi)&=\int_0^s\cos\phi(\xi,\psi)\,\mathrm{d}\xi,
+  x(s,\psi)&=\int_0^s\cos\phi(\xi,\psi)\,d\xi,
     \label{eq:reconstrucao-coordenada-x}\\
-  y(s,\psi)&=\int_0^s\sin\phi(\xi,\psi)\,\mathrm{d}\xi.
+  y(s,\psi)&=\int_0^s\sin\phi(\xi,\psi)\,d\xi
     \label{eq:reconstrucao-coordenada-y}
 \end{align}
 
@@ -4536,7 +4600,7 @@ Para duas posições consecutivas, por exemplo:
     \left(\cos\phi_j+\cos\phi_{j+1}\right),
     \label{eq:trapezios-geometria-x}\\
   y_{j+1}&=y_j+\frac{s_{j+1}-s_j}{2}
-    \left(\sin\phi_j+\sin\phi_{j+1}\right).
+    \left(\sin\phi_j+\sin\phi_{j+1}\right)
     \label{eq:trapezios-geometria-y}
 \end{align}
 
@@ -4561,7 +4625,7 @@ do ciclo. Para a curvatura, calculam-se
   \kappa_{\max}(s_j)&=\max_\ell\kappa(s_j,\psi_\ell),&
   \kappa_{\min}(s_j)&=\min_\ell\kappa(s_j,\psi_\ell),
     \label{eq:envelope-curvatura-extremos}\\
-  \kappa_{\mathrm{abs}}(s_j)&=\max_\ell|\kappa(s_j,\psi_\ell)|.
+  \kappa_{\mathrm{abs}}(s_j)&=\max_\ell|\kappa(s_j,\psi_\ell)|
     \label{eq:envelope-curvatura-absoluta}
 \end{align}
 
@@ -4581,7 +4645,7 @@ A utilização do limite é calculada por
 
 \begin{equation}
   U_{\mathrm{MBR}}=\mathrm{MBR}\,
-    \max_{j,\ell}|\kappa(s_j,\psi_\ell)|.
+    \max_{j,\ell}|\kappa(s_j,\psi_\ell)|
   \label{eq:utilizacao-mbr-reconstrucao}
 \end{equation}
 
@@ -4844,7 +4908,7 @@ calcula as razões
     &=\frac{1/\mathrm{MBR}}{\max_{s,t}|\kappa(s,t)|},
     \label{eq:fs-mbr-estudo}\\
   \mathrm{FS}_{\mathrm{global}}
-    &=\min(\mathrm{FS}_{\varepsilon},\mathrm{FS}_{\mathrm{MBR}}).
+    &=\min(\mathrm{FS}_{\varepsilon},\mathrm{FS}_{\mathrm{MBR}})
     \label{eq:fs-global-estudo}
 \end{align}
 
