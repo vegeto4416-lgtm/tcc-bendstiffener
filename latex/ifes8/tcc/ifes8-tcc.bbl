@@ -90,6 +90,11 @@ Monografia (Bacharelado em Engenharia Mecânica) --- Instituto Federal do
   Porto Alegre: Bookman, 2013.
 ISBN 978-85-8260-023-8.}
 
+\bibitem[Oberkampf e Roy 2010]{Oberkampf2010}
+\abntrefinfo{Oberkampf e Roy}{OBERKAMPF; ROY}{2010}
+{OBERKAMPF, William~L.; ROY, Christopher~J. \emph{Verification and validation
+  in scientific computing}. Cambridge: Cambridge University Press, 2010.}
+
 \bibitem[Pagliosa 2004]{Pagliosa2004}
 \abntrefinfo{Pagliosa}{PAGLIOSA}{2004}
 {PAGLIOSA, Cleber.
@@ -120,6 +125,11 @@ Disserta\c{c}\~{a}o (Mestrado em Engenharia Mecânica) --- Universidade Federal
   1968.
 Dispon{\'\i}vel em: \url{https://doi.org/10.1016/0022-5096(68)90016-1}. Acesso
   em: 7 nov. 2026.}
+
+\bibitem[Roache 1998]{Roache1998}
+\abntrefinfo{Roache}{ROACHE}{1998}
+{ROACHE, Patrick~J. \emph{Verification and validation in computational science
+  and engineering}. Albuquerque: Hermosa Publishers, 1998.}
 
 \bibitem[Rohatgi s.d.]{RohatgiWebPlotDigitizer}
 \abntrefinfo{Rohatgi}{ROHATGI}{s.d.}

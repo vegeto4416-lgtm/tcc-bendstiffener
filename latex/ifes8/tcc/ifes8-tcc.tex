@@ -3166,26 +3166,63 @@ diretos um do outro.
 Uma solução numérica pode satisfazer as condições de contorno com resíduo pequeno
 e ainda apresentar diferenças relevantes em relação à solução do modelo. O resíduo
 do tiro mede o atendimento ao contorno para a integração realizada, mas não mede,
-sozinho, todos os erros envolvidos. A análise deve distinguir:
+sozinho, todos os erros envolvidos. Por isso, a verificação numérica separa os erros
+por origem e avalia cada um deles variando apenas o parâmetro de controle
+correspondente \cite{Roache1998,Oberkampf2010}. A análise deve distinguir:
 
 \begin{itemize}
-  \item o erro de integração espacial, avaliado pelo refinamento do passo de Runge-Kutta de quarta ordem;
+  \item o erro de integração espacial, avaliado pelo refinamento do passo de
+  Runge-Kutta de quarta ordem. O erro global do método decresce com a quarta potência
+  do passo \cite{Chapra2011}, de modo que, enquanto a solução é suficientemente
+  regular, reduzir o passo à metade tende a reduzir esse erro por um fator próximo de
+  $16$. A comparação entre refinamentos sucessivos indica quando o erro de integração
+  se torna pequeno diante dos demais, embora a ordem observada possa ser inferior à
+  teórica nos pontos em que a derivada da rigidez é descontínua, como nas transições da
+  geometria do enrijecedor. Uma integração mais precisa tende a
+  fornecer correções de Newton mais confiáveis e a preservar a convergência rápida do
+  método próximo da solução \cite{Chapra2011};
+
   \item a truncagem perturbativa, examinada pela contribuição das ordens sucessivas
-  e pela comparação com uma solução sem essa expansão;
+  e pela comparação com uma solução sem essa expansão. Como a expansão é feita em
+  potências das amplitudes relativas, a contribuição de cada ordem diminui quando 
+  essas amplitudes são pequenas, e a contribuição da última ordem retida indica a magnitude 
+  do que foi desprezado. Se a contribuição das ordens sucessivas decai rapidamente, 
+  aumentar a ordem pouco altera a resposta e a truncagem pode ser considerada controlada. 
+  A comparação com a solução no domínio do tempo, que não depende da expansão, mede o 
+  erro remanescente. \citeonline{Caire2011} obtém, para a curvatura máxima, diferenças 
+  de $1{,}64\,\%$, $2{,}48\,\%$ e $3{,}36\,\%$ entre os domínios do tempo e da frequência 
+  em três combinações de amplitudes crescentes, com o maior valor associado às maiores amplitudes;
+
   \item a amostragem em fase, que influencia a localização e o valor dos máximos
-  reconstruídos;
+  reconstruídos. Os extremos são buscados em fases discretas, de modo que o máximo
+  amostrado nunca excede o pico verdadeiro. Reduzir o passo de fase melhora a 
+  localização do instante crítico e o valor do máximo reconstruído, sem alterar a solução das equações;
+
   \item o comprimento do domínio, cuja escolha pode aproximar o contorno da região
-  de interesse e alterar a resposta calculada.
+  de interesse e alterar a resposta calculada. A condição imposta em $s = L$ depende da
+  escolha do modelo, e não do problema físico. A verificação consiste em
+  aumentar $L$ e conferir que a resposta na região do enrijecedor deixa de variar.
 \end{itemize}
 
 Esses efeitos devem ser examinados separadamente, mantendo os demais controles fixos
-sempre que possível. Refinar a malha espacial não elimina a truncagem perturbativa,
-assim como aumentar o número de fases não corrige um domínio insuficiente.
+sempre que possível, pois só assim uma variação observada pode ser atribuída à sua
+causa. Refinar a malha espacial não elimina a truncagem perturbativa,
+assim como aumentar o número de fases não corrige um domínio insuficiente. Para cada
+controle, acompanham-se as grandezas de interesse do projeto, como a curvatura máxima
+no engaste, a deformação máxima e a fase em que ocorrem, e um critério prático é
+considerar o controle adequado quando a variação entre ajustes sucessivos é pequena
+em comparação com a margem entre a resposta e o critério de projeto
+\cite{Roache1998}.
+
 Na solução temporal complementar, o passo de tempo e a duração simulada também
 precisam ser avaliados, pois o primeiro controla a atualização da memória e a segunda
-determina quanto do transiente ainda está presente. O atendimento da tolerância do
-tiro é, assim, uma condição necessária ao procedimento, mas não uma garantia de
-precisão global.
+determina quanto do transiente ainda está presente. Reduzir o passo de tempo diminui o
+erro na atualização das variáveis internas viscoelásticas, que depende de como a
+curvatura é suposta a variar entre dois instantes. Quanto à duração, o transiente decai
+segundo os tempos de relaxação do material, de modo que ela deve ser suficiente para que
+ciclos sucessivos coincidam dentro de uma tolerância, e os resultados devem ser
+extraídos dos ciclos finais. \citeonline{Caire2011} descarta, por exemplo, o intervalo
+inicial, equivalente a um período, para eliminar efeitos transientes.
 
 \subsection{Localização de raízes pelo método de Newton e pelo
 método de Illinois}
@@ -3205,9 +3242,10 @@ Os métodos de localização de raízes podem ser divididos em métodos que isol
 em um intervalo e métodos abertos, que utilizam estimativas
 iniciais para produzir aproximações sucessivas \cite{Chapra2011}.
 
-No procedimento de solução do problema de contorno, o método de
-O método de Newton amortecido é empregado na correção simultânea de múltiplas condições
-iniciais, conforme apresentado anteriormente. Na formulação
+No procedimento de solução do problema de contorno, o método de Newton é empregado 
+para encontrar as raízes da função residual. O método de Newton amortecido 
+é empregado na correção simultânea de múltiplas condições iniciais, conforme 
+apresentado anteriormente. Por outro lado, na formulação
 no domínio do tempo, a condição de contorno final é imposta por
 meio da determinação do momento inicial $M(0)$.
 
@@ -3263,10 +3301,11 @@ situação que pode tornar lenta a convergência do método da
 falsa posição convencional.
 
 % 16/11/2026 - Criterio de parada temporal conforme o residuo angular implementado.
-O procedimento implementado é repetido até que o módulo do resíduo angular
-satisfaça a tolerância estabelecida. Dessa forma,
-obtém-se o momento inicial que permite satisfazer a condição
-de contorno angular na extremidade final do domínio.
+Aqui, o resíduo angular é a diferença entre o ângulo calculado na extremidade
+final e o ângulo prescrito, isto é, $F(M_0)=\phi(L;M_0)-\phi_L$.
+O procedimento é repetido até que o módulo desse resíduo satisfaça a tolerância
+estabelecida, obtendo-se o momento inicial que atende à condição de contorno
+angular na extremidade final do domínio.
 
 % 16/11/2026 - Definicao da memoria e distincao entre solucao temporal e harmonica.
 \subsection{Integração no domínio do tempo e variáveis internas
@@ -3276,9 +3315,9 @@ viscoelásticas}
 Na solução no domínio do tempo, acompanha-se a resposta desde uma condição inicial,
 atualizando a memória do material a cada incremento temporal. Isso permite representar
 o início do carregamento e a evolução transitória. A solução em frequência, por sua vez, considera
-diretamente o regime periódico permanente: os efeitos da memória são incorporados por
+diretamente o regime periódico permanente, de forma que os efeitos da memória são incorporados por
 $G'$ e $G''$ em cada frequência, sem acompanhar os ciclos anteriores.
-As duas descrições partem da mesma lei constitutiva linear; diferem no modo de
+As duas descrições partem da mesma lei constitutiva linear, diferindo no modo de
 representar sua dependência temporal e, neste trabalho, também na aproximação
 perturbativa utilizada para a geometria na solução harmônica.
 
@@ -3346,7 +3385,7 @@ Sob carregamento periódico, a resposta temporal pode se aproximar de um ciclo
 que se repete, à medida que os transientes deixam de ser relevantes. Nessa condição,
 a comparação com a solução em frequência deve utilizar a mesma fase do carregamento
 e os mesmos dados de material, geometria e contorno. A duração necessária não é
-definida apenas pelo período da carga: os tempos de relaxação também influenciam
+definida apenas pelo período da carga, uma vez que os tempos de relaxação também influenciam
 a persistência da memória.
 
 % 16/11/2026 - Reconstrucao condensada; procedimento detalhado mantido na metodologia.
