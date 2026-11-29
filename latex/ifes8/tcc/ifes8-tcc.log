@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.11.14)  28 NOV 2026 18:34
+This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.11.14)  29 NOV 2026 10:29
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1342,12 +1342,12 @@ LaTeX Warning: Reference `eq:edo-linear-n' on page 38 undefined on input line 21
 
 LaTeX Warning: Reference `eq:edo-linear-n' on page 39 undefined on input line 2233.
 
-[39] [40] [41] Excluding 'comment' comment. [42] [43] [44] [45] [46] [47] [48] [49] [50] [51] [52] [53] [54] [55] [56] [57] [58]
+[39] [40] [41] Excluding 'comment' comment. [42] [43] [44] [45] [46] Excluding 'comment' comment. Excluding 'comment' comment. [47] [48] [49] [50] [51] [52] [53] [54] [55] [56] [57] [58]
 Cap\'{\i }tulo 3.
 [59
 
 ] [60] [61]
-Underfull \hbox (badness 1888) in paragraph at lines 3521--3526
+Underfull \hbox (badness 1888) in paragraph at lines 3546--3551
 \TU/Arial(0)/m/n/12 flexível-enrijecedor, considerando o comportamento viscoelástico do poliuretano.
  []
 
@@ -1359,7 +1359,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
  [67] [68] [69] [70] [71] [72]
-Underfull \hbox (badness 1259) in paragraph at lines 4014--4019
+Underfull \hbox (badness 1259) in paragraph at lines 4039--4044
 []\TU/Arial(0)/m/n/12 A linha flexível é representada por uma rigidez flexional equivalente constante,
  []
 
@@ -1369,7 +1369,11 @@ File: pics/caire2011-elemento-infinitesimal.png Graphic file (type bmp)
  [74]
 File: pics/caire2011-elemento-infinitesimal.png Graphic file (type bmp)
 <pics/caire2011-elemento-infinitesimal.png>
- [75] [76] [77] [78] [79] [80] [81] [82] [83] [84] [85] [86] [87] [88] [89] [90]
+ [75] [76] [77] [78] [79] [80]
+
+LaTeX Warning: Reference `sec:governo-linear-frequencia' on page 81 undefined on input line 4430.
+
+[81] [82] [83] [84] [85] [86] [87] [88] [89] [90]
 Cap\'{\i }tulo 4.
 [91
 
@@ -1381,7 +1385,11 @@ File: pics/all-relaxation-fits.png Graphic file (type bmp)
 ] [95] [96]
 File: pics/validacao-material-identificado.png Graphic file (type bmp)
 <pics/validacao-material-identificado.png>
- [97] [98] [99]
+ [97]
+
+LaTeX Warning: Reference `sec:governo-linear-frequencia' on page 98 undefined on input line 5334.
+
+[98] [99]
 File: pics/superficie-E1-material-identificado.png Graphic file (type bmp)
 <pics/superficie-E1-material-identificado.png>
 File: pics/superficie-E2-material-identificado.png Graphic file (type bmp)
@@ -1421,12 +1429,12 @@ LaTeX Warning: There were undefined references.
 
  ) 
 Here is how much of TeX's memory you used:
- 36784 strings out of 402560
- 725105 string characters out of 5437509
- 1260258 words of memory out of 5000000
- 65367 multiletter control sequences out of 15000+600000
+ 36797 strings out of 402560
+ 725365 string characters out of 5437509
+ 1260762 words of memory out of 5000000
+ 65380 multiletter control sequences out of 15000+600000
  636246 words of font info for 117 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  113i,19n,121p,1078b,859s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on ifes8-tcc.xdv (113 pages, 2306708 bytes).
+Output written on ifes8-tcc.xdv (113 pages, 2316620 bytes).

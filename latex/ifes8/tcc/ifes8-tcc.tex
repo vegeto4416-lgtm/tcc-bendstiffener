@@ -2431,12 +2431,13 @@ da aproximação perturbativa e examinar a influência do histórico de carregam
 
 O comportamento viscoelástico do material é representado por meio de
 uma série de Prony, que permite descrever a relaxação do módulo
-longitudinal como uma soma de contribuições exponenciais. Essa
+longitudinal como uma soma de contribuições exponenciais
+\cite{Tschoegl1989,ParkSchapery1999}. Essa
 representação é expressa por
 
 \begin{equation}
   G(t) = G_{\infty} +
-  \sum_{m=1}^{N} G_m \exp\left(-\frac{t}{\tau_m}\right),
+  \sum_{m=1}^{N} G_m e^{-\frac{t}{\tau_m}},
   \label{eq:prony-relaxacao}
 \end{equation}
 
@@ -2444,11 +2445,13 @@ em que $G(t)$ é o módulo de relaxação ao longo do tempo, $G_{\infty}$
 é o módulo longitudinal em regime de longo prazo, $G_m$ representa
 a contribuição de cada termo da série, $\tau_m$ é o respectivo tempo
 de relaxação e $N$ corresponde ao número de termos utilizados na
-aproximação. Essa série corresponde à relaxação de um modelo de Maxwell generalizado,
-apresentado na Subseção~\ref{sub:modelos-mecanicos}.
+aproximação. Essa série corresponde à relaxação de um modelo de Maxwell generalizado
+\cite{Tschoegl1989}, apresentado na Subseção~\ref{sub:modelos-mecanicos}.
+
 
 A representação por uma soma de exponenciais permite descrever
-diferentes escalas temporais de relaxação do material. Cada termo
+diferentes escalas temporais de relaxação do material
+\cite{Caire2011,Tschoegl1989}. Cada termo
 contribui de maneira distinta para a evolução da resposta mecânica,
 sendo que contribuições associadas a menores tempos de relaxação
 decrescem mais rapidamente.
@@ -2462,10 +2465,10 @@ relaxação. Sob deformação cíclica, os mesmos mecanismos de relaxação prod
 defasagem entre tensão e deformação e dissipam energia, descrita pelo módulo de
 perda $G''$. Assim, o decaimento da tensão e a dissipação são manifestações da
 mesma resposta viscoelástica, enquanto $G_{\infty}$ caracteriza sua parcela
-elástica remanescente.
+elástica remanescente \cite{Caire2011}.
 
 Para a formulação no domínio da frequência, utiliza-se o módulo
-complexo longitudinal, definido por
+complexo longitudinal \cite{Ferry1980,Caire2011}, definido por
 
 \begin{equation}
   G^*(\omega) = G'(\omega) + iG''(\omega),
@@ -2475,7 +2478,7 @@ complexo longitudinal, definido por
 em que $\omega$ é a frequência angular, $G'(\omega)$ é o módulo de
 armazenamento, $G''(\omega)$ é o módulo de perda e $i$ representa a
 unidade imaginária. Considerando a convenção harmônica
-$\exp(i\omega t)$, a substituição da série de Prony nas integrais da
+$e^{i\omega t}$, a substituição da série de Prony nas integrais da
 Subseção~\ref{sub:regime-harmonico} fornece
 
 \begin{equation}
@@ -2497,15 +2500,18 @@ Subseção~\ref{sub:regime-harmonico} fornece
   \label{eq:modulo-perda}
 \end{equation}
 
-O módulo de armazenamento está associado à parcela elástica da
-resposta, enquanto o módulo de perda representa a parcela relacionada
+As Equações~(\ref{eq:modulo-armazenamento}) e (\ref{eq:modulo-perda}) são equivalentes
+às apresentadas por \citeonline{Caire2011}, escritas em função de
+$G(0) = G_{\infty} + \sum_{m=1}^{N} G_m$. O módulo de armazenamento está associado à
+parcela elástica da resposta, enquanto o módulo de perda representa a parcela relacionada
 à dissipação de energia durante o carregamento cíclico. Dessa forma,
 a utilização do módulo complexo permite incorporar os efeitos
 viscoelásticos na formulação harmônica, a partir dos parâmetros
 obtidos pela série de Prony.
 
 Os módulos dinâmicos calculados são utilizados na determinação dos
-coeficientes flexurais empregados nas equações governantes do modelo.
+coeficientes flexurais empregados nas equações governantes do modelo
+(Subseção~\ref{sub:rigidez}) \cite{Caire2011}.
 Assim, a dependência da resposta em relação à frequência é incorporada
 à formulação mecânica sem a necessidade de representar diretamente
 todo o histórico temporal nessa etapa da solução.
@@ -2527,12 +2533,12 @@ dos resíduos \cite{Chapra2011}:
 em que $w_i \geq 0$ são pesos que permitem atribuir maior ou menor importância a cada
 ponto. Quando se fornece ao algoritmo um vetor de resíduos, a ponderação é aplicada
 como $r_i=\sqrt{w_i}\,[y_i-\hat y(t_i;\mathbf p)]$, de modo que
-$S=\sum_i r_i^2$. Isso permite equilibrar curvas de amplitudes ou quantidades
+$S=\sum_{i=1}^{n} r_i^2$. Isso permite equilibrar curvas de amplitudes ou quantidades
 de pontos diferentes, sem confundir a ponderação com uma mudança do material.
 
-Quando o modelo é linear nos parâmetros, como em uma regressão polinomial ou na série de
-Prony com os tempos de relaxação fixados, a minimização conduz a um sistema linear, as
-equações normais,
+Quando o modelo é linear nos parâmetros — por exemplo, em uma regressão polinomial ou em
+uma série de Prony com os tempos de relaxação fixados —, a minimização conduz às
+equações normais, que constituem um sistema linear:
 
 \begin{equation}
   \mathbf{A}^{\mathsf{T}}\mathbf{W}\mathbf{A}\,\mathbf{p}
@@ -2540,8 +2546,15 @@ equações normais,
   \label{eq:equacoes-normais}
 \end{equation}
 
-em que $A_{ij}$ é a derivada do modelo no ponto $t_i$ em relação ao parâmetro $p_j$ e
-$\mathbf{W} = \mathrm{diag}(w_i)$. Na prática, a solução é obtida por algoritmos baseados
+Os elementos dessa equação possuem naturezas tensoriais distintas. O vetor
+$\mathbf{y}=(y_i)$ reúne os valores observados, o vetor
+$\mathbf{p}=(p_j)$ reúne os parâmetros ajustados e $\mathbf{W}=\mathrm{diag}(w_i)$ é uma
+matriz diagonal cujos elementos são os pesos associados aos pontos. A matriz
+$\mathbf{A}=(A_{ij})$ é formada pelas derivadas do modelo no ponto $t_i$ em relação ao
+parâmetro $p_j$, isto é, $A_{ij}=\partial \hat y(t_i;\mathbf p)/\partial p_j$. Assim,
+$\mathbf{A}^{\mathsf{T}}\mathbf{W}\mathbf{A}$ e
+$\mathbf{A}^{\mathsf{T}}\mathbf{W}\mathbf{y}$ são, respectivamente, uma matriz e um vetor
+que representam o sistema linear nas incógnitas $p_j$. Na prática, a solução é obtida por algoritmos baseados
 em fatorações da matriz $\mathbf{A}$, e não pela formação explícita das equações normais,
 por terem melhor comportamento numérico. Também é possível impor restrições aos
 parâmetros, como a não negatividade dos coeficientes $G_m$, que representam parcelas de
@@ -2552,19 +2565,20 @@ exige algoritmos específicos para parâmetros limitados.
 Ser linear nos parâmetros não significa representar um material linear.
 Uma representação polinomial é linear nos coeficientes ajustados, embora
 possa descrever uma relação não linear entre tensão e deformação.
+Nesse contexto, o PSM (Princípio da Superposição Modificado) mantém a
+superposição das respostas aos incrementos de deformação, mas permite que
+a resposta de cada incremento dependa não linearmente da deformação.
 Por isso, a identificação dos coeficientes
 do PSM pode usar mínimos quadrados lineares. As restrições também dependem
-da grandeza ajustada: exigir amplitudes de relaxação não negativas não
+da grandeza ajustada, ou seja, exigir amplitudes de relaxação não negativas não
 implica impor a mesma condição a todos os coeficientes de um polinômio.
 
 Quando o modelo é não linear nos parâmetros, como na série de Prony com os tempos de
 relaxação $\tau_m$ também desconhecidos, a minimização é iterativa. A cada passo, o modelo
-é linearizado em torno da estimativa atual e calcula-se uma correção, de forma análoga ao
-método de Newton apresentado na Subseção~\ref{subsec:metodo-tiro}. Os métodos de região de
+é linearizado em torno da estimativa atual e calcula-se uma correção. Os métodos de região de
 confiança limitam o tamanho do passo a uma região em que a linearização é considerada
 confiável, o que pode favorecer a convergência. Variantes que tratam parâmetros
-limitados, como a reflexiva utilizada na metodologia, também incorporam
-limites inferiores e superiores à busca.
+limitados também incorporam limites inferiores e superiores à busca.
 
 % 17/11/2026 - Fundamentacao do ajuste combinado de amplitudes e tempos.
 Quando as amplitudes são lineares e os tempos são não lineares, não é necessário
@@ -2579,11 +2593,13 @@ não negativas, esse procedimento define
   \label{eq:ajuste-separavel-prony}
 \end{equation}
 
-A busca não linear minimiza $S_{\mathrm{red}}$, recalculando a parte linear
-em cada avaliação. Na metodologia, os tempos são comuns às seis curvas,
-enquanto cada curva possui suas próprias amplitudes. Fixados os tempos,
-a identificação polinomial em função da deformação constitui outro ajuste
-linear nos coeficientes, sem repetir a busca temporal.
+como a função objetivo reduzida $S_{\mathrm{red}}(\boldsymbol\tau)$.
+Para cada conjunto candidato de tempos de relaxação, ela fornece o menor valor
+da soma dos resíduos obtido ao ajustar as amplitudes $\mathbf c$, sujeitas à
+condição $\mathbf c\geq\mathbf0$. Portanto, ela elimina temporariamente as
+amplitudes da busca não linear e conserva, como única variável de otimização,
+o vetor $\boldsymbol\tau$. A busca não linear minimiza $S_{\mathrm{red}}$, recalculando
+a parte linear em cada avaliação.
 
 A mudança de escala das variáveis pode melhorar o comportamento numérico dessa
 regressão. Ao escrever $z=\varepsilon/\varepsilon_{\mathrm{ref}}$,
@@ -2592,11 +2608,6 @@ das potências de deformações muito pequenas. Se $a_k$ é o coeficiente de
 $z^k$, o coeficiente $p_k$ da potência original é
 $p_k=a_k/\varepsilon_{\mathrm{ref}}^k$. A conversão de volta preserva
 o polinômio físico, sem transformar uma resposta não linear em linear.
-
-A qualidade do ajuste é avaliada por medidas dos resíduos, como a raiz do erro quadrático médio, o erro
-absoluto médio e o coeficiente de determinação, definidos na
-Subseção~\ref{sec:avaliacao-ajuste-material}. A aplicação desses métodos ao ajuste dos
-termos da série de Prony é descrita na Subseção~\ref{sec:ajuste-prony}.
 
 % 16/11/2026 - Diferenciacao entre ordem perturbativa e harmonica, sem duplicar o sistema.
 \subsection{Expansão perturbativa em harmônicos}
@@ -2666,21 +2677,30 @@ harmônico. Isso ocorre pela não linearidade geométrica, mesmo quando o materi
 É necessário distinguir a ordem perturbativa, dada pela soma das potências de
 $\epsilon_F$ e $\alpha_\phi$, da ordem harmônica, dada pelo múltiplo da frequência
 $\omega$. Uma contribuição de terceira ordem perturbativa, por exemplo, pode
-oscilar na frequência fundamental ou na terceira harmônica. Na aproximação adotada,
+oscilar na frequência fundamental ou na terceira harmônica. 
+
+%Referenciando tabela que está muito longe
+\begin{comment}
+Na aproximação adotada,
 retêm-se os produtos de grau total até três e as frequências correspondentes,
 conforme a Tabela~\ref{tab:ordens-perturbativas}.
+\end{comment}
 
 Uma série com parcela constante e três harmônicos possui sete componentes temporais
-distintas: uma constante e três pares seno-cosseno. Os trinta coeficientes por
+distintas: uma constante e três pares seno-cosseno. 
+
+%Já aparece na metodologia.
+\begin{comment}
+Os trinta coeficientes por
 grandeza utilizados neste trabalho aparecem porque essas componentes são mantidas
 separadas também pelos produtos perturbativos que as originam. Não se trata,
 portanto, de trinta frequências diferentes.
+\end{comment}
 
 A substituição das expansões nas equações de equilíbrio e nas relações constitutivas
 permite identificar os termos de mesma ordem e frequência. Como seus coeficientes
 ainda variam ao longo de $s$, o resultado é um sistema de EDOs espaciais, e não
-apenas um sistema algébrico. Sua montagem específica é apresentada na
-Subseção~\ref{sec:governo-linear-frequencia}.
+apenas um sistema algébrico.
 
 % 28/11/2026 - Base temporal movida como requisito da formulacao harmonica.
 A organização da solução de \citeonline{Caire2011} utiliza a mesma base
@@ -2727,7 +2747,7 @@ terceira ordem.
 
 % 28/11/2026 - Antiga Subsecao 3.4.3 transferida apos a expansao perturbativa.
 \subsection{Sistema de Equações no Domínio da Frequência}
-\label{sec:governo-linear-frequencia}
+\label{subsec:governo-linear-frequencia}
 
 A formulação de \citeonline{Caire2011} combina a expansão perturbativa com
 a relação momento-curvatura da Subseção~\ref{sub:rigidez}.
@@ -3016,10 +3036,15 @@ pode-se utilizar
   \label{eq:newton-amortecido}
 \end{equation}
 
-em que $0 < \lambda \leq 1$ é o fator de amortecimento. Seu valor
-é ajustado de modo a favorecer a redução do resíduo entre
-iterações, evitando correções excessivamente grandes que possam
-comprometer a convergência.
+em que $0 < \lambda \leq 1$ é o fator de amortecimento. Sua definição
+resulta da busca linear, tendo início com $\lambda=1$ e testando a correção
+completa. Em seguida, caso a norma do resíduo não diminua, $\lambda$ é
+reduzido sucessivamente pela metade até que
+$\lVert\mathbf{R}(\mathbf{p}^{(j+1)})\rVert
+<\lVert\mathbf{R}(\mathbf{p}^{(j)})\rVert$
+seja satisfeita ou o limite inferior de amortecimento seja atingido.
+Esse procedimento evita correções excessivamente grandes e favorece
+a convergência.
 
 Quando as estimativas iniciais estão distantes da solução, a iteração do método de Newton pode não
 convergir mesmo com amortecimento. Nesses casos, recorre-se à continuação: resolve-se
@@ -3090,7 +3115,7 @@ solução espacial correspondente aos parâmetros iniciais
 determinados. Essa combinação entre integração por Runge-Kutta de quarta ordem e atendimento das condições
 nas extremidades também aparece no estudo de enrijecedores de
 \citeonline{Lopes2025}. A contribuição dessa comparação é situar o integrador no
-problema estrutural: ele realiza a integração de cada tentativa, enquanto o
+problema estrutural, realizando a integração de cada tentativa, enquanto o
 método do tiro ajusta a tentativa até atender ao contorno.
 
 % 17/11/2026 - Metodos usados no perfil e na reconstrucao, antes ausentes nesta secao.
@@ -3258,12 +3283,12 @@ representar sua dependência temporal e, neste trabalho, também na aproximaçã
 perturbativa utilizada para a geometria na solução harmônica.
 
 Para a série de Prony e uma história inicialmente sem deformação, a derivada
-$\dot G(t)=-\sum_m(G_m/\tau_m)\exp(-t/\tau_m)$ permite reescrever a integral
+$\dot G(t)=-\sum_m(G_m/\tau_m)e^{-t/\tau_m}$ permite reescrever a integral
 de memória da Equação~\eqref{eq:ve-M-k}. Define-se, para cada termo,
 
 \begin{equation}
   q_m(s,t)=\frac{1}{\tau_m}\int_0^t
-    \exp\left(-\frac{t-\tau}{\tau_m}\right)\kappa(s,\tau)\,d\tau,
+    e^{-\frac{t-\tau}{\tau_m}}\kappa(s,\tau)\,d\tau,
   \qquad q_m(s,0)=0
   \label{eq:definicao-variavel-interna}
 \end{equation}
@@ -3299,7 +3324,7 @@ em que $n$ identifica o passo temporal e $\Delta t=t_{n+1}-t_n$.
 Para $\Delta t>0$, os pesos são
 
 \begin{align}
-  a_m&=\exp(-\Delta t/\tau_m),\\
+  a_m&=e^{-\Delta t/\tau_m},\\
   w_{0,m}&=\frac{\tau_m}{\Delta t}(1-a_m)-a_m,\qquad
   w_{1,m}=1-\frac{\tau_m}{\Delta t}(1-a_m)
   \label{eq:pesos-memoria-prony}
@@ -3675,7 +3700,7 @@ conforme a série de Prony apresentada na Subseção~\ref{subsec:serie-prony},
 \begin{equation}
   \label{eq:ajuste-tensao-prony}
   \widehat{\sigma}_i(t)=\sigma_{0i}
-  +\sum_{m=1}^{4}\sigma_{mi}\exp\left(-\frac{t}{\tau_m}\right),
+  +\sum_{m=1}^{4}\sigma_{mi}e^{-\frac{t}{\tau_m}},
 \end{equation}
 
 em que $i$ identifica o nível de deformação, $\widehat{\sigma}_i(t)$ é a tensão ajustada,
@@ -3786,7 +3811,7 @@ com
 \begin{equation}
   \label{eq:psm-relaxacao}
   G_k(t)=G_{0k}
-  +\sum_{m=1}^{4}G_{mk}\exp\left(-\frac{t}{\tau_m}\right)
+  +\sum_{m=1}^{4}G_{mk}e^{-\frac{t}{\tau_m}}
 \end{equation}
 
 Nessa representação, $\kappa$ identifica a potência da deformação, $m$ identifica o termo de
@@ -3832,7 +3857,7 @@ a parcela linear, associada a $G_1(t)$,
 \begin{equation}
   \label{eq:relaxacao-material-linear}
   G_1(t)=G_{01}
-  +\sum_{m=1}^{4}G_{m1}\exp\left(-\frac{t}{\tau_m}\right)
+  +\sum_{m=1}^{4}G_{m1}e^{-\frac{t}{\tau_m}}
 \end{equation}
 
 Na rotina de solução, $G_{01}$ é utilizado como módulo de longo prazo, $G_{m1}$ como
