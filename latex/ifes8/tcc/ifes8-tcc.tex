@@ -3478,9 +3478,9 @@ simulações harmônicas.
       font=\small\linespread{1}\selectfont,
       execute at begin node={\hyphenpenalty=10000\relax\exhyphenpenalty=10000\relax}},
     etapa/.style={processo, fill=gray!12, text width=5.8cm},
-    decisao/.style={processo, diamond, aspect=2.5, text width=2cm, inner sep=2pt},
+    decisao/.style={processo, diamond, aspect=2.5, text width=2cm, inner sep=3pt},
     fluxo/.style={-{Stealth[length=2.2mm,width=1.6mm]}, line width=0.7pt,
-      rounded corners=2pt},
+      rounded corners=2pt, shorten <=5pt, shorten >=5pt},
     complementar/.style={fluxo, dashed}
   ]
     % 17/11/2026 - Rotulos em frases curtas, preservando a estrutura visual aprovada.
@@ -3488,50 +3488,50 @@ simulações harmônicas.
       {Ajustar as curvas de relaxação\\e identificar os parâmetros};
     \node[processo, text width=5.7cm] (referencia) at (3.9,0)
       {Usar os parâmetros de Caire (2011)\\na verificação separada\\da implementação};
-    \node[etapa, text width=6.4cm] (material) at (0,-2.2)
+    \node[etapa, text width=6.4cm] (material) at (0,-2.8)
       {Definir os parâmetros do material\\$G_{01}$, $G_{m1}$ e $\tau_m$};
-    \node[processo] (geometria) at (-5,-4.5)
+    \node[processo] (geometria) at (-5,-5.5)
       {Geometria e linha\\$D_e(s)$, $D_i$ e $L$\\$(EI)_{\mathrm{linha}}$};
-    \node[processo] (modulos) at (0,-4.5)
+    \node[processo] (modulos) at (0,-5.5)
       {Calcular os módulos\\$G'(n\omega)$ e $G''(n\omega)$};
-    \node[processo] (carga) at (5,-4.5)
+    \node[processo] (carga) at (5,-5.5)
       {Carregamento aplicado\\$F_0$, $\phi_{0L}$, $\omega$, $\gamma$, $\epsilon_F$ e $\alpha_\phi$};
-    \node[processo, text width=5cm] (rigidez) at (-3,-6.8)
+    \node[processo, text width=5cm] (rigidez) at (-3,-8)
       {Rigidez por harmônico\\Inércia e derivada\\Módulos do material};
-    \node[processo, text width=5cm] (esforcos) at (3,-6.8)
+    \node[processo, text width=5cm] (esforcos) at (3,-8)
       {Expandir o esforço cortante\\até a terceira ordem};
-    \node[etapa, text width=7cm] (edos) at (0,-8.7)
+    \node[etapa, text width=7cm] (edos) at (0,-10.3)
       {Montar o sistema de 60 EDOs\\30 coeficientes de curvatura\\e 30 coeficientes de ângulo};
-    \node[etapa, text width=6.2cm] (tiro) at (0,-10.7)
+    \node[etapa, text width=6.2cm] (tiro) at (0,-12.9)
       {Método do tiro\\Estimar as curvaturas na base\\e integrar pelo método de\\Runge-Kutta de quarta ordem};
-    \node[decisao] (convergencia) at (0,-12.8)
+    \node[decisao] (convergencia) at (0,-15.6)
       {Convergiu?};
-    \node[processo, text width=3.7cm] (correcao) at (-5.2,-12.8)
-      {Método de Newton\\amortecido\\Continuação em carga\\quando necessária};
-    \node[etapa] (resposta) at (0,-15.1)
+    \node[processo, text width=3.7cm] (correcao) at (-5.8,-15.6)
+      {Método de Newton\\amortecido e\\ continuação em carga\\quando necessária};
+    \node[etapa] (resposta) at (0,-17.7)
       {Reconstruir o ângulo,\\a curvatura e a forma\\deformada do conjunto};
-    \node[processo, dashed, text width=3.1cm] (tempo) at (5.45,-15.1)
+    \node[processo, dashed, text width=3.1cm] (tempo) at (5.45,-17.7)
       {Verificação no tempo\\Mesma geometria, material\\e carregamento};
-    \node[processo, text width=5.5cm] (criterios) at (-3.85,-18.1)
+    \node[processo, text width=5.5cm] (criterios) at (-3.85,-21)
       {Localizar máximos e pontos críticos\\Verificar curvatura e deformação\\Calcular o volume};
-    \node[processo, text width=5.5cm] (validacao) at (3.85,-18.1)
+    \node[processo, text width=5.5cm] (validacao) at (3.85,-21)
       {Comparar com a literatura\\e com a solução no tempo};
-    \draw[fluxo] (identificacao.south) -- (-3.9,-1.2) -| ([xshift=-1.5cm]material.north);
-    \draw[fluxo] (referencia.south) -- (3.9,-1.2) -| ([xshift=1.5cm]material.north);
+    \draw[fluxo] (identificacao.south) -- (-3.9,-1.5) -| ([xshift=-1.5cm]material.north);
+    \draw[fluxo] (referencia.south) -- (3.9,-1.5) -| ([xshift=1.5cm]material.north);
     \draw[fluxo] (material) -- (modulos);
-    \draw[fluxo] (geometria.south) -- (-5,-5.8) -| ([xshift=-1cm]rigidez.north);
-    \draw[fluxo] (modulos.south) -- (0,-5.8) -| ([xshift=1cm]rigidez.north);
-    \draw[fluxo] (carga.south) -- (5,-5.8) -| (esforcos.north);
-    \draw[fluxo] (rigidez.south) -- (-3,-7.85) -| ([xshift=-1.5cm]edos.north);
-    \draw[fluxo] (esforcos.south) -- (3,-7.85) -| ([xshift=1.5cm]edos.north);
-    \draw[fluxo] (edos) -- (tiro);
+    \draw[fluxo] (geometria.south) -- (-5,-6.7) -| ([xshift=-1cm]rigidez.north);
+    \draw[fluxo] (modulos.south) -- (0,-6.6) -| ([xshift=1cm]rigidez.north);
+    \draw[fluxo] (carga.south) -- (5,-6.6) -| (esforcos.north);
+    \draw[fluxo] (rigidez.south) -- (-3,-9) -| ([xshift=-1.5cm]edos.north);
+    \draw[fluxo] (esforcos.south) -- (3,-9) -| ([xshift=1.5cm]edos.north);
+    \draw[fluxo] (edos.south) -- (tiro);
     \draw[fluxo] (tiro) -- (convergencia);
     \draw[fluxo] (convergencia.west) -- node[above, font=\small] {Não} (correcao.east);
     \draw[fluxo] (correcao.north) |- (tiro.west);
     \draw[fluxo] (convergencia.south) -- node[right, font=\small] {Sim} (resposta.north);
-    \draw[fluxo] (resposta.south) -- (0,-16.4) -| (criterios.north);
-    \draw[fluxo] (resposta.south) -- (0,-16.4) -| ([xshift=-1cm]validacao.north);
-    \draw[complementar] (tempo.south) -- (5.45,-16.9) -| ([xshift=1cm]validacao.north);
+    \draw[fluxo] (resposta.south) -- (0,-19.1) -| (criterios.north);
+    \draw[fluxo] (resposta.south) -- (0,-19.1) -| ([xshift=-1cm]validacao.north);
+    \draw[complementar] (tempo.south) -- (5.45,-19.7) -| ([xshift=1cm]validacao.north);
   \end{tikzpicture}
   \fonte{Autoria própria}
 \end{figure}

@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.11.14)  29 NOV 2026 20:35
+This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.11.14)  29 NOV 2026 21:02
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1346,7 +1346,11 @@ LaTeX Warning: Reference `eq:edo-linear-n' on page 39 undefined on input line 22
 Cap\'{\i }tulo 3.
 [60
 
-] [61] [62]
+]
+
+LaTeX Warning: Float too large for page by 8.4468pt on input line 3537.
+
+[61] [62]
 Underfull \hbox (badness 1888) in paragraph at lines 3585--3590
 \TU/Arial(0)/m/n/12 flexível-enrijecedor, considerando o comportamento viscoelástico do poliuretano.
  []
@@ -1429,12 +1433,12 @@ LaTeX Warning: There were undefined references.
 
  ) 
 Here is how much of TeX's memory you used:
- 36805 strings out of 402560
- 725509 string characters out of 5437509
+ 36806 strings out of 402560
+ 725520 string characters out of 5437509
  1261101 words of memory out of 5000000
- 65388 multiletter control sequences out of 15000+600000
+ 65389 multiletter control sequences out of 15000+600000
  636246 words of font info for 117 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  113i,19n,121p,1078b,859s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on ifes8-tcc.xdv (114 pages, 2350876 bytes).
+Output written on ifes8-tcc.xdv (114 pages, 2350896 bytes).
