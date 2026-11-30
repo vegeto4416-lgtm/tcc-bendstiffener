@@ -362,7 +362,7 @@ Agradecemos também aos colegas e amigos que, de alguma forma, contribuíram par
   \simb{$A,\ A_e,\ A_{BS}$} -- Área da seção transversal e área de poliuretano do enrijecedor.
   \simb{$A_i,\ B_i$} -- Funções dos coeficientes angulares utilizadas na expansão do cortante.
   \simb{$a_n,\ b_n$} -- Coeficientes de cosseno e seno de uma representação harmônica.
-  \simb{$a_m$} -- Fator exponencial de atualiz  ação da memória viscoelástica.
+  \simb{$a_m$} -- Fator exponencial de atualização da memória viscoelástica.
   \simb{$a_k,\ p_k$} -- Coeficientes polinomiais nas escalas de deformação normalizada e original.
   \simb{$b,\ h$} -- Largura e altura de uma seção retangular, na teoria de vigas.
   \simb{$b_i(t;\epsilon_F,\alpha_\phi)$} -- Funções da base temporal e perturbativa da solução estrutural.
@@ -378,6 +378,7 @@ Agradecemos também aos colegas e amigos que, de alguma forma, contribuíram par
   \simb{$(EI)_{\mathrm{linha}}$} -- Rigidez flexional equivalente da linha.
   \simb{$\mathcal E[\cdot]$} -- Operador de resposta de deformação a um histórico de tensão.
   \simb{$F(t),\ F_0$} -- Força aplicada e seu valor médio.
+  \simb{$F(M_0)$} -- Resíduo angular escalar no método do tiro temporal.
   \simb{$f$} -- Frequência do carregamento harmônico.
   \simb{$f(s,y)$} -- Função que define uma equação diferencial na apresentação dos métodos numéricos.
   \simb{$\mathrm{FS}_{\varepsilon}$} -- Razão entre o limite de deformação e a máxima deformação calculada.
@@ -402,7 +403,9 @@ Agradecemos também aos colegas e amigos que, de alguma forma, contribuíram par
   \simb{$L_{\mathrm{livre}}$} -- Comprimento adicional de linha registrado nas geometrias originais da literatura.
   \simb{$L_{\mathrm{cil}},\ L_{\mathrm{con}}$} -- Comprimentos dos trechos cilíndrico e cônico.
   \simb{$M,\ M_e,\ M_{\mathrm{linha}}$} -- Momento fletor total e contribuições do enrijecedor e da linha.
+  \simb{$M_a,\ M_b,\ M_r$} -- Extremos do intervalo que isola a raiz e aproximação da raiz pelo método de Illinois.
   \simb{$M_0$} -- Momento inicial no tiro temporal; na expansão harmônica, coeficiente constante do momento.
+  \simb{$M_{\mathrm{sen}},\ M_{\mathrm{cos}}$} -- Amplitudes senoidal e cossenoidal do momento fletor na frequência considerada.
   \simb{$\mathrm{MBR}$} -- Menor raio de curvatura admissível da linha.
   \simb{$\mathrm{MAE},\ \mathrm{RMSE}$} -- Erro absoluto médio e raiz do erro quadrático médio.
   \simb{$N,\ N_h$} -- Número de termos de Prony e número de harmônicos retidos.
@@ -427,6 +430,7 @@ Agradecemos também aos colegas e amigos que, de alguma forma, contribuíram par
   \simb{$\alpha_\phi$} -- Amplitude relativa da variação do ângulo de contorno.
   \simb{$\beta$} -- Ângulo entre a força aplicada e a tangente na extremidade do domínio.
   \simb{$\gamma$} -- Diferença de fase entre os carregamentos de força e ângulo.
+  \simb{$\delta$} -- Intervalo de definição ou solução de uma equação diferencial, conforme o contexto.
   \simb{$\delta(\omega)$} -- Defasagem entre tensão e deformação na resposta harmônica do material.
   \simb{$\delta_j$} -- Perturbação numérica do parâmetro $j$ no cálculo da Jacobiana.
   \simb{$\Delta t$} -- Incremento de tempo.
@@ -434,6 +438,7 @@ Agradecemos também aos colegas e amigos que, de alguma forma, contribuíram par
   \simb{$\Delta\sigma_i$} -- Diferença entre as tensões máxima e mínima usada na ponderação da curva $i$.
   \simb{$\epsilon_F$} -- Amplitude relativa da variação da força, utilizada como parâmetro perturbativo.
   \simb{$\varepsilon$} -- Deformação longitudinal do material.
+  \simb{$\dot{\varepsilon}$} -- Taxa de deformação em relação ao tempo.
   \simb{$\varepsilon_0,\ \varepsilon_i$} -- Deformação imposta no ensaio; $\varepsilon_0$ também indica a média na expressão harmônica.
   \simb{$\varepsilon_{\mathrm{ref}}$} -- Deformação de referência usada na normalização da regressão polinomial.
   \simb{$\varepsilon_{\mathrm{ext}}$} -- Deformação na fibra externa do poliuretano.
@@ -442,6 +447,7 @@ Agradecemos também aos colegas e amigos que, de alguma forma, contribuíram par
   \simb{$\theta$} -- Ângulo relativo entre a força e a tangente ao eixo do conjunto.
   \simb{$\theta_F,\ \theta_0$} -- Direção da força e ângulo relativo da configuração de referência.
   \simb{$\kappa_i,\ \phi_i$} -- Coeficientes perturbativos da curvatura e do ângulo.
+  \simb{$\kappa_{\mathrm{sen}},\ \kappa_{\mathrm{cos}}$} -- Amplitudes senoidal e cossenoidal da curvatura na frequência considerada.
   \simb{$\kappa_{\max},\ \kappa_{\min}$} -- Extremos de curvatura em cada seção ao longo do ciclo.
   \simb{$\kappa_{\mathrm{abs}}$} -- Máxima curvatura absoluta em cada seção ao longo do ciclo.
   \simb{$\lambda$} -- Fator de amortecimento da correção do método de Newton.
@@ -449,19 +455,21 @@ Agradecemos também aos colegas e amigos que, de alguma forma, contribuíram par
   \simb{$\mu(x)$} -- Fator integrante na solução de uma equação diferencial linear de primeira ordem.
   \simb{$\rho$} -- Raio de curvatura.
   \simb{$\sigma,\ \sigma_x$} -- Tensão normal e tensão normal longitudinal de flexão.
+  \simb{$\dot{\sigma}$} -- Taxa de variação da tensão em relação ao tempo.
   \simb{$\sigma_0,\ \sigma_{0i}$} -- Tensão imposta na fluência e termo de tensão de longo prazo do ajuste de Prony da curva $i$, respectivamente.
   \simb{$\sigma_{mi},\ \widehat\sigma_i$} -- Coeficientes de tensão de Prony e tensão ajustada para a curva $i$.
   \simb{$\tau$} -- Instante passado nas integrais de memória do material.
   \simb{$\tau_{\mathrm{cis}}$} -- Tensão de cisalhamento na teoria de vigas.
   \simb{$\tau_R,\ \tau_C$} -- Tempo de relaxação e tempo de retardo dos modelos mecânicos.
   \simb{$\phi(s,t),\ \phi_L(t)$} -- Ângulo da tangente ao eixo e ângulo prescrito na extremidade.
+  \simb{$\phi(L;M_0)$} -- Ângulo calculado na extremidade final para o momento inicial $M_0$.
   \simb{$\phi_0,\ \phi_{0L}$} -- Ângulo da configuração de referência e valor médio prescrito na extremidade.
   \simb{$\psi,\ \omega$} -- Fase do ciclo reconstruído, $\psi=\omega t$, e frequência angular.
   \simb{$\mathbf A,\ \mathbf F$} -- Matriz de coeficientes e vetor não homogêneo de um sistema de EDOs; $\mathbf A$ também designa a matriz de regressão.
   \simb{$\mathbf B$} -- Matriz das funções da base temporal avaliadas nas fases reconstruídas.
   \simb{$\mathbf c,\ \boldsymbol\tau$} -- Vetores das amplitudes e dos tempos no ajuste separável de Prony.
   \simb{$\mathbf H_n,\ \mathbf K$} -- Bloco de rigidez do harmônico $n$ e matriz global de rigidez dos coeficientes.
-  \simb{$\mathbf J$} -- Matriz Jacobiana do vetor de resíduos.
+  \simb{$\mathbf J,\ J_{ij}$} -- Matriz Jacobiana do vetor de resíduos e seu elemento da linha $i$ e coluna $j$.
   \simb{$\mathbf p,\ \mathbf R$} -- Vetor de parâmetros e vetor de resíduos do ajuste ou do método do tiro.
   \simb{$\mathbf W$} -- Matriz diagonal dos pesos de mínimos quadrados.
   \simb{$\mathbf X,\ \mathbf C$} -- Vetor de incógnitas e vetor de constantes na solução de sistemas lineares de EDOs.
@@ -469,6 +477,7 @@ Agradecemos também aos colegas e amigos que, de alguma forma, contribuíram par
   \simb{$\boldsymbol\Phi$} -- Matriz fundamental de um sistema linear de EDOs.
   \simb{$\boldsymbol{\mathcal P}$} -- Matriz dos coeficientes angulares na reconstrução.
   \simb{$\boldsymbol{\mathcal C}$} -- Matriz dos coeficientes de curvatura na reconstrução.
+  \simb{$\mathbf e_j$} -- Vetor unitário associado à variável de índice $j$ na aproximação por diferenças finitas.
   \simb{$i,\ j,\ k,\ m,\ n,\ \ell$} -- Índices de curvas, pontos, potências, termos de Prony, harmônicos ou passos, conforme a expressão.
   \simb{$\mathrm{tol}$} -- Tolerância numérica do critério de convergência.
   \simb{$(\cdot)^{\mathsf T}$} -- Transposição de vetor ou matriz.
@@ -4099,12 +4108,14 @@ deformação do material usada na caracterização.
 A diferença de fase permite que os máximos de força e de ângulo ocorram em instantes
 distintos, o que influencia a resposta do conjunto. Na configuração de referência da
 implementação, adotam-se os parâmetros de \citeonline{Caire2011},
+
 \begin{equation}
   \begin{aligned}
     F_0&=660\,\mathrm{kN},& \phi_{0L}&=18^\circ,& f&=0{,}04\,\mathrm{Hz},\\
     \gamma&=15{,}47^\circ,& \epsilon_F&=0{,}45,& \alpha_\phi&=0{,}27
   \end{aligned}
 \end{equation}
+
 A implementação converte os valores angulares de graus para radianos
 antes de avaliar as funções trigonométricas.
 A partir dessas entradas, são montados os esforços e as equações
@@ -4591,9 +4602,11 @@ reconstruído, não o início físico da aplicação do carregamento.
 A reconstrução acompanha a posição da resposta dentro de um ciclo do
 carregamento. Essa posição é descrita pela fase $\psi$, medida em radianos,
 que relaciona o instante à frequência angular. A fase e o período $P$ são
+
 \begin{equation}
   \psi=\omega t,\qquad P=\frac{2\pi}{\omega}=\frac{1}{f}
 \end{equation}
+
 e a fase percorre de zero a $2\pi$ durante um ciclo completo. A frequência
 de $0{,}04\,\mathrm{Hz}$ é mantida para reproduzir o caso de referência
 de \citeonline{Caire2011}, correspondendo a um período de $25\,\mathrm{s}$.

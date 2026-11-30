@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.11.14)  29 NOV 2026 21:02
+This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.11.14)  29 NOV 2026 21:25
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1306,117 +1306,117 @@ Underfull \hbox (badness 10000) in paragraph at lines 177--178
 ] [6
 
 
-] [7] [8] [9] [10] (ifes8-tcc.toc [11
+] [7] [8] [9] [10] [11] (ifes8-tcc.toc [12
 
 
-]) [12]
+]) [13]
 Cap\'{\i }tulo 1.
 File: pics/Bend stiffener, installation expo_windjounal_haracop.jpeg Graphic file (type bmp)
 <pics/Bend stiffener, installation expo_windjounal_haracop.jpeg>
-[13
+[14
 
 
 ]
 File: pics/souza2008-arranjo-tipico.png Graphic file (type bmp)
 <pics/souza2008-arranjo-tipico.png>
- [14] [15] [16]
+ [15] [16] [17]
 Cap\'{\i }tulo 2.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[17
+[18
 
-] [18] [19] [20] [21] Excluding 'comment' comment. [22] [23] Excluding 'comment' comment. [24] [25] [26] [27] [28]
+] [19] [20] [21] [22] Excluding 'comment' comment. [23] [24] Excluding 'comment' comment. [25] [26] [27] [28] [29]
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[29] [30] [31] [32] [33] [34] [35] Excluding 'comment' comment. Excluding 'comment' comment. [36]
+[30] [31] [32] [33] [34] [35] [36] Excluding 'comment' comment. Excluding 'comment' comment. [37]
 
-LaTeX Warning: Reference `eq:edo-linear-n' on page 37 undefined on input line 2067.
-
-[37]
-
-LaTeX Warning: Reference `eq:edo-linear-n' on page 38 undefined on input line 2115.
+LaTeX Warning: Reference `eq:edo-linear-n' on page 38 undefined on input line 2076.
 
 [38]
 
-LaTeX Warning: Reference `eq:edo-linear-n' on page 39 undefined on input line 2233.
+LaTeX Warning: Reference `eq:edo-linear-n' on page 39 undefined on input line 2124.
 
-[39] [40] [41] Excluding 'comment' comment. [42] [43] [44] [45] [46] Excluding 'comment' comment. Excluding 'comment' comment. [47] [48] [49] [50] [51] [52] [53] [54] [55] [56] [57] [58] [59]
+[39]
+
+LaTeX Warning: Reference `eq:edo-linear-n' on page 40 undefined on input line 2242.
+
+[40] [41] [42] Excluding 'comment' comment. [43] [44] [45] [46] [47] Excluding 'comment' comment. Excluding 'comment' comment. [48] [49] [50] [51] [52] [53] [54] [55] [56] [57] [58] [59] [60]
 Cap\'{\i }tulo 3.
-[60
+[61
 
 ]
 
-LaTeX Warning: Float too large for page by 8.4468pt on input line 3537.
+LaTeX Warning: Float too large for page by 8.4468pt on input line 3546.
 
-[61] [62]
-Underfull \hbox (badness 1888) in paragraph at lines 3585--3590
+[62] [63]
+Underfull \hbox (badness 1888) in paragraph at lines 3594--3599
 \TU/Arial(0)/m/n/12 flexível-enrijecedor, considerando o comportamento viscoelástico do poliuretano.
  []
 
-[63
+[64
 
-] [64] [65] [66] [67]
+] [65] [66] [67] [68]
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [68] [69] [70] [71] [72] [73]
-Underfull \hbox (badness 1259) in paragraph at lines 4078--4083
+ [69] [70] [71] [72] [73] [74]
+Underfull \hbox (badness 1259) in paragraph at lines 4087--4092
 []\TU/Arial(0)/m/n/12 A linha flexível é representada por uma rigidez flexional equivalente constante,
  []
 
-[74]
+[75]
 File: pics/caire2011-elemento-infinitesimal.png Graphic file (type bmp)
 <pics/caire2011-elemento-infinitesimal.png>
- [75]
+ [76]
 File: pics/caire2011-elemento-infinitesimal.png Graphic file (type bmp)
 <pics/caire2011-elemento-infinitesimal.png>
- [76] [77] [78] [79] [80] [81]
+ [77] [78] [79] [80] [81] [82]
 
-LaTeX Warning: Reference `sec:governo-linear-frequencia' on page 82 undefined on input line 4469.
+LaTeX Warning: Reference `sec:governo-linear-frequencia' on page 83 undefined on input line 4480.
 
-[82] [83] [84] [85] [86] [87] [88] [89] [90] [91]
+[83] [84] [85] [86] [87] [88] [89] [90] [91] [92] [93]
 Cap\'{\i }tulo 4.
-[92
+[94
 
 ]
 File: pics/all-relaxation-fits.png Graphic file (type bmp)
 <pics/all-relaxation-fits.png>
- [93] [94] [95
+ [95] [96] [97
 
-] [96] [97]
+] [98] [99]
 File: pics/validacao-material-identificado.png Graphic file (type bmp)
 <pics/validacao-material-identificado.png>
- [98]
+ [100]
 
-LaTeX Warning: Reference `sec:governo-linear-frequencia' on page 99 undefined on input line 5373.
+LaTeX Warning: Reference `sec:governo-linear-frequencia' on page 101 undefined on input line 5386.
 
-[99] [100]
+[101] [102]
 File: pics/superficie-E1-material-identificado.png Graphic file (type bmp)
 <pics/superficie-E1-material-identificado.png>
 File: pics/superficie-E2-material-identificado.png Graphic file (type bmp)
 <pics/superficie-E2-material-identificado.png>
 File: pics/superficie-E3-material-identificado.png Graphic file (type bmp)
 <pics/superficie-E3-material-identificado.png>
- [101]
+ [103]
 File: pics/envelopes-material-identificado.png Graphic file (type bmp)
 <pics/envelopes-material-identificado.png>
 File: pics/comparacao-geometria.png Graphic file (type bmp)
 <pics/comparacao-geometria.png>
- [102] [103] [104]
+ [104] [105] [106]
 File: pics/fatores-material-identificado.png Graphic file (type bmp)
 <pics/fatores-material-identificado.png>
- [105] [106]
+ [107] [108]
 Cap\'{\i }tulo 5.
-[107
+[109
 
-] [108] (ifes8-tcc.bbl [109]
+] [110] (ifes8-tcc.bbl [111]
 bibitemlist
-[110
+[112
 
-]) [111]
+]) [113]
 \tf@toc=\write6
 \openout6 = `ifes8-tcc.toc'.
 
@@ -1435,10 +1435,10 @@ LaTeX Warning: There were undefined references.
 Here is how much of TeX's memory you used:
  36806 strings out of 402560
  725520 string characters out of 5437509
- 1261101 words of memory out of 5000000
+ 1261108 words of memory out of 5000000
  65389 multiletter control sequences out of 15000+600000
  636246 words of font info for 117 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  113i,19n,121p,1078b,859s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on ifes8-tcc.xdv (114 pages, 2350896 bytes).
+Output written on ifes8-tcc.xdv (116 pages, 2359240 bytes).
